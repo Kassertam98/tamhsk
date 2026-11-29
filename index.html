@@ -8151,7 +8151,7 @@ html.fwx .fw2 .fwt-rd svg{margin:0!important;width:22px;height:22px;display:bloc
 html.fwx .fw2 .fwt-fv:hover,html.fwx .fw2 .fwt-dk:hover,html.fwx .fw2 .fwt-rd:hover{box-shadow:inset 0 0 0 1px #c9a548,0 4px 9px rgba(120,90,20,.26)!important}
 
 /* ---------- MÁY TÍNH (5.153 lần 2): bố cục như bản cũ (bàn thẻ trên, thẻ lớn giữa), kiểu thẻ và nút như điện thoại, vừa một màn ---------- */
-@media (min-width:761px){
+@media (min-width:1101px), (min-width:761px) and (orientation:landscape){
   html.fwx .fw2{display:grid;grid-template-columns:minmax(0,1fr) 172px 384px 172px minmax(0,1fr);column-gap:22px;row-gap:0;grid-template-areas:"desk desk desk desk desk" "bar bar bar bar bar" ". miss card next ." ". hint hint hint .";align-items:center;position:relative}
   html.fwx .fw2 .fwctl,html.fwx .fw2 .fwtools,html.fwx .fw2 .fwacts{display:contents!important}
   html.fwx .fw2 .fwguide,html.fwx .fw2 .fwswipe,html.fwx .fw2 .fwauto,html.fwx .fw2 .fwt-cm,html.fwx .fw2 .fwt-ag,html.fwx .fw2 .fwt-hd,html.fwx .fw2 .fwcorner{display:none!important}
@@ -8195,7 +8195,7 @@ html.fwx .fw2 .fwt-fv:hover,html.fwx .fw2 .fwt-dk:hover,html.fwx .fw2 .fwt-rd:ho
 }
 
 /* ---------- ĐIỆN THOẠI ---------- */
-@media (max-width:760px){
+@media (max-width:760px), (max-width:1100px) and (orientation:portrait){
   html.fwx #app>.fwxtop{order:-3;display:flex;align-items:center;gap:10px;padding:2px 2px 8px}
   html.fwx #app>#stage{order:-2}
   html.fwx #app>.lhead{order:2;margin-top:14px}html.fwx #app>.u172lc{order:3}
@@ -8287,6 +8287,245 @@ html.fwx[data-fwsk="b"] .fwdesk .fwc .fwcf small,html.fwx[data-fwsk="c"] .fwdesk
 .fwxsko small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
 .fwxsko.on{box-shadow:inset 0 0 0 2px var(--jade);background:color-mix(in srgb,var(--jade) 8%,var(--card))}
 :root[data-theme="dark"].fwx .fw2 #fwbig .fwface{filter:none}
+/* 5.154: mặt sau thẻ (mọi cỡ màn) — hình minh họa to, chiếm phần trống phía trên; chữ Hán + pinyin + Hán Việt gọn một hàng, nghĩa đủ bề ngang không bị bóp */
+@media all{
+  html.fwx .fw2 #fwbig .fwback>:not(.fwart):not(.fwzh):not(.fwpy):not(.fwhv){grid-column:1/-1}
+  html.fwx .fw2 #fwbig .fwback{display:grid;grid-template-columns:auto auto;justify-content:center;align-content:stretch;grid-template-rows:minmax(0,1fr) auto auto auto;column-gap:14px;row-gap:0;padding:64px 16px 18px;justify-items:center}
+  html.fwx .fw2 #fwbig .fwback>*{grid-column:1/-1}
+  html.fwx .fw2 #fwbig .fwback .fwart{grid-column:1/-1;grid-row:1;width:100%;height:100%;max-height:none;min-height:72px;margin:6px 0 14px;box-shadow:none;border-radius:0;overflow:visible;display:flex;align-items:center;justify-content:center}
+  html.fwx .fw2 #fwbig .fwback .fwart svg,html.fwx .fw2 #fwbig .fwback .fwart img{width:auto;height:100%;max-width:100%;max-height:100%;object-fit:contain;border-radius:16px;box-shadow:0 0 0 1px #ead7a0,0 0 0 5px #fffaf0,0 0 0 6px #ead7a0}
+  html.fwx .fw2 #fwbig .fwback .fwzh{grid-column:1;grid-row:2/span 2;align-self:center;justify-self:end;font-size:clamp(40px,12vw,54px);line-height:1.05}
+  html.fwx .fw2 #fwbig .fwback .fwpy{grid-column:2;grid-row:2;align-self:end;justify-self:start;font-size:20px;line-height:1.2}
+  html.fwx .fw2 #fwbig .fwback .fwhv{grid-column:2;grid-row:3;align-self:start;justify-self:start;margin-top:3px}
+  html.fwx .fw2 #fwbig .fwback .fwvi{grid-row:4;grid-column:1/-1;font-size:clamp(18px,5.4vw,22px);margin-top:6px;line-height:1.25}
+  /* thẻ không có hình: dồn nội dung vào giữa */
+  html.fwx .fw2 #fwbig .fwback:not(:has(.fwart)){grid-template-rows:1fr auto auto auto 1fr}
+  html.fwx .fw2 #fwbig .fwback:not(:has(.fwart)) .fwzh{grid-row:2/span 2}html.fwx .fw2 #fwbig .fwback:not(:has(.fwart)) .fwpy{grid-row:2}html.fwx .fw2 #fwbig .fwback:not(:has(.fwart)) .fwhv{grid-row:3}html.fwx .fw2 #fwbig .fwback:not(:has(.fwart)) .fwvi{grid-row:4}
+}
+/* điện thoại màn thấp (≤ 760px chiều cao): khay thẻ thấp hơn, thẻ lớn vừa đủ để ba nút chính không bị thanh dưới che */
+@media (max-width:760px) and (max-height:780px), (max-width:1100px) and (orientation:portrait) and (max-height:780px){
+  html.fwx .fw2 .fwc{aspect-ratio:5/5.4}
+  html.fwx .fw2 #fwtable{padding:6px 8px 6px}
+  html.fwx .fw2 .fwbar{margin-top:4px}
+  html.fwx .fw2 .fwstage{margin:12px 6px 10px;height:clamp(236px,calc(100dvh - 400px),470px)}
+}
+/* điện thoại rất thấp (≤ 700px): ẩn khay thẻ (đã có dòng "Thẻ 1/6"), dành chỗ cho hình minh họa */
+@media (max-width:760px) and (max-height:700px){
+  html.fwx .fw2 #fwtable{display:none!important}
+  html.fwx .fw2 .fwbar{margin-top:0}
+  html.fwx .fw2 .fwstage{height:clamp(236px,calc(100dvh - 322px),470px)}
+}
+/* 5.154: máy tính bảng dựng (iPad, tablet Android) dùng bố cục điện thoại, căn giữa, thẻ to hơn */
+@media (min-width:761px) and (max-width:1100px) and (orientation:portrait){
+  html.fwx .fw2{max-width:600px;margin-left:auto;margin-right:auto}
+  html.fwx .fw2 .fwstage{height:clamp(360px,calc(100dvh - 700px),560px)}
+  html.fwx .fw2 .fwpet img,html.fwx .fw2 .fwpet svg{width:92px!important}
+  html.fwx .fw2 #fwbig .fwback .fwvi{font-size:24px}
+}
+/* màn ngang thấp (iPad ngang, tablet ngang, laptop 768–900px): khay thẻ thấp lại, thẻ lớn vừa trong một màn */
+@media (min-width:761px) and (orientation:landscape) and (max-height:900px){
+  html.fwx .fw2>.fwdesk{display:none!important}
+  html.fwx .fw2>.fwbar{margin-top:0}
+  html.fwx .fw2 .fwstage{margin:12px 0 8px;height:clamp(250px,calc(100dvh - 480px),400px)}
+}
+@media (min-width:761px) and (max-width:799px) and (orientation:portrait){html.fwx .fw2 .fwstage{height:clamp(360px,calc(100dvh - 520px),560px)}}
+/* ===== 5.154: trang Thông tin ứng dụng (#app-info) + nút tải cố định ===== */
+.u201dl{display:flex;align-items:center;gap:6px;flex:none}
+.u201db,.u201dm{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px 0 10px;border-radius:99px;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;color:var(--ink);background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.u201db:hover,.u201dm:hover{box-shadow:inset 0 0 0 1.5px var(--jade)}
+.u201db svg{flex:none}.u201dm{display:none;background:#0d7a63;color:#fff;box-shadow:none}
+@media (max-width:760px){.u201db{display:none}.u201dm{display:inline-flex;height:30px;padding:0 10px 0 8px;font-size:12.5px;gap:4px;margin-left:18px}}
+@media (min-width:761px) and (max-width:1100px){.u201db span{display:none}.u201db{padding:0 9px}}
+/* trang */
+.u201w{max-width:760px;margin:0 auto}
+.u201top{display:flex}.u201home{text-decoration:none}
+.u201hero{position:relative;display:flex;align-items:center;gap:16px;padding:20px 20px 18px;border-radius:22px;background:linear-gradient(135deg,#fff6d6,#fdeec0);border:1px solid #ecd27a;color:#3b2f12;overflow:hidden}
+.u201ht{flex:1;min-width:0}.u201hero h1{margin:2px 0 6px;font-size:30px;line-height:1.15;color:#1f2a26}.u201hero p{margin:0;font-size:14.5px;line-height:1.5;color:#4d4a3c;text-wrap:pretty}
+.u201hero .label{color:#8a6410}
+.u201chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.u201chips span{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:99px;background:#fffaf0;border:1px solid #ecd27a;color:#6b5210;white-space:nowrap}
+.u201m{width:118px;height:auto;flex:none;filter:drop-shadow(0 8px 10px rgba(90,60,10,.25))}
+.u201g h2{font-size:17px;margin:4px 2px 10px}
+.u201list{display:grid;gap:8px}
+.u201r{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);min-width:0}
+a.u201r:hover{border-color:var(--c)}
+.u201ri{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--card))}
+.u201rt{flex:1;min-width:0}.u201rt b{display:block;font-size:15px;line-height:1.3}.u201rt small{display:block;font-size:12.5px;color:var(--muted);line-height:1.35;margin-top:1px}
+.u201go{color:var(--muted);flex:none;display:grid}
+.u201r.dis{opacity:.7}.u201soon,.u201tag{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--line);color:var(--muted);white-space:nowrap;flex:none}
+.u201tag{background:color-mix(in srgb,var(--jade) 14%,var(--card));color:var(--jade)}.u201tag.soon{background:#fdeadb;color:#b5500c}
+.u201more{display:inline-block;margin:10px 4px 0;color:var(--jade);font-weight:600;text-decoration:none}
+/* cập nhật */
+.u201upd{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--line);display:grid;gap:12px}
+.u201u{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 14px 12px}
+.u201u::before{content:"";position:absolute;left:-21px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--card);box-shadow:0 0 0 2px var(--muted)}
+.u201u.new::before{background:#0d7a63;box-shadow:0 0 0 2px #0d7a63,0 0 0 5px color-mix(in srgb,#0d7a63 22%,transparent)}
+.u201uh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.u201uh b{font-size:15px;flex:1 1 auto;min-width:0}
+.u201uv{font-size:12px;font-weight:800;padding:2px 8px;border-radius:7px;background:#0d7a63;color:#fff}.u201u:not(.new) .u201uv{background:var(--line);color:var(--ink)}
+.u201uh time{font-size:12px;color:var(--muted);white-space:nowrap}
+.u201u ul{margin:7px 0 0;padding-left:18px;font-size:13.5px;line-height:1.5;color:var(--ink)}.u201u ul li+li{margin-top:2px}
+/* Kasser */
+.u201kb{display:flex;align-items:center;gap:14px;padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.u201kb p{margin:0;flex:1;min-width:0;font-size:14px;line-height:1.55;text-wrap:pretty}
+.u201kb .btn{flex:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;text-decoration:none}
+@media (max-width:560px){.u201kb{flex-direction:column;align-items:stretch}.u201kb .btn{justify-content:center}}
+/* hệ sinh thái */
+.u201eco{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px}
+.u201e{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);min-width:0}
+a.u201e:hover{border-color:var(--jade)}.u201e.dis{opacity:.75}
+.u201ei{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--c);color:#fff;font-weight:800;font-size:17px;font-family:var(--f-han,inherit)}
+.u201et{flex:1;min-width:0}.u201et b{display:block;font-size:14.5px;line-height:1.3}.u201et small{display:block;font-size:12.5px;color:var(--muted);line-height:1.35;margin-top:1px}
+.u201foot{text-align:center;margin:6px 0 10px}
+@media (max-width:520px){.u201hero{padding:16px 14px}.u201hero h1{font-size:26px}.u201m{width:88px;align-self:flex-start}}
+
+/* iPad dựng 768px: Tiểu Long Hổ thay logo, đẩy nút tải sang phải cho khỏi bị che */
+@media (min-width:761px) and (max-width:799px){html.lhon header.top .u201dl{margin-left:28px}}
+/* 5.154 Nhiệm vụ ngày đầu */
+.u202skip{background:none;border:0;color:var(--muted);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;padding:6px 10px;cursor:pointer}
+.u202q{width:100%;text-align:left;background:linear-gradient(180deg,#fff8e6,#fff);border:1.5px solid #f1cf7a;border-radius:18px;padding:12px 14px;display:grid;gap:8px;box-sizing:border-box}
+.u202qh{font-weight:800;font-size:15px;color:#8a5a00}
+.u202q ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.u202q li{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.u202q li b{display:block;font-size:14px}.u202q li small{display:block;color:var(--muted);font-size:12.5px;line-height:1.35}
+.u202ck{flex:0 0 24px;height:24px;border-radius:50%;border:2px solid #d8c9a0;display:grid;place-items:center;font-weight:900;color:#fff;font-size:13px}
+.u202q li.ok{border-color:#9fd8bf;background:#f0faf5}.u202q li.ok .u202ck{background:var(--jade,#0d7a63);border-color:var(--jade,#0d7a63)}
+.u202gl{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.u202gift{display:flex;flex-wrap:wrap;gap:6px}
+.u202gift span{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid #f1d898;border-radius:999px;padding:4px 10px 4px 6px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.u202gift i{font-style:normal;font-size:15px;line-height:1}
+.u202gift.big{justify-content:center}.u202gift.big span{font-size:13.5px;padding:6px 12px 6px 8px}
+.u202pet{display:block;object-fit:contain}
+.u202keys{display:flex;gap:6px;font-size:46px;line-height:1;animation:u202k 1.2s ease-out both}
+.u202keys span:last-child{transform:scaleX(-1);display:inline-block}
+@keyframes u202k{0%{transform:scale(.3) rotate(-30deg);opacity:0}60%{transform:scale(1.15) rotate(8deg);opacity:1}100%{transform:none}}
+.u202acc{width:100%;display:grid;gap:4px;background:#f3f7fb;border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-sizing:border-box}
+.u202acc small{color:var(--muted)}
+.u202go{display:grid;gap:8px;width:100%}
+.u202lk{display:grid;gap:14px;justify-items:center;text-align:center;max-width:520px;margin:0 auto;width:100%;box-sizing:border-box}
+.u202lkic{position:relative}.u202lkic span{position:absolute;right:-10px;bottom:-4px;font-size:30px}
+.u202home{display:flex;gap:12px;align-items:center;position:relative;border:1.5px solid #f1cf7a;background:linear-gradient(135deg,#fff8e6,#fff);margin-bottom:12px;padding:12px 40px 12px 12px}
+.u202home .u202pet{flex:0 0 auto;width:56px;height:auto}
+.u202hb{display:grid;gap:6px;min-width:0;flex:1}
+.u202hb b{font-size:15px}.u202hb small{color:var(--muted);font-size:13px;line-height:1.4}
+.u202bar{height:8px;border-radius:99px;background:#f3e6c4;overflow:hidden}.u202bar i{display:block;height:100%;background:linear-gradient(90deg,#f0a500,#e8640c);border-radius:99px}
+.u202hb .btn{justify-self:start}
+.u202x{position:absolute;top:6px;right:6px;width:30px;height:30px;border:0;background:none;color:var(--muted);font-size:15px;cursor:pointer;border-radius:50%}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .u202q,html:not([data-theme="light"]) .u202home{background:#2a2414;border-color:#6b5420}
+  html:not([data-theme="light"]) .u202q li,html:not([data-theme="light"]) .u202gift span{background:var(--card)}html:not([data-theme="light"]) .u202qh{color:#f1cf7a}}
+html[data-theme="dark"] .u202q,html[data-theme="dark"] .u202home{background:#2a2414;border-color:#6b5420}
+html[data-theme="dark"] .u202q li,html[data-theme="dark"] .u202gift span{background:var(--card)}html[data-theme="dark"] .u202qh{color:#f1cf7a}
+/* 5.154 Giáo trình chuẩn HSK 3.0 */
+.u203tg{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.u203tg button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:2px;padding:10px 12px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);text-align:left}
+.u203tg button b{font-size:14.5px}.u203tg button small{font-size:12px;color:var(--muted)}
+.u203tg button.on{border-color:var(--jade,#0d7a63);background:color-mix(in srgb,var(--jade,#0d7a63) 9%,var(--card));box-shadow:inset 0 0 0 1px var(--jade,#0d7a63)}
+.u203tg button.on b{color:var(--jade,#0d7a63)}
+.u203tg button[disabled]{opacity:.55;cursor:not-allowed}
+.u203lp{display:grid;gap:8px;margin:10px 0 12px}.u203lp a{justify-self:start;color:var(--jade,#0d7a63);font-weight:600}
+.u203big{flex:none;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-weight:900;font-size:22px;color:#fff;background:linear-gradient(135deg,#0d7a63,#2f6fb3);letter-spacing:-.02em}
+.u203big.sm{width:48px;height:48px;font-size:18px;border-radius:14px}
+.u203hero{display:flex;gap:14px;align-items:center}
+.u203pg{max-width:720px;margin:0 auto}
+.u203diff{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.u203diff .panel{display:flex;gap:12px;align-items:flex-start;margin:0}.u203diff .panel>span{font-size:24px;line-height:1}
+.u203diff b{display:block;margin-bottom:2px}.u203diff p{margin:0}
+.u203inv{display:flex;gap:12px;align-items:flex-start;position:relative;padding:12px 40px 12px 12px;margin-bottom:12px;border:1.5px solid #b9d6f0;background:linear-gradient(135deg,#eef6ff,#fff)}
+.u203ib{display:grid;gap:6px;min-width:0;flex:1}.u203ib b{font-size:15px}.u203ib small{color:var(--muted);font-size:13px;line-height:1.4}
+.u203ia{gap:8px;flex-wrap:wrap}
+.u203b{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:99px;background:#2f6fb3;color:#fff;font-size:10.5px;font-weight:800;vertical-align:1px;line-height:1.5}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .u203inv{background:#14243a;border-color:#2f4f74}}
+html[data-theme="dark"] .u203inv{background:#14243a;border-color:#2f4f74}
+.u203enfly{position:fixed;z-index:60;transform:translate(-50%,0);font:800 14px/1 system-ui,sans-serif;color:#e8640c;pointer-events:none;animation:u203fly 1.2s ease-out forwards;text-shadow:0 1px 0 #fff}
+@keyframes u203fly{0%{opacity:0;transform:translate(-50%,6px)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-6px)}}
+#enpill.u203enhit{animation:u203hit .6s ease-out}
+@keyframes u203hit{0%{transform:scale(1)}30%{transform:scale(1.15)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.u203enfly,#enpill.u203enhit{animation:none}}
+/* 5.155 Cài đặt dạng thẻ */
+.u204{gap:14px}
+.u204head h1{margin:2px 0 0;font-size:26px;line-height:1.2}
+.u204bar{position:sticky;top:var(--u204top,64px);z-index:5;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px;padding:5px;border-radius:16px;background:var(--card,#fff);border:1px solid var(--line,#dfe7e3);box-shadow:0 6px 18px -12px rgba(0,0,0,.25)}
+.u204bar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;padding:6px 2px;border:0;border-radius:12px;background:transparent;color:var(--muted,#5a6d64);font:inherit;cursor:pointer}
+.u204bar button span{font-size:19px;line-height:1}
+.u204bar button b{font-size:12px;font-weight:600;line-height:1.2;text-align:center}
+.u204bar button[aria-selected="true"]{background:var(--jade,#0d7a63);color:#fff}
+.u204bar button:focus-visible{outline:2px solid var(--jade,#0d7a63);outline-offset:2px}
+.u204pane{display:flex;flex-direction:column;gap:14px}
+.u204pane[hidden]{display:none}
+.u204sec{gap:12px}
+.u204sec .setgh{margin-top:2px}
+@media (min-width:760px){.u204bar button{flex-direction:row;gap:8px;min-height:46px}.u204bar button b{font-size:14px}}
+/* 5.155 Sổ từ · Thẻ lật */
+.u205row{justify-content:space-between;align-items:center;gap:8px;flex:1;flex-wrap:wrap}
+.u205sw button{min-height:36px}
+.dgrid.u205cards{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.dgrid.u205cards .dword.u205c{padding:0;border:0;background:transparent;aspect-ratio:3/3.6;perspective:900px;display:block}
+.u205in{position:absolute;inset:0;transition:transform .45s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+.u205c.u205open .u205in{transform:rotateY(180deg)}
+.u205f,.u205b{position:absolute;inset:0;border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:14px 10px;
+  background:linear-gradient(170deg,#fffdf7,#fbf1dc);border:1px solid #e6cfa3;box-shadow:inset 0 0 0 5px #fffaf0,inset 0 0 0 6px #ecd9b4,0 8px 18px -12px rgba(120,80,20,.55)}
+.u205f small{font-size:11px;font-weight:600;color:#a8752a}
+.u205zh{font-size:clamp(34px,8vw,48px);line-height:1.1;color:#2a1c0c;word-break:keep-all}
+.u205b{transform:rotateY(180deg);gap:3px}
+.u205zh2{font-size:24px;line-height:1.2;color:#2a1c0c}
+.u205py{font-size:17px;color:#c3402b}
+.u205hv{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#7a6040}
+.u205vi{font-size:14px;font-weight:600;color:#1b2826;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.u205meta{font-size:11px;color:#7a6040;margin-top:2px}
+.u205c [data-fav]{position:absolute;top:8px;right:8px;z-index:2}
+.u205c:focus-visible{outline:2px solid var(--jade);outline-offset:3px;border-radius:20px}
+:root[data-theme="dark"] .u205f,:root[data-theme="dark"] .u205b{background:linear-gradient(170deg,#2a2418,#211c13);border-color:#5a4a2c;box-shadow:inset 0 0 0 5px #262014,inset 0 0 0 6px #4a3d24,0 8px 18px -12px #000}
+:root[data-theme="dark"] .u205zh,:root[data-theme="dark"] .u205zh2,:root[data-theme="dark"] .u205vi{color:#f2e8d6}
+@media (prefers-reduced-motion:reduce){.u205in{transition:none}}
+@media (prefers-color-scheme:dark){:root[data-theme="auto"] .u205f,:root[data-theme="auto"] .u205b{background:linear-gradient(170deg,#2a2418,#211c13);border-color:#5a4a2c;box-shadow:inset 0 0 0 5px #262014,inset 0 0 0 6px #4a3d24,0 8px 18px -12px #000}:root[data-theme="auto"] .u205zh,:root[data-theme="auto"] .u205zh2,:root[data-theme="auto"] .u205vi{color:#f2e8d6}}
+.u205c .dkcam{position:absolute;top:8px;left:8px;z-index:2;width:34px;height:34px;min-height:34px;border-radius:50%;background:color-mix(in srgb,var(--card) 85%,transparent)}
+.u205c .fav{width:34px;height:34px}
+/* 5.155 chạm mượt */
+html{-webkit-tap-highlight-color:transparent}
+.u206t button,.u206t a,.u206t [role="button"],.u206t .fchip,.u206t .chip{touch-action:manipulation;-webkit-touch-callout:none}
+.u206p{scale:.96;transition:scale .08s ease-out!important}
+.u206p.u206big{scale:.985}
+#app.u206in{animation:u206in .16s ease-out}
+@keyframes u206in{from{opacity:.35}to{opacity:1}}
+.u206and *,.u206and *::before,.u206and *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+@media (prefers-reduced-motion:reduce){.u206p{scale:1}#app.u206in{animation:none}}
+/* 5.155 ra mắt 01/12 + Khám phá tùy chọn */
+.u207soon{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:14px;background:var(--amber-soft);border:1px dashed color-mix(in srgb,var(--amber) 45%,transparent)}
+.u207soon small{color:var(--muted)}
+.u207askc{max-width:440px;text-align:center;align-items:center}
+.u207askc h2{margin:6px 0 0}
+.u207askb{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:100%;margin-top:6px}
+.u207askb .btn{flex:1 1 180px}
+.u207ann{position:relative;display:flex;flex-direction:column;gap:10px;border:0;color:#fff;background:linear-gradient(150deg,#1a8c73,#0b6a56 55%,#08513f);box-shadow:0 14px 28px -16px rgba(8,81,63,.7)}
+.u207ann.live{background:linear-gradient(150deg,#d4572f,#b23f22 55%,#8e2f18)}
+.u207ann h2{margin:0;font-size:20px;line-height:1.3;color:#fff}
+.u207ah{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.u207tag{font-size:11px;font-weight:800;letter-spacing:.1em;background:rgba(255,255,255,.2);padding:3px 10px;border-radius:99px}
+.u207cd{font-size:13px;font-weight:600;opacity:.95}
+.u207x{margin-left:auto;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:15px;cursor:pointer}
+.u207it{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.u207it>div{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.12);border-radius:14px;padding:10px 12px}
+.u207it>div>span:first-child{font-size:24px;line-height:1}
+.u207it b{display:block}.u207it small{display:block;opacity:.92;line-height:1.45}
+.u207ab .btn{background:#fff;color:#0b5a48;border-color:#fff}.u207ab .btn:not(.pri){background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.u207d .u207hint{margin:2px 0 8px}
+.u207cfg{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.u207g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:8px}
+#rrail .u207g{grid-template-columns:repeat(2,minmax(0,1fr))}
+.u207t{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);text-align:center;min-width:0}
+.u207t svg,.u207t img,.u207t .tart{width:40px;height:40px}
+.u207t b{font-size:12px;line-height:1.25;font-weight:600;overflow-wrap:normal}
+.u207dlg .in{display:flex;flex-direction:column;gap:10px;max-height:min(80vh,720px)}
+.u207cnt{font-size:13px;color:var(--muted)}.u207cnt b{color:var(--jade)}
+.u207list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;overflow:auto;padding:2px}
+.u207opt{display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:14px;cursor:pointer;background:var(--card)}
+.u207opt.on{border-color:var(--jade);background:var(--jade-soft)}
+.u207opt.dis{opacity:.5;cursor:not-allowed}
+.u207opt input{width:20px;height:20px;accent-color:var(--jade);flex-shrink:0}
+.u207opt svg,.u207opt img,.u207opt .tart{width:36px;height:36px;flex-shrink:0}
+.u207opt b{display:block;font-size:14px}.u207opt small{display:block;font-size:12px;color:var(--muted);line-height:1.35}
+.u207db{justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.u207t .tstampc,.u207opt .tstampc{display:none}
+.u207emo{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--jade-soft);font-size:22px;line-height:1;flex-shrink:0}
+.u207opt .u207emo{width:36px;height:36px;font-size:20px}
 </style>
 </head><body>
 
@@ -8312,12 +8551,12 @@ html.fwx[data-fwsk="b"] .fwdesk .fwc .fwcf small,html.fwx[data-fwsk="c"] .fwdesk
 
 <script>
 window.HSK_SITE=1;window.HSK_READY={"1": 1, "2": 1, "3": 1, "4": 1};
-(function(){var L=2;try{var q=new URLSearchParams(location.search).get('lv');if(q){if(window.HSK_READY[+q])localStorage.setItem('hsk-level',q);history.replaceState(null,'',location.pathname+location.hash);}}catch(e){}try{L=+localStorage.getItem('hsk-level')||2}catch(e){}if(!window.HSK_READY[L])L=2;window.HSK_LEVEL=L;try{var sw=JSON.parse(sessionStorage.getItem('hsk-sw')||'null');if(sw&&Date.now()-sw.t<20000){document.write('<div id="u150ov" class="u150ov" role="status"><div class="u150in"><div class="u150lv">HSK<b>'+L+'</b></div><div class="u150dots" aria-hidden="true"><i></i><i></i><i></i></div><p>Đang chuyển khóa học…</p><small>Nguyên bảo, chuỗi ngày, năng lượng và đồ của bạn được giữ nguyên</small></div></div>');setTimeout(function(){var o=document.getElementById('u150ov');if(o)o.remove();},12000);}}catch(e){}window.HSK_PACK_VER='e41e6c45';
-document.write('<script src="packs/hsk'+L+'.js?v=e41e6c45"><\/script>');
+(function(){var L=2;try{var q=new URLSearchParams(location.search).get('lv');if(q){if(window.HSK_READY[+q])localStorage.setItem('hsk-level',q);history.replaceState(null,'',location.pathname+location.hash);}}catch(e){}try{L=+localStorage.getItem('hsk-level')||2}catch(e){}if(!window.HSK_READY[L])L=2;window.HSK_LEVEL=L;window.HSK_READY30={"1": 1, "2": 1, "3": 1};var LIVE30=Date.now()>=1796058000000;try{if(localStorage.getItem('hsk-pre30')==='1')LIVE30=true;}catch(e){}window.HSK_LIVE30=LIVE30;var CU='';try{CU=localStorage.getItem('hsk-cur')||'';if(!CU&&LIVE30){var fresh=!localStorage.getItem('hsk-onb');for(var i=1;i<=6&&fresh;i++)if(localStorage.getItem('hsk'+i+'-progress-v1'))fresh=false;if(fresh){CU='30';localStorage.setItem('hsk-cur','30');if(!localStorage.getItem('hsk-level')&&window.HSK_READY30[1]){L=1;window.HSK_LEVEL=1;localStorage.setItem('hsk-level','1');}}}}catch(e){}window.HSK_CUR=(LIVE30&&CU==='30'&&window.HSK_READY30[L])?'30':'';var P=(window.HSK_CUR?'n':'hsk')+L;try{var sw=JSON.parse(sessionStorage.getItem('hsk-sw')||'null');if(sw&&Date.now()-sw.t<20000){document.write('<div id="u150ov" class="u150ov" role="status"><div class="u150in"><div class="u150lv">HSK<b>'+L+'</b></div><div class="u150dots" aria-hidden="true"><i></i><i></i><i></i></div><p>Đang chuyển khóa học…</p><small>Nguyên bảo, chuỗi ngày, năng lượng và đồ của bạn được giữ nguyên</small></div></div>');setTimeout(function(){var o=document.getElementById('u150ov');if(o)o.remove();},12000);}}catch(e){}window.HSK_PACK_VER='d61b04ce';
+document.write('<script src="packs/'+P+'.js?v=d61b04ce"><\/script>');
 window.STROKES={};window.HSK_PACKS={};
 var A=function(src,name){var s=document.createElement('script');s.src=src;s.async=true;s.onload=function(){window.HSK_PACKS[name]=1;window.dispatchEvent(new CustomEvent('hsk-pack',{detail:name}));};document.head.appendChild(s);};
 var F=document.createElement('link');F.rel='stylesheet';F.href='https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;700&display=swap';
-document.addEventListener('DOMContentLoaded',function(){document.head.appendChild(F);setTimeout(function(){A('lib/pinyin-pro.js','pinyin');A('packs/hsk'+L+'-strokes.js?v=e41e6c45','strokes-file');A('packs/dict.js?v=e41e6c45','dict');},0);});
+document.addEventListener('DOMContentLoaded',function(){document.head.appendChild(F);setTimeout(function(){A('lib/pinyin-pro.js','pinyin');A('packs/'+P+'-strokes.js?v=d61b04ce','strokes-file');A('packs/dict.js?v=d61b04ce','dict');},0);});
 if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});})();
 </script>
 <script>
@@ -8356,7 +8595,7 @@ const upTo=n=>WORDS.filter(w=>w.l<=n);
 const STAGES=[['words','Từ mới'],['dialog','Bài khóa'],['grammar','Ngữ pháp'],['hanzi','Chữ Hán'],['practice','Luyện tập'],['boss','Boss']];
 
 /* ---------- Lưu tiến độ (chỉ trên trình duyệt này) ---------- */
-const LEVEL=+(window.HSK_LEVEL||2);const HSKN='HSK'+LEVEL;const HASX=XPACK.length>0;const KEY=LEVEL===2?'hsk2-progress-v1':'hsk'+LEVEL+'-progress-v1';
+const LEVEL=+(window.HSK_LEVEL||2);const HSKN='HSK'+LEVEL;const HASX=XPACK.length>0;const KEY=(window.HSK_CUR==='30'?'n':'hsk')+LEVEL+'-progress-v1';
 let S={lessons:{},cards:{},streak:{last:'',count:0},fav:{},written:{}};
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
 /* 5.104: chỉ bài học, Sổ từ, ngữ pháp, thi thử… lưu riêng từng cấp; còn lại (chuỗi ngày, năng lượng, nhiệm vụ, cài đặt, kỷ lục trò chơi…) dùng chung mọi cấp */
@@ -9689,7 +9928,11 @@ function netFetch(method,url,headers,body){
         if(r){clearInterval(t);const j=JSON.parse(r);if(j.status<0)rej(new Error(j.body||'Lỗi mạng'));else res({status:j.status,text:j.body});}
         else if(Date.now()-t0>30000){clearInterval(t);rej(new Error('Hết thời gian chờ mạng'));}},80);});
   }
-  return fetch(url,{method,headers:headers||{},body:body||undefined}).then(r=>r.text().then(t=>({status:r.status,text:t})));
+  // 5.154: web/iOS không có giới hạn chờ → mạng chập chờn làm màn hình 'Đang tải' treo mãi, cờ bận đồng bộ kẹt cho tới khi tải lại trang
+  const ac=typeof AbortController==='function'?new AbortController():null,lim=/\/v1\/(ai|tts|speech|stt|talk|chat|img|art|upload|admin)/i.test(String(url))?90e3:25e3;
+  const tm=ac?setTimeout(()=>{try{ac.abort();}catch(e){}},lim):0;
+  return fetch(url,{method,headers:headers||{},body:body||undefined,signal:ac?ac.signal:undefined}).then(r=>r.text().then(t=>({status:r.status,text:t})))
+    .catch(e=>{if(e&&e.name==='AbortError')throw new Error('Hết thời gian chờ mạng, thử lại nhé');throw e;}).finally(()=>clearTimeout(tm));
 }
 async function deleteAccount(){const uid=SOC.auth&&SOC.auth.uid;if(!uid)return;const tok=await idToken();
   for(const f of (SOC.friends||[])){try{await fsDel(`users/${f.id}/friends/${uid}`);}catch(e){}}
@@ -12186,7 +12429,9 @@ async function walletSync(){if(!walOn()||walBusy)return;walBusy=true;
     const w2=walCur();w2.pend=w2.pend.filter(o=>!done.has(o.id));w2.srv=j.balance;w2.at=Date.now();walSave(w2);
     walSetCoins(j.balance+walPendSum(w2));
     const bad=(j.rejected||[]).filter(x=>x.reason!=='PARTIAL'||x.got===0);const part=(j.rejected||[]).filter(x=>x.reason==='PARTIAL');
-    if(bad.length){const r=bad[0].reason;gardenToast(`${YB} Máy chủ chưa nhận ${bad.length} giao dịch (${esc(WAL_WHY[r]||r)}). Số dư đã cập nhật theo ví trên máy chủ.`);}
+    const dupH=bad.filter(x=>x.reason==='ALREADY_CLAIMED'&&/^hv:/.test((ops.find(o=>o.id===x.id)||{}).ref||''));
+    if(dupH.length&&dupH.length===bad.length)gardenToast(`${YB} Cây này đã được thu hoạch trên máy khác của bạn, Nguyên bảo đã cộng ở lần đó. Số dư đã cập nhật theo ví trên máy chủ.`);
+    else if(bad.length){const r=bad[0].reason;gardenToast(`${YB} Máy chủ chưa nhận ${bad.length} giao dịch (${esc(WAL_WHY[r]||r)}). Số dư đã cập nhật theo ví trên máy chủ.`);}
     
     if(j.imported>0&&!w.srv)gardenToast(`${YB} Ví Nguyên bảo đã chuyển lên máy chủ an toàn: <b>${j.balance}</b>`);
     if(w2.pend.length)setTimeout(walletSync,800);}
@@ -14659,7 +14904,7 @@ function questHTML(){const q=QD(),ks=qPick(),done=ks.filter(k=>qVal(k)>=QPOOL[k]
   return `<section class="quests"><div class="qhead">${baoSVG(done===3?'cheer':'happy',52)}<div><div class="label">Nhiệm vụ hôm nay</div><b>${msg}</b></div></div>
     <div class="qlist">${ks.map(k=>{const [t,n,ic,go]=QPOOL[k],v=Math.min(n,qVal(k)),ok=v>=n;return `<a class="qit${ok?' ok':''}" href="${go}"><span class="qic han">${ok?'✓':ic}</span><span class="qmid"><b>${t}</b><span class="qbar"><i style="width:${v/n*100}%"></i></span></span><span class="qn">${v}/${n}</span></a>`;}).join('')}</div>
     ${done===3&&!q.claimed?`<button class="btn pri qchest" id="qclaim">🎁 Mở rương quà</button>`:q.claimed?'<div class="small muted" style="text-align:center">Đã nhận quà hôm nay: +20 Nguyên bảo, +5 giọt nước</div>':''}</section>`;}
-function bindQuest(root){const b=root.querySelector('#qclaim');if(!b)return;b.onclick=()=>{const q=QD();if(q.claimed)return;q.claimed=true;const g=G();g.coins=(g.coins||0)+20;g.water=(g.water||0)+5;addXp(10);save();sfx('coin');confetti();gardenToast('Rương quà: <b>+20 Nguyên bảo, +5 giọt nước, +10 XP</b>');setTimeout(()=>viewHome(),900);};}
+function bindQuest(root){const b=root.querySelector('#qclaim');if(!b)return;b.onclick=()=>{const q=QD();if(q.claimed)return;q.claimed=true;const g=G();gRefCoins(g,20,'qd:'+q.d,'Rương quà nhiệm vụ ngày');g.water=(g.water||0)+5;addXp(10);save();sfx('coin');confetti();gardenToast('Rương quà: <b>+20 Nguyên bảo, +5 giọt nước, +10 XP</b>');setTimeout(()=>viewHome(),900);};}
 /* ---------- Khám phá ---------- */
 const DISCOVER=[['#evo','Chữ Hán biến hình',()=>`Hôm nay: chữ ${evoToday().c} (${evoToday().hv}) đi từ bức vẽ thành chữ`],['#name','Tên tiếng Trung của bạn',()=>'Xem họ tên bạn viết bằng chữ Hán'],['#hv','Thám tử Hán Việt',()=>'Đoán nghĩa từ chưa học nhờ âm Hán Việt'],
  ['#puzzle','Câu đố ghép chữ',()=>'女 + 子 = ? Ghép mảnh thành chữ'],['#tone','Luyện thanh điệu',()=>'Nhìn đường cao độ giọng mình'],['#read','Truyện đọc',()=>'Truyện ngắn chỉ dùng từ đã học'],['#num','Máy luyện số',()=>'Nghe giá tiền, giờ, số điện thoại'],['#garden','Khu vườn chữ Hán',()=>'Trồng cây bằng từ vựng'],['#focus','Góc tập trung',()=>'Hẹn giờ học với tiếng mưa'],['#travel','Du lịch Trung Quốc',()=>'Mỗi bài là một thành phố']];
@@ -16492,7 +16737,7 @@ const BOSS_NEED=['words','dialog','grammar','hanzi','practice'];
 setTimeout(()=>{try{if(!S.en59){S.epaid=S.epaid||{};Object.keys(S.lessons||{}).forEach(n=>{if(lessonStarted(+n))S.epaid[n]=1;});S.en59=1;save();}}catch(e){}},0);
 function enStagePaid(n,k){const x=L(n);S.epaid2=S.epaid2||{};return !!((typeof isPremium==='function'&&isPremium())||!EN_STAGE[k]||passed(n)||(x.stages&&x.stages[k])||(S.epaid&&S.epaid[n]===1)||S.epaid2[n+':'+k]);}
 function energyGate(n,k){k=k||'words';if(enStagePaid(n,k))return true;const c=EN_STAGE[k],v=enGet();
-  if(v>=c){S.epaid2[n+':'+k]=1;enSet(v-c);setTimeout(()=>gardenToast(`${enBolt(16)} −${c} năng lượng · ${STG_NAME[k]} Bài ${n}. Còn ${enGet()}/${EN_MAX}.`),400);return true;}
+  if(v>=c){S.epaid2[n+':'+k]=1;enSet(v-c);setTimeout(()=>enFly(c,`${enBolt(16)} −${c} năng lượng · ${STG_NAME[k]} Bài ${n}. Còn ${enGet()}/${EN_MAX}.`),400);return true;}
   const due=dueWords().length;
   app.innerHTML=`<div class="stack engate"><div class="panel stack engcard">
     <div class="engart">${enBolt(64,'#ffd84d')}<img class="bao" src="${petSrc()}" alt="Tiểu Long Hổ" width="110" height="128"></div>
@@ -16738,7 +16983,7 @@ function gSnap(g){const now=Date.now();return {lv:LEVEL,decor:(g.decor||[]).slic
   const ripe=p.gr>=100?(p.rp||now):now+gLeft(p);return {l:p.l,pot:p.pot||0,pk:p.pk,ripe:Math.round(ripe),wilt:Math.round((p.rp||ripe)+wiltWin(p)),gr:Math.round(p.gr||0),st:p.st||0};})};}
 let gPubT=0,gPubBusy=false;
 function gPublishSoon(){clearTimeout(gPubT);gPubT=setTimeout(gPublish,1500);}
-async function gPublish(){if(!gOnline()||gPubBusy)return null;gPubBusy=true;try{const g=G();const j=await frApi('POST','/v1/garden/sync',{snap:gSnap(g)});window.__gTools=j.tools;
+async function gPublish(){if(!gOnline()||gPubBusy)return null;gPubBusy=true;try{const g=G();const j=await frApi('POST','/v1/garden/sync',{snap:gSnap(g)});window.__gTools=j.tools;window.__gPubAt=Date.now();
     if(j.acts&&j.acts.length){let ch=false;j.acts.forEach(a=>{if(a.kind==='bite'){gardenToast(`🐶 Tiểu Cẩu đã cắn <b>${esc(a.name)}</b> khi bạn ấy lén trộm cây của bạn! Bạn ấy bị trọng thương 3 ngày.`);return;}const p=g.plots[a.plot];if(!p||!p.l||p.pk!==a.pk)return;const nm=PLANTS[p.l][0];ch=true;
       if(a.kind==='water'){p.bst=(p.bst||0)+plotDur(p)*(a.bf?0.2:0.1);p.helpN=(p.helpN||0)+1;gardenToast(`💛 <b>${esc(a.name)}</b> đã tưới hộ cây ${esc(nm)} của bạn, cây lớn nhanh thêm ${a.bf?'20% (Bạn thân)':'10%'}!`);}
       else{p.st=Math.min(0.4,(p.st||0)+0.2);gardenToast(`⛏️ <b>${esc(a.name)}</b> đã lén trộm 20% cây ${esc(nm)} chín của bạn! Thu hoạch sớm kẻo bị trộm tiếp.`);}});
@@ -17382,7 +17627,7 @@ function railsSync(){const r=document.documentElement,act=railsActive(),L=act&&r
   else if(l){l.remove();if(wtOn())try{wtMount();}catch(e){}}
   if(R){if(!rr){rr=document.createElement('aside');rr.id='rrail';rr.className='rail';rr.setAttribute('aria-label','Nhiệm vụ và khám phá');document.body.appendChild(rr);
       rr.addEventListener('click',e=>{if(e.target.closest('[data-rr="off"]'))railSet('r',false);});}
-    rr.innerHTML=rrailHTML();{const b=rr.querySelector('#qclaim');if(b)b.onclick=()=>{const q=QD();if(q.claimed)return;q.claimed=true;const g=G();g.coins=(g.coins||0)+20;g.water=(g.water||0)+5;addXp(10);save();try{sfx('coin');confetti();}catch(e){}gardenToast('Rương quà: <b>+20 Nguyên bảo, +5 giọt nước, +10 XP</b>');setTimeout(railsSync,600);};}
+    rr.innerHTML=rrailHTML();{const b=rr.querySelector('#qclaim');if(b)b.onclick=()=>{const q=QD();if(q.claimed)return;q.claimed=true;const g=G();gRefCoins(g,20,'qd:'+q.d,'Rương quà nhiệm vụ ngày');g.water=(g.water||0)+5;addXp(10);save();try{sfx('coin');confetti();}catch(e){}gardenToast('Rương quà: <b>+20 Nguyên bảo, +5 giọt nước, +10 XP</b>');setTimeout(railsSync,600);};}
     app.querySelectorAll(':scope > .quests, :scope > .disc').forEach(x=>x.remove());}
   else if(rr)rr.remove();
   if(act&&!railOn('r')){if(!tab){tab=document.createElement('button');tab.id='rrtab';tab.type='button';tab.title='Hiện nhiệm vụ và khám phá';tab.innerHTML='<span>📋</span><b>Nhiệm vụ</b>';tab.onclick=()=>railSet('r',true);document.body.appendChild(tab);}}
@@ -18139,7 +18384,7 @@ function gshLoad(){if(GSH)return GSH;let shared=null;try{shared=JSON.parse(local
   if(shared!==GSH)try{localStorage.setItem(GSH_KEY,JSON.stringify(GSH));}catch(e){}
   return GSH;}
 function G0(){const g=gshLoad();if(S.garden!==g)S.garden=g;
-  if(!Object.getOwnPropertyDescriptor(g,'coins')||!Object.getOwnPropertyDescriptor(g,'coins').get){delete g.coins;Object.defineProperty(g,'coins',{get:()=>SHOP().coins,set:v=>{v=Math.max(0,Math.round(+v||0));if(v===SHOP().coins)return;const dd=v-SHOP().coins;SHOP().coins=v;shSave();renderWallet(true);try{walOp(dd,dd>0?'Khu vườn và nhiệm vụ':'Mua trong Khu vườn');}catch(e){}},enumerable:false,configurable:true});}
+  if(!Object.getOwnPropertyDescriptor(g,'coins')||!Object.getOwnPropertyDescriptor(g,'coins').get){delete g.coins;Object.defineProperty(g,'coins',{get:()=>SHOP().coins,set:v=>{v=Math.max(0,Math.round(+v||0));if(v===SHOP().coins)return;const dd=v-SHOP().coins;SHOP().coins=v;shSave();renderWallet(true);try{walOp(dd,dd>0?(WAL_CTX&&WAL_CTX.why)||'Khu vườn và nhiệm vụ':'Mua trong Khu vườn',dd>0&&WAL_CTX&&WAL_CTX.ref?{ref:WAL_CTX.ref}:null);}catch(e){}},enumerable:false,configurable:true});}
   if(!g.plots){g.plots=[{},{},{},{}];g.xp=0;g.harvest={};g.decor=[];g.correct=0;g.unlocked=1;g.planted=0;g.helped=0;}
   g.xp=g.xp||0;g.harvest=g.harvest||{};g.decor=g.decor||[];g.correct=g.correct||0;g.unlocked=Math.min(NL,Math.max(g.unlocked||1,1));g.sh=1;
   gGrowSync(g);return g;}
@@ -18208,8 +18453,13 @@ function bulkSow(){const g=G();const empty=g.plots.map((p,i)=>(!p||!p.l)?i:-1).f
 function bulkHarvest(){const g=G();const ripe=g.plots.map((p,i)=>p&&p.l&&!p.wilt&&(p.gr||0)>=100?i:-1).filter(i=>i>=0);if(!ripe.length){gardenToast('Chưa có cây nào chín.');return;}
   if(!rentOn('harv')){rentBuy('harv',bulkHarvest);return;}
   harvestMany(ripe,'🐱 Tiểu Mao đã thu hoạch');}
-async function harvestMany(idx,label,byPet){const g=G();if(gOnline())try{await Promise.race([gPublish(),new Promise(r=>setTimeout(r,2500))]);}catch(e){}
-  let sum=0,n=0,unlock='';const names=[];idx.forEach(i=>{const p=g.plots[i];if(!p||!p.l||p.wilt||stageOf(p.gr||0)<4)return;const l=p.l,coins=byPet?HARV_PRICE[l]:harvVal(p);sum+=coins;n++;g.coins+=coins;g.harvest[l]=(g.harvest[l]||0)+1;g.plots[i]={pot:p.pot||0};gqTick('harv1');if(!names.includes(PLANTS[l][0]))names.push(PLANTS[l][0]);});
+/* 5.154: mỗi cây chỉ được trả tiền 1 lần trên máy chủ (mã cây pk), kể cả khi 2 máy cùng thu */
+function gRefCoins(g,n,ref,why){WAL_CTX={ref,why};try{g.coins=(g.coins||0)+n;}finally{WAL_CTX=null;}}
+function gHarvCoins(g,coins,p){WAL_CTX=p&&p.pk?{ref:'hv:'+String(p.pk).slice(0,50),why:'Thu hoạch '+((PLANTS[p.l]||[''])[0])}:null;try{g.coins+=coins;}finally{WAL_CTX=null;}}
+/* 5.154: trước đây mỗi lần thu hoạch chờ máy chủ tới 2,5 giây (bấm như bị đứng). Nay chỉ chờ khi lâu chưa hỏi, tối đa 1,2 giây */
+async function gPubFresh(){if(!gOnline()||Date.now()-(window.__gPubAt||0)<90e3)return;try{await Promise.race([gPublish(),new Promise(r=>setTimeout(r,1200))]);}catch(e){}}
+async function harvestMany(idx,label,byPet){const g=G();await gPubFresh();
+  let sum=0,n=0,unlock='';const names=[];idx.forEach(i=>{const p=g.plots[i];if(!p||!p.l||p.wilt||stageOf(p.gr||0)<4)return;const l=p.l,coins=byPet?HARV_PRICE[l]:harvVal(p);sum+=coins;n++;gHarvCoins(g,coins,p);g.harvest[l]=(g.harvest[l]||0)+1;g.plots[i]={pot:p.pot||0};gqTick('harv1');if(!names.includes(PLANTS[l][0]))names.push(PLANTS[l][0]);});
   if(!n)return 0;touch();save();queueSync();gPublishSoon();try{confetti(70);sfx('coin');}catch(e){}
   gardenToast(`${label}: <b>${n} cây</b> (${names.slice(0,4).join(', ')}${names.length>4?'…':''}) <b>+${sum} ${YB}</b>`);if(location.hash==='#garden'&&!document.querySelector('#gscene.play'))viewGarden();return n;}
 /* Tiểu Long Hổ (Plus): tự thu hoạch mọi cây chín khi mở app hoặc đang ở vườn */
@@ -18236,9 +18486,9 @@ function chooseSeed(i){const g=G();let d=document.getElementById('gdlg');if(!d){
     gardenToast(`🌱 Đã gieo <b>${PLANTS[l][0]}</b> (−${c} ${YB}). Chín sau ${fmtLeft(gLeft(g.plots[i]))}, thu hoạch được ${HARV_PRICE[l]} ${YB}.`);viewGarden();queueSync();});
   if(!d.open)d.showModal();}
 async function harvest(i){const g=G();let p=g.plots[i];if(!p||!p.l)return;if(p.wilt){clearWilted(i);return;}
-  if(gOnline())try{await Promise.race([gPublish(),new Promise(r=>setTimeout(r,2500))]);}catch(e){}
+  await gPubFresh();
   p=g.plots[i];if(!p||!p.l||stageOf(p.gr||0)<4)return;const l=p.l,[nm,ch]=PLANTS[l],dc=gDecay(p),coins=harvVal(p);
-  g.coins+=coins;g.harvest[l]=(g.harvest[l]||0)+1;g.plots[i]={pot:p.pot||0};gqTick('harv1');
+  gHarvCoins(g,coins,p);g.harvest[l]=(g.harvest[l]||0)+1;g.plots[i]={pot:p.pot||0};gqTick('harv1');
   touch();save();queueSync();gPublishSoon();try{confetti(70);sfx('coin');}catch(e){}
   gardenToast(`🧺 Thu hoạch <span class="han">${ch}</span> ${esc(nm)}: <b>+${coins} ${YB}</b>${p.st?` (bị trộm ${Math.round(p.st*100)}%)`:''}${dc<1?` (héo, còn ${Math.round(dc*100)}%)`:''}.`);viewGarden();}
 function clearWilted(i){const g=G(),p=g.plots[i];if(!p||!p.wilt)return;const [nm]=PLANTS[p.l];g.plots[i]={pot:p.pot||0};g.wilted=(g.wilted||0)+1;save();queueSync();gPublishSoon();
@@ -18265,7 +18515,7 @@ function gmDlg(html,yes,onYes,onNo){let d=document.getElementById('gmdlg');if(!d
   d.onclose=null;d.querySelector('#gmno').onclick=()=>{d.onclose=null;d.close();onNo&&onNo();};d.querySelector('#gmyes').onclick=()=>{d.onclose=null;d.close();onYes();};d.oncancel=e=>{e.preventDefault();d.close();onNo&&onNo();};d.showModal();}
 function gmPaidToday(key){const d=shDay();d.enp=d.enp||{};return d.enp[key]||0;}
 function gmEnergy(key,onOk){try{if(window.__T&&window.__noEn)return true;if(typeof isPremium==='function'&&isPremium())return true;const v=enGet();
-  if(v>=1){enSet(v-1);setTimeout(()=>{try{gardenToast(`${enBolt(16)} −1 năng lượng · ${GM_NAME[key]||'Trò chơi'}. Còn ${enGet()}/${EN_MAX}.`);}catch(e){}},300);return true;}
+  if(v>=1){enSet(v-1);setTimeout(()=>{try{enFly(1,`${enBolt(16)} −1 năng lượng · ${GM_NAME[key]||'Trò chơi'}. Còn ${enGet()}/${EN_MAX}.`);}catch(e){}},300);return true;}
   const n=gmPaidToday(key),cost=50*(n+1);
   gmDlg(`<div class="label" style="color:#b8860b">Hết năng lượng</div><h3 style="margin:4px 0">Chơi ${esc(GM_NAME[key]||'trò này')} bằng Nguyên bảo?</h3><p class="small muted" style="margin:0">Mỗi ván tốn 1 năng lượng. Hết năng lượng, lượt thứ ${n+1} trong ngày của trò này tốn <b>${cost} ${YB}</b> (bạn có ${SHOP().coins}). Năng lượng tự hồi +1 mỗi 3 giờ, hoặc ôn tập để nạp. <a href="#premium">Gói Pro</a> chơi không tốn năng lượng.</p>`,`Chơi · ${cost} ${YB}`,()=>{
     if(!spend(cost,'Chơi '+(GM_NAME[key]||'trò chơi')+' khi hết năng lượng'))return;const d=shDay();d.enp[key]=n+1;shSave();if(onOk)onOk();},null);
@@ -18970,7 +19220,7 @@ if(window.__T)window.__u78={setBotMs:v=>{DUO_BOT_MS=v;},duoBotMatch,botStep,botR
 function evChestHTML(){let cr=[];try{cr=chestReady();}catch(e){}return cr.length?`<a class="evban chestban" href="#shop" data-shoptab="chest" style="--ec:#b8860b"><span class="evic">🎁</span><span class="evtx"><span class="label">Rương mốc</span><b>Bạn có ${cr.length} rương chưa mở!</b><small>${esc(cr[0][1])} · bấm để mở</small></span><span class="evgo">→</span></a>`:'';}
 function evAllHTML(){let eb='';try{eb=evBanner();}catch(e){}return eb+evChestHTML();}
 function questLeft(){try{const q=QD();if(q.claimed)return 0;const ks=qPick();const done=ks.filter(k=>qVal(k)>=QPOOL[k][1]).length;return done===3?-1:3-done;}catch(e){return 0;}}
-function bindQuestHere(root,redraw){const b=root.querySelector('#qclaim');if(!b)return;b.onclick=()=>{const q=QD();if(q.claimed)return;q.claimed=true;const g=G();g.coins=(g.coins||0)+20;g.water=(g.water||0)+5;addXp(10);save();sfx('coin');confetti();gardenToast('Rương quà: <b>+20 Nguyên bảo, +5 giọt nước, +10 XP</b>');setTimeout(redraw,900);};}
+function bindQuestHere(root,redraw){const b=root.querySelector('#qclaim');if(!b)return;b.onclick=()=>{const q=QD();if(q.claimed)return;q.claimed=true;const g=G();gRefCoins(g,20,'qd:'+q.d,'Rương quà nhiệm vụ ngày');g.water=(g.water||0)+5;addXp(10);save();sfx('coin');confetti();gardenToast('Rương quà: <b>+20 Nguyên bảo, +5 giọt nước, +10 XP</b>');setTimeout(redraw,900);};}
 function viewEvents(){stopGames();const ev=evAllHTML();
   app.innerHTML=`<div class="stack evpage"><section class="addhero evhero"><div class="addicon han" aria-hidden="true">庆</div><div style="min-width:0"><div class="label">Mở rộng</div><h1>Sự kiện & Nhiệm vụ</h1><p>Sự kiện đang diễn ra, 3 nhiệm vụ mỗi ngày và rương quà. Xong cả 3 nhiệm vụ được mở rương: +20 ${YB}, +5 giọt nước, +10 XP.</p></div></section>
     ${ev?`<div class="stack evlist"><h3 style="margin:0">🎉 Sự kiện</h3>${ev}</div>`:'<div class="panel"><h3 style="margin:0">🎉 Sự kiện</h3><p class="small muted" style="margin:4px 0 0">Hiện chưa có sự kiện nào. Sự kiện mới sẽ hiện ở đây và trong Thông báo.</p></div>'}
@@ -21081,7 +21331,7 @@ function hzCompHTML(ch){const C=window.COMP&&window.COMP[ch];const d=STROKES[ch]
 /* Ô viết chữ tự hồi phục: gói nét đến muộn / tải hỏng / CDN treo → tải lại gói, vẽ lại khi có dữ liệu, trong lúc chờ hiện chữ mờ ngay giữa ô */
 let hzPackTry=0;
 function hzEnsurePack(){if(Object.keys(window.STROKES||{}).length>80||hzPackTry>=3)return;hzPackTry++;const L=window.HSK_LEVEL||(typeof LEVEL!=='undefined'?LEVEL:2);
-  try{const s=document.createElement('script');s.src='packs/hsk'+L+'-strokes.js?r='+Date.now();s.async=true;document.head.appendChild(s);}catch(e){}}
+  try{const s=document.createElement('script');s.src='packs/'+(window.HSK_CUR?'n':'hsk')+L+'-strokes.js?r='+Date.now();s.async=true;document.head.appendChild(s);}catch(e){}}
 /* Bộ vẽ nét chỉ hiểu màu #hex / rgb(): đổi mọi màu giao diện (kể cả color-mix của giao diện tùy chỉnh) sang rgb() trước khi vẽ */
 let hzCv=null;
 function hzRGB(v,fb){try{const raw=getComputedStyle(document.documentElement).getPropertyValue(v).trim();if(!raw)return fb;if(/^#[0-9a-f]{3,8}$/i.test(raw)||/^rgba?\(/i.test(raw))return raw;
@@ -22555,7 +22805,7 @@ const VO_NAME={m1:'Vân Dương · nam (giọng chính)',f1:'Tiểu Tiểu · n�
   m2:'Vân Hy · nam trẻ',m3:'Vân Kiện · nam',m3o:'Vân Kiện · trầm, chậm',boy:'Vân Hạ · bé trai'};
 const VO_SAMPLE={m1:'你好！我叫大卫，很高兴认识你。',f1:'你好！我叫玛丽，很高兴认识你。',boy:'你好！我叫小明，很高兴认识你。',m2:'你好！我叫张东，很高兴认识你。',m3:'你好！欢迎你来中国。',m3o:'孩子，慢慢来，别着急。',
   f2:'你好！我叫李月，很高兴认识你。',f3:'你好！我叫王方，很高兴认识你。',f3s:'孩子，快来吃饭吧！',f4:'您好，请问您要点什么？',f4s:'同学们好！今天我们学习第一课。'};
-const VO_KEYS=new Set('004bb489,005fffbe,00651485,0079669c,007c215b,0089f6c9,008fe90b,00ab0234,00d61e75,00d6e3d6,00d95587,00e589c1,01058463,010d8b12,01113c5a,0117cb27,012dd542,01631aa4,017066a8,01bd68aa,01e61689,020dba2d,021385af,022477ac,0239326b,02516d5e,02a4901e,02ac3525,02bc60ec,02c8a35f,02d2acad,02dbeae1,02f08c37,02f3325a,031043fa,0312e615,031a6a32,03238db7,037152b3,03addd90,03cae0e7,03e26711,03f88e8b,03fce875,044252a2,047c39cd,048d1f54,0499e7a4,04a80a94,052fd7ec,055c9908,055ea87c,05d65062,06042c8f,0612b225,06412ad7,0669e1cc,06910f8d,069d75a5,06a9a6d0,073620a3,0738ea92,073c5a68,074b2937,0758db13,07817e62,079fef3a,07bc736b,07d4fe1b,07f2c32e,07f812bc,08071305,08336989,087008b7,0875c6b2,088bf664,08998c60,089b137a,08cdb589,08ebd5fa,08f18bc2,090eaaf1,090fa2b2,093d13c8,09443bf5,0957b18a,09a369c3,09bcc3f1,09d669f9,0a04f2c4,0a3e32f9,0a494462,0a5a0c45,0a888fae,0a8e7e38,0ab93deb,0af8f0ef,0b09970e,0b0b1431,0b205c93,0b2cdf94,0b485d69,0b4d5b11,0b6818d0,0b83f43b,0ba15ada,0bb9df59,0c1210d0,0c3afd5c,0c5a0f2c,0c9cc38d,0ca73527,0cb0d079,0cced73f,0ce70856,0cea6463,0cff7f34,0d0f5fbf,0d581195,0d79310e,0ddc191d,0de95f57,0dfe3016,0e123004,0e129367,0e44dd39,0e70087e,0e7bff03,0e89abf0,0e9680c8,0ea05ec7,0eaf2853,0ebc977d,0ecaebfa,0ef88c31,0f06c9db,0f80f5ab,0f947fe8,0f98b03a,0f9d5e64,0fb8a9cf,0fc5f988,0fc94f7a,0fc98309,0fdf5f49,0fe6bafb,0fe8af3a,0ff7eecb,10092d5f,1012c767,102e7782,1039c6a5,10550b6c,1063d21b,106d8c92,10b260d4,10e147db,11015cee,11027506,110cc4a1,11148d8a,11387db0,115282aa,1159ffb1,116b546b,11c00476,11c36bed,11e49668,11e7d5d1,124acdb8,1261ca7f,12836d94,129e3bd6,12babb24,12bd2797,12e0c710,130413fa,130add25,131daf26,134c155b,138bb010,13b5f369,13c9da13,13df12fd,13df6a96,13e36648,13ec2a14,1405221a,1412477a,145ab6f4,1463ce84,1469fbe8,147d7ba4,1489a37c,1493ceb7,1499d846,149a28d0,14d90f1d,15061f8d,15440d35,156d0f2e,157a69be,15a180b0,15aecd54,15ee17a2,15fca77f,16139a5e,165075ac,166aa0c7,167a63cf,1695eee4,170b1a93,17441dff,174bdfc4,17740561,17859172,1799bd53,17cc1623,18171b2a,182d6bc0,183d6367,1856809a,185d38a9,18df3fd7,18e2f428,18e845f6,18fbdf96,1901cd25,191755da,195845b7,196098b8,196965ab,19a11f13,19da0f38,1a0300b2,1a0a870a,1a52e86d,1a6fdb64,1a715de1,1a92fdc2,1a9920c4,1aa536b1,1ab8f83b,1abc9ee5,1ac19526,1aca58e7,1aec9bf9,1b1186b4,1b2ab8c2,1b698cdf,1b8f8ea1,1bbe3031,1bc16691,1bd2ceb8,1bf3bcc2,1c20a3ad,1c23816a,1c3e45d5,1c471fd5,1c582f41,1c791156,1caf7b03,1cc6f397,1cd2324f,1d048a21,1d1282f3,1d34cd9a,1d3a6abb,1d583835,1d8c80c9,1dafd8eb,1de4aa6e,1e13383a,1e16fe56,1e42c453,1e6c48d2,1e9de4b1,1ea51dca,1ea6abc2,1f1632ac,1f172454,1f8f3dc7,1fbdf5c6,1fda05af,1ff4766b,1ff9f74d,200224cd,20036ea6,2012cb9b,2031e131,204e4932,20b4bd4d,20dd31fc,2179d815,21837f01,21e9b2fc,2226c254,2266984e,22671c73,22739219,227609a6,22c786b7,22e6ecf9,22e9ea1c,230ef4ec,2319093c,233b460c,2342f303,23569478,23b8624e,23c0369b,23c413cc,23dee967,2405179a,242e98ba,2438b301,245ac4d2,246f35b9,2478ab63,24ab7ba8,24af8357,24c487dd,24c6187f,24eda61f,250e8b87,252598b3,253ed30f,255bae9a,25943432,259479c9,25ebbacb,260bef0d,266d53cc,26748a67,269dbfe2,26a5adc5,26b6d574,26c759c6,2700e2c9,272e7b59,279f4d8e,27ecb3a9,28160bf8,28a2d5fa,28b25160,28c5795d,28c79703,28e717b2,29148164,291e5601,293913f5,29401553,29989389,29a480ef,2a24c8a3,2a5410c9,2a910b51,2ae5e998,2af5ec8f,2b7f5600,2b82aaab,2b909613,2bc5387b,2c28820d,2c69b920,2c71362c,2c7bd910,2c8b6ab6,2c96bd9c,2c9f5447,2cacd65b,2cb5ce98,2cd169a3,2d0e8d32,2d2c94ed,2d2e7b21,2d6121bb,2d94f05f,2db8101f,2dbc56a5,2dd8803d,2ddcf2b2,2dea77b8,2e447fab,2e55a35c,2e5a55b1,2e5c05d5,2ea7edcd,2eadc6ad,2eaf47a2,2eb1bcb2,2ed37ca7,2eefeee3,2f140fd0,2f6e2fbd,2f9ee198,2fa27028,2fe172fe,3025b026,304157f0,30587fbe,3063f91d,30736725,30834a21,308ed01d,30a2fdd3,31019fad,31355fb0,3139a797,315e9818,315fcb18,316134f2,3182e94a,319c6f8f,31eccad6,31f207fe,320018db,32364436,323f3d50,3248f762,3270d084,3296914b,32db7bd9,32fbbaa3,331c3b92,331da7cb,334869d2,337e0228,33921ca0,3399f9de,33a9d175,33acd6ca,33b8c894,33d3280e,33d86be0,342dd5cd,3442b325,34743684,34cb43a4,34d67458,34ebc131,34fd95b9,35120866,351d528a,351dd423,3538b5dd,353b6a57,35551e04,355f111c,35715ef0,359a1144,35af48bf,3605258e,3632f20b,36c73390,370c38b7,37407a0e,37421dd1,3747ce7f,374dbdb2,3756900d,377de426,378e6338,379bb88e,382895b5,3834d6bc,384bd021,3863fb28,3873f24b,38bf6e86,38c205df,38d0ecec,392a5ba3,393fc702,3969a89c,39abb299,39c0291e,39eec26f,39f2ae08,3a018b81,3a5042a2,3a9510bf,3ae0a6bd,3aef3a29,3af237f9,3b2ad2c3,3b2c9155,3b52c740,3ba3696f,3baa7718,3bf294ad,3bfdec63,3c39dbfc,3c659e4d,3c6c5e66,3c921c6c,3cc9ad92,3ccf3779,3cfacacd,3d16233c,3d2ea2a4,3d45eec8,3d701bf5,3d7097ce,3d871244,3d93b4b3,3d9e3377,3da268d0,3dee9d58,3df0e8d5,3e12edb7,3e281196,3e343767,3e3625cc,3e63236c,3e78d306,3e9dd636,3eb0b24a,3ec3f7bb,3eef5b1c,3f158eb3,3f2fa904,3f31d7d5,3f32f3f1,3f58c355,3f5fb72a,3f6a862d,3f7ee859,3f939955,3febfd95,3ff7dd82,403a45b7,403e91d7,404b4511,4080bd35,40ac5906,40c24b95,40e787ec,40edadcd,4114ef32,4117d682,411ad5bc,4130c5da,41430f43,41660a4f,4183746f,41a2a37a,41a7a2fb,41b810dc,41bbb167,41f1cff9,41f34b4a,4210f184,42161e19,422599a1,4230b63f,423e9c27,4258c26b,426b3252,426e3a2b,426f218c,4276acfe,428d6604,429a24ee,42c5f659,42dd21b4,42e3b1a2,431c1d3a,4320eca1,43218852,432cf375,432e8f06,433f51a2,436af504,43827862,43a2ab1e,43daa049,43e3d0ad,43f8517d,442279a7,442a0812,44335f35,44339eaf,444d105d,448ec783,44a44d56,44a589e4,44b60313,44e88928,44f4a2b5,45121353,45236675,4554fdf9,45553c6b,457bb75c,4580b6d1,458bae99,458cd1a7,45a6d20e,45d0f365,45dc506d,45e48cda,45e6a7f4,45ea5af1,46684802,468740f2,468e4feb,46924f20,46abd039,46e76c70,470b38e4,470e32ee,4734b7eb,4789af6f,478ad846,479331af,47adac53,47cd1877,47e454be,47e61a4b,48047061,480fd952,4862bf73,48aaf940,48b61b01,48cee102,48fd1093,4919d2b4,493323a3,493748ba,49394c7c,495dfa91,49a83338,49aeaeb2,49b4a8c6,49da0e98,4a0018ee,4a4d39cb,4a87724d,4a9c95aa,4aa3eea2,4aae7814,4ab29a86,4ab8176d,4abd5427,4ad361d2,4ae92fc3,4af0e69c,4af6a685,4b3218cf,4b39a9c6,4b80a796,4b89b533,4b93daaa,4b97989e,4ba59ce8,4baa65f3,4bb4051b,4bbfa705,4be44fc3,4bf2c572,4c0e1bbe,4c316f53,4c6ea14c,4c7b3259,4ca0abb7,4ca2ebb3,4cdad5ae,4cdeeabb,4ce5990e,4ceacf5b,4d226686,4d41b902,4db26d79,4dbbc2ed,4e05b5f1,4e1afdb1,4e1b13b7,4e21d3b3,4e26aa37,4e4394dc,4e481444,4e5ee298,4e757cd8,4ed052e6,4ed8de36,4f210a8a,4f605ddb,4f63a8f3,4f7b8e35,50474328,5058c963,50aad12d,50d50da4,50d7d402,50ff7131,51031b28,5137976f,5167287e,516d0783,51707000,51776dbb,51915fe5,51c67102,51e38d0f,52302f99,523acc69,52a79842,52a9fd1d,52be125b,530fb186,533852d9,5369b2fe,53727339,5387ec19,53ad5524,53df17f8,53f29e47,541253c8,54277781,5430fd47,54527980,547c467e,5494d777,54c355d8,54ca377c,54d63ec7,54f067de,551a0f80,55237371,553b771d,55415553,55503c61,5550ab21,555dd5b0,558e2fb5,55ae24a5,55b01963,55b2e5fa,55c7daac,55d2395d,55f0df66,560e8da6,562160ce,564e5fda,56731735,567b68ea,567c15cc,56b52556,5710eca3,57180ea8,5740ed68,5745eb63,57587741,576fcde7,57a74d59,57c60368,57d687be,57e7d025,57edcb41,58026232,5813c74d,581b5bbc,582d79fd,583d807b,586756d9,58717287,587f5799,5883329d,58a6d853,58b4d828,58c3076f,58cf54b0,58d33828,59055234,5909069c,59156dba,591c5963,593ac2f6,594690f6,5969ab96,5971f939,5995d540,59aac1dc,59aade33,59afaaa7,59bc02cf,59d2742a,59e1620e,59ffbdf4,5a33fcb6,5a4f5cfa,5ad53073,5aea2c7d,5b2864d3,5b2d5001,5b3ddfc9,5b41518b,5b582913,5b649207,5b6e9f7f,5b731c64,5b805097,5bcb2556,5c11ad62,5c521d8a,5c594cef,5c6f6b9d,5c9fc314,5cbd1884,5d12fe6e,5d25e241,5d380ea4,5d3cd9d6,5d660487,5d7da68b,5d877f85,5da338ff,5db90a64,5dea231a,5e05bd2b,5e11a1fe,5e2041ba,5e440138,5e6daa32,5e6f1968,5e7019b8,5ed6ba22,5ef61b9e,5f110d5b,5f158e21,5f2b8bb9,5f2f5f92,5f32f0ea,5f5b69fa,5f620c9f,5f86b76b,5f9e0e25,5fb94f03,5fddf870,60497e09,60abec76,60bff69a,60c7e5c1,60dc55c7,60f7f855,60fb830f,610147cc,610b1f91,6113a744,61456f76,614ee63a,615976a4,61727c78,618cd3a4,6197a0e1,61eb2ba1,62759ad9,627b7c85,6285dfe5,628b7aa6,628f8c03,628fd220,62a9d3cc,62b0f496,62caaaa8,62da1626,62dceb4c,62f40c90,62f994e6,6312bed9,6338c5b1,63980528,639f496b,63a66d5c,63e149db,63e97240,63e98196,642dbcee,6440fa8d,646ff963,647055d6,6479cbe1,64a3194b,64c8480c,64fe8c91,65138e65,6531c13d,653354d3,654f1020,655b2f52,65846277,65b69870,65d9114d,660e5ae2,6617469e,661c6c67,6632b79d,663464c5,6634da6e,666d9fe7,6690fd02,6698f6d7,66a20a35,66b846f7,66ed294e,66f2111d,6709d4ad,6717d65e,6726bb7b,677e2622,67da16da,67fe29a6,68377aa2,6837a9ea,688a3a10,68ca1ba3,68cb559f,68d465b2,68dfbfb8,69035f25,690bc530,693219de,69352f0d,694d928b,695bc003,69bd6a7c,69c9baee,69e9a173,6a00515b,6a6170d0,6a6893a6,6a85f537,6a8e2f06,6b075c28,6b382688,6b45d858,6b522906,6b62566a,6b78cb38,6b7e6382,6b84a9da,6bc84579,6bcd4934,6bcff3fe,6bec6ce0,6c561f12,6c6e62e0,6c9e9899,6cbfbf90,6cdb89d6,6cf66c58,6d18dd3d,6d30ba20,6d55028b,6d58e3bb,6d66bc10,6d676cf2,6d7491d8,6d970eae,6df1abae,6e00be19,6e0e7305,6e2e0771,6e347eb0,6e34fa30,6e48fd04,6ebfb4cd,6ed4ad4e,6eeb7b33,6ef12fc9,6ef5d63e,6f07bbb2,6f23753d,6f29830b,6f468942,6f5d6a6b,6f6cbaff,6f6e8dc4,6f9cf416,6faa27e7,6fc3e2ea,6fc4b62d,704ec62c,70505d54,70537bbe,706e1ac9,706ed13c,70733a54,70b20292,70b51d6b,70ccd854,7103d019,710c8218,711a438e,71262322,712fbe08,714f959c,71591bac,7166c797,71915a20,7192a81d,71a5065a,71ae3dfb,71c1ca66,71e72f7b,71e9d6f0,71f31863,72002213,72026d32,7203d297,7206aeb8,720e4b50,721e8a5e,722775d8,72302967,7230bce2,7288c4c1,72a002b8,72c8538c,72de191b,72e67597,7311743d,738e40c5,73b6c99a,73f97427,7437d510,74828538,74986ca1,74d91c7f,750d40a4,75527435,7562e800,757a53cc,7588dc1c,75a2a4cd,75fef0b3,76137b32,76222664,7671b8d7,768bb11f,7699b12d,769d3cc4,76bff692,76c83e31,76f25f9e,7705ae2f,7729c4ae,7753c834,776a8aa1,778492ee,7790e422,779156dc,7792d75e,779cb4c6,77a56a01,77aa77eb,77ab10cc,77b43b48,77b7148b,77bc42c7,77c0d2bb,77cd8442,77fbd620,780b513e,78667739,7893f10b,78ce7bcb,78d95d14,79037a64,790e3c8e,791dc290,792681e3,7936e9b7,79390c64,794c56b7,7953d233,79714830,797b6c43,7983e864,798eecb7,79a48954,79a6724b,79ac09f4,79d321b3,79d449ba,7a1c801b,7a2fe500,7a31c4ce,7a7bf0cd,7a802af6,7a9d3b53,7a9da925,7abd0aa9,7abf8085,7aff7a4d,7b15c44a,7b1d3ebc,7b2105e4,7b4fdcff,7b67e6e1,7b78dcd9,7b807116,7b85fb92,7bab2276,7bb04576,7c14088a,7c3b2fe5,7c415739,7c4f7ba1,7c563ed7,7c7f3d30,7c924f76,7cf97b3c,7d7c3c0e,7dec73b6,7e1753f1,7e1ad4f9,7e2409f9,7e338004,7e6ec05b,7e72af1a,7eb600a6,7ecfd4fd,7edfe031,7efb3987,7f3774e1,7f3c2297,7fc15d07,7ff182e7,8045dc74,804700f2,806d7829,807951f8,808da29b,80a55085,80de0d3f,80dee124,80df181a,80e0ea08,80e42b8c,80e95121,8117082c,811d4175,81500616,816b1741,8197ef98,81b32889,81beb797,81ca8128,81ddfc59,81f9c7e3,82103507,82135653,824d7d84,82985887,82d99d98,82eb6bf7,8303bedc,833b9937,838eefc1,83b7eb0c,83bc56fd,83c80a1d,83d142aa,83f260a4,846303c7,84f3246e,851fd25c,85243276,853a67f7,85603562,85b49d43,85b719bd,85eaa8a9,85fc6718,861317ec,86250d8c,86335240,86569c07,86802127,869c3345,86c3a9ea,87079614,87296afe,872bfc0b,87b203bf,87b91a32,87ca5698,8830021e,8843075f,88726496,887e1707,887e4a33,8888ea7e,88971da1,88979013,889f3178,88b33893,88cf489e,88d07273,8919153e,89306d55,894d12e0,89513a0a,896f15ad,8a04c25a,8a0e8e86,8a4cb163,8a50bab3,8a58bbaf,8a6baf2d,8a6d7009,8a73932b,8acc7c0f,8aec0649,8aff45df,8b051f3b,8b116810,8b1972c8,8b2c10d5,8b3cb99e,8b3de8ae,8b76e236,8bca8606,8bd0447b,8c35a555,8c438c54,8c7a6b7e,8c7c8d6c,8cace810,8cad6efc,8cb3ff1b,8cc301a9,8d356adb,8d502f28,8d8e711e,8dc4ebc6,8de04887,8e246444,8e51de15,8e5277a5,8e621da4,8e76ecd7,8e92713b,8eeebd25,8f411224,8f594a59,8f6aab35,8f7461cd,8faa863d,8fba1509,8fc13049,8fc59e49,8ff9659e,9021ede6,9061a2c9,9077c785,908524af,90a4ab5e,90c37749,90e4ea32,90ff0218,910054b8,913e4b37,91447257,914cc279,91824d1c,918a1fad,91fe7090,92557c6d,928a112a,92bd31a5,92c25ab5,92dec194,930134b4,93543930,9369c86f,93d37d49,943fdff6,9446c116,948c2a8d,94ca8cb6,9501079a,9503f8cd,950949e8,953ac4ca,953d0066,954aaa8c,9573d6ad,95758a74,95964409,96974b4f,969bd293,96c4debd,96c9cd7b,96d15d7f,96ed05ed,971fb4af,972c267d,9767e068,9783393c,97a3045b,97beb028,980e9800,981f51b6,98484ec8,98b34f73,98e07be7,992a7426,99721f63,99abaa78,99d828f9,99ddafde,9a76de3d,9a80c1cf,9a9677c2,9a9dbef9,9ae340ea,9b35cb09,9b489614,9b50ceb0,9b5ea42c,9b5f18ff,9b6334d4,9b897d4b,9bb475a3,9bc8bf98,9be11b97,9bed4d8e,9c022d95,9c3e0356,9c9198ac,9ccf834f,9cd28818,9cfaaaab,9d4bfbb0,9d6283e6,9d64626e,9d877aac,9db5f00c,9dc3a257,9e0d58ac,9e2459f6,9e52ff9b,9e89bb4f,9ea8ff18,9ee23b1c,9eeb3f15,9f450a2c,9f49ed76,9f5baadd,9fa3a408,9fa5c25f,9fb9408e,a04c2df7,a0513d2a,a05d1bb4,a087b290,a0c5d3a3,a0d118ae,a0d5e0fd,a0efd1ba,a0feb2ee,a10c214b,a125626f,a12eda22,a13ed929,a16095c0,a1755895,a1c103a2,a1d12b2c,a2092dcb,a22db29f,a2961aa7,a2bc9e36,a2c58cb7,a2d9c107,a2f01ddc,a2f197da,a3107456,a31a5b3a,a333e504,a33dfa77,a38904bb,a3a6b1e4,a3b778cb,a3dc5f96,a3edb9c6,a3f5203a,a4169308,a41f984a,a426be2a,a429951a,a4a2e5ba,a4ac51a0,a4cec81a,a4d76368,a4ee8ee6,a5256cbd,a56d2bf8,a5cfa404,a5d1ef3e,a5eacb5d,a60f69d8,a6431541,a647810d,a65b1096,a69cfd78,a6c7f9f2,a6ce4bd3,a6dadae3,a6ddc904,a6e6b394,a6eee275,a72b1e79,a743e13e,a764c70a,a7bfae61,a7d179c9,a7d5cec1,a7f0b3ba,a80161b0,a81085da,a82bf237,a84fbc02,a875bf7e,a88b9fcd,a8a3cb3d,a8dfb9af,a8f74939,a93c653b,a98c8411,a9976b38,a9d3ca82,a9e502e0,aa72c5a1,aa9cc780,aaa5a5d3,aab5365e,aadcdc74,ab176b7d,ab3edb7b,ab4c6b0c,ab69b8be,ab904f66,aba36628,abdc49f9,abfd3f15,ac142249,ac2cc8f2,ac2de909,ac2f0794,ac484940,acb4db6d,acbcca52,acc19086,accd8a6b,acfa4c6a,ad029d1e,ad04b989,ad1a39bf,ad2452e4,ad39f7e5,ad3f68fb,ad9275d0,adafc831,adbc3d39,adc6bd9f,addb4fca,ae008cbc,ae77128f,aecab3dd,aed53c4d,aed8d351,aedbb37f,aeecf754,aeed6efb,af0e7ca1,af0f9040,af100630,af303632,af43ea25,af499c30,af95b71e,af967b18,afa35c53,afaca8b0,afd5823c,b008c158,b059b70f,b092a02e,b0960661,b1034e01,b1046862,b1560e39,b18b25de,b199b701,b202d809,b2705079,b2a3e682,b2f99e92,b2fa8491,b2fdebb1,b3379935,b3565f58,b37ba0b3,b39d1f38,b3f9f0ba,b420dcae,b4633bfb,b46b2b93,b49394ea,b4944c78,b4b422ec,b4c4f713,b4cb00a3,b4d4d06d,b4e9ebd1,b51d2d70,b52be336,b55978fd,b5687183,b56ab984,b58b759d,b59f4bee,b5a59611,b5b032ea,b5b6c491,b5d64b37,b5ea2d2a,b62a689f,b64ab665,b666c3b3,b6897cf5,b699d191,b69cfb1d,b6a6db98,b6bf3a81,b6cc918e,b6dcf803,b6fd7db6,b716dcb8,b74efe3d,b7607b54,b797f331,b7adcf62,b8138707,b86df58e,b880f856,b899262b,b8a3e4db,b8bb99f3,b8d7d25e,b92e8444,b93cee3c,b98f264c,b9a7c5e1,b9a82084,b9b9d58f,b9bac647,b9bef6c9,b9e6b62f,b9eee632,ba273aa2,ba2f9f0b,ba2fb6e0,ba419796,ba496303,ba53799a,ba80c6e8,babd44af,bac1ba2c,bb021846,bb489122,bb5aa6c4,bb5d07c8,bb7295a8,bb915973,bba1c079,bbac4d5d,bbba83b6,bc06c36a,bc181567,bc1b59c9,bc29caf3,bc31a5d2,bc6e5c4a,bc7b8f14,bc856c6f,bca19810,bcb0bd9d,bcc0c700,bcfd0ea4,bd17f2e1,bd31e9b4,bd5370cf,bd769c68,bd818029,bd9b3644,bdb88ccc,bdbad040,bdc1afda,bde08065,be1d3c70,be26dab9,be31e3c5,be3729a6,be4ff656,be674a38,be708d96,be715846,be75d9d2,be75e9b4,be8aaf31,be9cd14d,bee03702,bee3c364,bef15d7b,bf33bc33,bf533055,bf573ffa,bfa0fabb,bfa4980f,bfb13ac9,bfe8bf06,bff4ec3c,c016f4de,c01942d6,c01b8ad6,c0321cca,c04c4d40,c04fbc89,c0510753,c072896d,c0789135,c0a0afa8,c0e24659,c1167df4,c123aade,c1517d65,c189f93f,c1d0a218,c2182f58,c22d2534,c26a5e4b,c273534d,c291d3c2,c2952e85,c2bc74a2,c2ff1ba1,c3092223,c3a3d665,c3d3fd15,c41b6705,c44205a3,c442fedf,c452116d,c46b57ec,c48ce652,c49aab28,c4aa47d9,c4aefe55,c4afc58e,c4bf5a26,c4d6d1f2,c4fd9506,c50bf5c3,c52ffdee,c54141e0,c578310d,c5a98903,c5b0ba66,c5e0be75,c60ba27d,c6387fef,c6400bab,c6667991,c681cfa4,c6a63f06,c6b154e8,c6b694f4,c6ec61e6,c6f8910e,c70d9528,c719ed08,c71eb84a,c7294f8f,c7672840,c77a9629,c7a29437,c7b57246,c7f96f02,c8183222,c82b4047,c83896e3,c878231f,c886469f,c88b0c15,c8901444,c89a7771,c8b85611,c8bb8e7f,c8c9c31b,c90e60f9,c931136c,c981fbfe,c9951bfa,c9d7aa3d,c9df48dc,c9f4f12f,ca0191eb,ca148da9,ca53d4f5,ca6abcdb,ca9340d2,ca9a47c8,ca9a987f,caad0708,caea9773,cb11ac13,cb12886a,cb1d4683,cb21df73,cb8540f2,cb959564,cbaba15d,cbbf7ee5,cbc29654,cbd47d62,cbdb9e8e,cbec6116,cc2aabaf,cc58d806,cc5e5c08,cc884cbb,ccb793cd,ccc1d890,ccd00b33,cd2122fd,cd3b7a37,cd3d04cb,cdbd63a1,cdc1d636,cdcd3595,cdeb22c3,cdefb46e,ce048583,ce09c77b,ce2860e7,ce58557e,ce82dd0a,ce844f30,ce899cf0,ce93da6b,cf13cc76,cf1d1835,cf706d3e,cfcbf512,cfe368b8,cffea7bc,d0347f20,d08631cc,d09220f2,d0bb5fdf,d0e02bcb,d0e83049,d0f7bff9,d109f76e,d10ec019,d11426c6,d1189eea,d1271ffb,d130f1f9,d1530e28,d175f68a,d19d71c6,d1f46ca0,d24a02c9,d2581ead,d25854c8,d28710a0,d28fb162,d2914868,d2bd6c23,d2e6172b,d3069190,d32d3968,d33f26de,d395d70b,d3acc837,d3d020d0,d3f8d95a,d41be8ef,d41c576e,d42f8c92,d44e1a9a,d47c1e21,d48429e6,d48a0023,d4a20c51,d4b9cfcd,d4ba1ab2,d4be8bf6,d4fd0e4d,d5279afd,d52ed862,d548ed08,d564eeb7,d57cab8e,d57d54e8,d587296c,d5d884bd,d5de75ee,d5ed05a1,d632deac,d63e6834,d64568ff,d65a3ba4,d65ff54c,d6663d93,d6852749,d6a5e9d7,d6a610ff,d6c47264,d6d60188,d7195d53,d71ce0b0,d725993c,d770406d,d7a2c377,d7a3dfbf,d7e4e569,d817894d,d818d24a,d821ae42,d82ca2a2,d8427584,d84d69fe,d8720194,d897ac20,d8aec938,d8d4241f,d8df9d99,d903aacc,d949ddcf,d94f493d,d963dd95,d987ba0c,d9980444,d9e71bad,d9ef689e,d9efe856,d9f8e7b2,da014c98,da14c245,da2334b3,da3fed83,da4a4fcc,da6a0985,daa81856,daad932b,dac1f24a,dae46064,db1d6421,db3a39f4,db949192,dba14858,dbb6ec04,dbb8bb73,dbf3674b,dc179583,dc1c398d,dc232cfc,dc411ec2,dc474145,dc4ff11e,dc5712fc,dc6543b3,dcabf64f,dd119fa6,dd183561,dd25c8bc,dd290f16,dd380006,ddbc8e84,de1ac486,de348c0e,de45e531,de4a3c5a,de7d52a8,de8b0889,de8dc16c,decad223,ded6c21e,df01d626,df19c6a4,df3377b3,df51cfe9,df69c9cc,df7154cb,dfb33dde,dfb67d54,dfc190d5,e00c1c2d,e00f5bae,e0187f4d,e0215c2f,e051ae0a,e098602c,e0ac8d59,e0c589c6,e0db441a,e0fa33e2,e1219b7b,e14db384,e150bcc9,e1541482,e167b4b0,e182905e,e197d9b8,e20e2519,e21978a8,e26a49ef,e284a328,e2ef303a,e33134c5,e3328cec,e36c28a7,e39b0824,e3f14bef,e41fb45a,e4453430,e45c6b4e,e4a7c983,e4b9d94c,e4ff866a,e5339616,e5518f78,e572742e,e579be09,e581a3c6,e58d1c17,e591dbe4,e5ccd2b8,e5dc0ba2,e5e0a3c7,e6245a28,e65a9f07,e67a035e,e67d194e,e67d64fa,e685d814,e69d972f,e6ab609a,e6b5f9d9,e6b828bf,e6d9ec00,e6de9832,e7321c7c,e73aab38,e748cb59,e7522a8a,e75e87f3,e76b94ff,e785106b,e789b964,e78a8928,e7ad6f4d,e7b80884,e7ccdc19,e7e794c6,e7e96b4a,e80bbe66,e85a9759,e85c1fd3,e86a5bb0,e87a2e54,e90f9d11,e95aaed9,e962840b,e9aa2a8c,e9ad1d34,e9ae8b0b,e9cd689e,ea07e2d2,ea0e92f9,ea21a94c,ea2fc39b,ea34dec2,ea3d7750,ea770645,ea9d65e8,eab8076c,eadedf7a,eaec0774,eb003e61,eb091bb0,eb5a1228,eb6cfb7c,eb9a0ef9,eb9e0f8c,eb9efb98,eba1642c,ec0cbb49,ec5153eb,ec5e8189,ec9da23d,ec9e4831,ecd6288a,ece1ab73,ed13108e,ed150e31,ed529582,ed5c2003,ed6e8d4e,ed7b3952,ed7eb001,ed84ba68,ed997c2c,ed9a4c89,edb76cd3,eddecbec,ede60e28,ee2f77ce,ee33b77e,ee4afc14,ee846c38,eea36517,eebf95e7,eee475e1,ef16dd78,ef34c63b,ef39f433,ef506c7c,ef75eaec,efa36700,efcd03b2,efd0e1d4,f00c9ab4,f012f2d9,f06f25b8,f0806126,f0b3da54,f0b82e8f,f0be059e,f1171579,f12af136,f132c093,f13f1bfa,f1449043,f1590fd8,f17b3398,f191b860,f1a29e36,f1be0d3f,f1cf5103,f1e1e943,f1e98e54,f2143a00,f21aca63,f22e3cba,f239e2d8,f24817a3,f2598ee6,f267b87d,f27176c2,f27760f5,f281632a,f295dc9f,f2ac8485,f2c7c07a,f2ccb2ae,f2cf972a,f2dcb657,f2e05f2c,f2fa4b17,f3046bb2,f326eb32,f37a0132,f3df5845,f400fa73,f4217390,f43156ea,f43af455,f44ad66e,f45c28c6,f4714256,f4bf5c08,f4c842fe,f4d62089,f4df1fb6,f500a0e8,f50eb056,f51be0f7,f51fabf5,f55a5560,f5c08f3e,f5c63aa3,f5f20339,f5ff0852,f619935b,f637c792,f6575b10,f666e26f,f67ddffd,f69bc5bb,f6f856d8,f74f3ade,f77a6cfd,f7b7b9cd,f7c5f030,f7cc0351,f7dc1d10,f7e797b4,f7fbcf2f,f8043063,f8221a74,f8388087,f838c075,f8bc7103,f8ce8bdf,f8e67cf6,f8f83058,f91f732e,f936ec54,f96016e7,f97416ec,f98d9422,f9976181,f99b94ab,f9acc89f,f9b24765,f9bab95c,f9c30cc5,fa097e28,fa59bb7e,fa7d7242,fabf4290,fafa66e1,fafa8147,fb020da4,fb263af5,fb6c60ea,fbce8b64,fbf73faa,fc04b540,fc27435b,fc3cf521,fc448bb7,fc7842f7,fc8166f9,fc87b8f2,fcbc6e9a,fcc5fe89,fccefbf9,fcda5254,fcf5b144,fd368c83,fd703ac9,fd80b4ac,fd80dd0a,fdb58b78,fdd321b3,fdff9038,fe154e36,fe3e6000,feb89323,fedded7f,feec6469,fef82c79,ff154611,ff2e0751,ff40fc7f,ff5e0bf5,ff686335,ff81c082,ff8d35dc,ff91211a,ffaf50f3,ffd09e6e'.split(',').filter(Boolean));
+const VO_KEYS=new Set('00193074,004bb489,005eb911,005fffbe,00651485,006d3d9f,0079669c,007c215b,008060d4,00806b72,0089f6c9,008fe90b,00912697,00ab0234,00ceadb2,00d61e75,00d6e3d6,00d95587,00e589c1,01058463,010d8b12,0117cb27,0126476d,012dd542,013e6a84,01619f19,017066a8,018fcbfb,01bd68aa,01e61689,02036785,020dba2d,022477ac,0239326b,02516d5e,0256d765,026bb701,026e6d7c,02765fe4,02a4901e,02a89461,02ac3525,02bc60ec,02c5aeff,02c8a35f,02d2acad,02dbeae1,02eeb8e6,02f08c37,02f3325a,03064799,031043fa,0312e615,031a6a32,03238db7,0334e670,037152b3,03addd90,03cae0e7,03d46e7d,03e26711,03f88e8b,04046f62,04179cae,0439c335,044252a2,04502e4d,047c39cd,048d1f54,0499e7a4,04a1197d,04a80a94,04ae1355,04c2817a,05057cf0,052fd7ec,055a3966,055c9908,055ea87c,0593f111,05bc8c1b,05d65062,05e9e148,0612b225,06412ad7,0649f770,064cf49f,0669e1cc,06899501,068df4dc,06910f8d,069d75a5,06a9a6d0,06eb7974,070bf2ad,070d5054,073620a3,0738ea92,073c5a68,074b2937,0758db13,0766ccf7,076eb855,07817e62,078c8575,07947d2a,0799fcff,079fef3a,07bc736b,07c23242,07d4fe1b,07d70b40,07e8530a,07f2c32e,07f812bc,08071305,08336989,087008b7,0875c6b2,088bf664,089810ef,08998c60,089b137a,08cdb589,08ebd5fa,08f18bc2,090eaaf1,090fa2b2,092ea208,093d13c8,093eb8da,09443bf5,0957b18a,095d28da,0965b9fd,09799960,09a369c3,09a9b1c8,09b5b355,09bcc3f1,09f0c7ce,09fb1427,0a04f2c4,0a0d0c38,0a16cdf0,0a2d3ca3,0a3e32f9,0a44d961,0a4900d0,0a494462,0a576a72,0a5a0c45,0a888fae,0a894a75,0a8b9b09,0a8e7e38,0ab93deb,0abf7cb5,0af5544e,0af8f0ef,0aff302f,0b09970e,0b2ba617,0b3eb967,0b485d69,0b4d5b11,0b669ed6,0b6818d0,0b83f43b,0b94a975,0ba15ada,0ba21951,0baba79a,0bb9df59,0bbd936e,0c1210d0,0c16257f,0c3afd5c,0c5a0f2c,0c661c88,0c88a81c,0c9cc38d,0c9e820c,0ca73527,0cb0d079,0cbf4122,0cced73f,0cea6463,0cff7f34,0d01d9ac,0d0f5fbf,0d581195,0d5a2f8d,0d911d73,0ddc191d,0de95f57,0dfe3016,0e123004,0e129367,0e4403c3,0e44dd39,0e4bfa82,0e70087e,0e7634ef,0e7bff03,0e7c46d2,0e845313,0e89abf0,0e9680c8,0eaa38d0,0eaf2853,0ebc977d,0ecaebfa,0ee72aec,0ef88c31,0f80f5ab,0f98b03a,0f9d5e64,0f9e86c5,0fac5ba5,0fb8a9cf,0fc5f988,0fc94f7a,0fc98309,0fdf5f49,0fdf6c67,0fe6bafb,0fe8af3a,0ff7eecb,10092d5f,1012c767,102e7782,1039c6a5,10525b26,10b260d4,10c24c3e,10c75ac0,10e147db,10f5ef36,10f9faef,11015cee,11027506,110cc4a1,1125233e,11387db0,114eb089,116b546b,119dde54,11c00476,11c36bed,11e49668,11e7d5d1,122f7ae7,1237c367,124acdb8,1261ca7f,127498f7,12790fa9,12836d94,12918070,12babb24,12c804b0,12e0c710,130413fa,13065e39,130add25,130dcd4d,13395f76,133dd719,134c155b,136a5155,136dba31,1387c4d6,138bb010,13b5f369,13c9da13,13df12fd,13df6a96,13e36648,13ec2a14,1405221a,1408f7f5,1412477a,145ab6f4,145e6a6a,1463ce84,1469fbe8,147d7ba4,14808aee,1489a37c,14901de9,1493ceb7,14944651,1499d846,149a28d0,14a1cb53,14c7610c,14d45ad7,14d90f1d,14ffdd98,15061f8d,15322dab,1532bc4c,153a667d,15440d35,1565d18c,156d0f2e,1573845b,157a69be,15a180b0,15a63dfa,15aecd54,15ee17a2,15fca77f,16139a5e,1631e388,16362598,165075ac,16643fab,166aa0c7,167a63cf,1684e643,168a646b,1695eee4,169d5ff4,16b5232a,16c25588,16eb36b6,171754bd,17341c07,174bdfc4,1773181d,17740561,17859172,1799bd53,17ab5f50,17b69796,17b80370,17cc1623,18171b2a,182d6bc0,183d6367,1848274b,18539425,1856809a,185b5ce7,185d38a9,18d3bf94,18d599d9,18df3fd7,18e2f428,18f9b353,18fbdf96,18fc553b,1901cd25,191755da,19499a39,194a1559,195845b7,196098b8,196965ab,197dd2df,1985f440,19a11f13,19c44089,19da0f38,1a07fed2,1a11534a,1a1cbb09,1a397962,1a52e86d,1a6fdb64,1a715de1,1a92fdc2,1a9920c4,1a9e0e91,1aa536b1,1ab3c42c,1ab8f83b,1abc9ee5,1ac19526,1ac82392,1ac93248,1aec9bf9,1b035643,1b1186b4,1b268f66,1b2ab8c2,1b63b7df,1b65a4f7,1b698cdf,1b817315,1b86b821,1b8f8ea1,1b9d75c5,1baf80f3,1bbe3031,1bc0be18,1bc16691,1bd2ceb8,1bd8779f,1bdf0130,1bf3bcc2,1c1258a6,1c1d2e1f,1c20a3ad,1c23816a,1c34be86,1c3e45d5,1c471fd5,1c4e9740,1c582f41,1c6efc87,1c778c66,1c791156,1c8d521b,1c9123b2,1caf7b03,1cc6f397,1cd2324f,1cd259e5,1cd4da76,1ce0033b,1ce3e035,1d048a21,1d1282f3,1d34cd9a,1d3a6abb,1d40609a,1d4fc365,1d583835,1d6a15d5,1d8c80c9,1daaf6c6,1dafd8eb,1de4aa6e,1dea3cb4,1e020e39,1e115466,1e13383a,1e16fe56,1e180c49,1e2489a2,1e25e609,1e42c453,1e6c48d2,1ea14445,1ea6abc2,1eba4d62,1ee86652,1eebb60d,1ef23941,1f01143e,1f03e9d2,1f0f98ab,1f172454,1f18c60c,1f1f2952,1f4d3ca4,1f8399b9,1f8f3dc7,1f98b28d,1fbdf5c6,1fc5152c,1fd522c9,1fda05af,1ff9f74d,200224cd,20036ea6,2012cb9b,20250668,202aabf5,2031e131,203d3a9f,204e4932,20575789,2079cd55,208d3e99,20b4bd4d,20dd31fc,20e1deec,214bee5f,214e8116,215fe840,2179d815,21837f01,21bc623d,21e9b2fc,22008b48,220e02d2,2225b785,2233f716,223e8995,2266984e,22671c73,22c786b7,22e6ecf9,22e9ea1c,22f39fc0,230ef4ec,2319093c,231b7343,231d40df,233b460c,2342f303,234cd4c9,23569478,238431f6,23876d9a,23967851,23b8624e,23c0369b,23c413cc,23c5b425,23d8c1ca,23dee967,23fd81c8,2405179a,240a20ca,242e98ba,242eaa79,2438b301,2442a7ea,2458a866,245b7e1e,245ec176,246f35b9,2471cd3f,2478ab63,24a48aaf,24ab7ba8,24af8357,24c487dd,24c6187f,24c77a3c,24c95d3f,24eda61f,250de9a3,250e8b87,2516b889,25217c21,252598b3,253fce8c,255bae9a,25943432,259479c9,25a3e308,25e68515,25ebbacb,25f53c5d,260bef0d,26126864,261e09dd,263d88a9,263fd01f,26650472,266d53cc,26748a67,2681223f,268a80bb,269dbfe2,26a5adc5,26b6d574,26c759c6,26ef7e87,2700e2c9,270756b8,272e7b59,273865a3,274338cf,275103d6,2776d843,2791f1f8,279f4d8e,27c521c4,27d6df59,27e6931b,27ecb3a9,27f49e3d,28126b8a,28160bf8,281850d5,28511290,28596a03,2875d483,28797c99,2886aec5,2888f9c3,289e1ff8,28a2d5fa,28b25160,28c36ac8,28c5795d,28c79703,28c8f8ef,28cd42ba,28e717b2,28faa216,2910c8f3,29148164,2914b156,2916febd,291e5601,29279c47,293913f5,29401553,296a10ba,2990f269,29989389,29c6fa26,29f83ce7,2a24c8a3,2a271fd4,2a284971,2a2ce619,2a42787c,2a464a13,2a52232e,2a5410c9,2a70e9df,2a734677,2a73c408,2a8a36f4,2a910b51,2aaacfff,2abba32c,2ac21f45,2aca8d63,2ae5e998,2af335a4,2af5ec8f,2af9b874,2b284b04,2b4d495d,2b7f5600,2b909613,2bc5387b,2bd96a3f,2bf21cc7,2bf2fcf5,2bf33aaa,2c28820d,2c4b14ca,2c69b920,2c71362c,2c791cf4,2c7bd910,2c8b6ab6,2c96bd9c,2c9b59af,2c9f5447,2cb5ce98,2cbe25a7,2ccfe2a3,2ccff0e9,2cd169a3,2cdca18c,2d0e8d32,2d131f00,2d2c94ed,2d2e465b,2d3ad0d0,2d4db1fe,2d578b60,2d6121bb,2d94f05f,2d9fed46,2db8101f,2dbc56a5,2dc78867,2dce43ce,2ddcf2b2,2dea77b8,2dfa45ff,2e0a303f,2e296af9,2e305338,2e308a10,2e3afdb1,2e447fab,2e55a35c,2e5a55b1,2e5c05d5,2e5e103c,2e638b8c,2ea7edcd,2eaa9db8,2eadc6ad,2eaf47a2,2eb00dc7,2eb1bcb2,2eb82c2b,2ec27f17,2ecd7652,2ed37ca7,2ee342c5,2eefeee3,2efab9c6,2f0ea4f8,2f3508d1,2f6e2fbd,2f72aa90,2f7484e0,2f75bb0e,2f80bcc1,2f8aa5da,2f9c7d1f,2f9ee198,2fa59739,2fbe8f98,2fe172fe,2ff4c4ef,3025b026,304157f0,3062fa6d,3063f91d,30736725,30834a21,308ed01d,30a2fdd3,30c89bf4,31019fad,3118707d,31355fb0,3153c696,3155b946,315c2fd9,315e9818,315fcb18,316134f2,31739447,31773e76,3182e94a,319c6f8f,31a019e1,31a2765a,31f207fe,32145b0c,32364436,323f3d50,3248f762,32599fb2,325e78da,32668fd2,326a8d49,3270d084,32745313,3292509f,3298a9d1,32db7bd9,32fbbaa3,331c3b92,331da7cb,332b2d1c,333d7254,334869d2,337e0228,33921ca0,3399f9de,33a9d175,33acd6ca,33b8c894,33c61489,33c791d9,33d1889a,33d3280e,33d86be0,341d85ef,3423c78f,342dd5cd,3442b325,346f742d,3472848c,34743684,348f55e1,3494777a,34a9345a,34cb43a4,34d67458,34dcf545,34ebc131,34fd95b9,35120866,35132b98,351dd423,3538b5dd,353b6a57,353c1625,35480a18,35551e04,355dcfc0,355f111c,35713f56,35715ef0,3592bf83,359a1144,35af48bf,35af6021,35c5b3db,35d2fcd1,3605258e,360d0bf0,36138174,362c2dec,3632f20b,36513270,36708669,36a95716,36ba3337,36c73390,36c79692,36cbcbe3,36fb71f5,370c38b7,37128327,37407a0e,3745cd53,3747ce7f,374dbdb2,3756900d,375ae3c2,376eaf5c,3779c2f5,377de426,378e6338,379bb88e,37a862b6,37c17b1e,37c79825,37ef722b,37fd6a02,382895b5,3834d6bc,383b6182,384bd021,3863fb28,3873f24b,3875aef8,389420e3,38bf6e86,38d0ecec,38dd8300,38ea6e7f,38fe583e,38ff46b2,392a5ba3,393144c7,3938e3d6,393fc702,3965f2f3,3969a89c,397145a2,39abb299,39c0291e,39c79b4b,39c92587,39eec26f,39ffdd06,3a018b81,3a0618c9,3a3ca76c,3a5042a2,3a6d66a0,3a9510bf,3aa18b42,3ae0a6bd,3aef3a29,3af237f9,3afee35b,3b014052,3b0a4f20,3b1aecaa,3b2ad2c3,3b2c9155,3b387c4a,3b42d8db,3b52c740,3ba3696f,3baa7718,3bdd64c0,3be894ae,3bf294ad,3bfdec63,3c39dbfc,3c536c0b,3c5ac30b,3c6c5e66,3c767035,3c921c6c,3cc9ad92,3ccf3779,3cfa7d07,3cfacacd,3d00276d,3d106de5,3d16233c,3d1aefd0,3d2ea2a4,3d34cf61,3d3c22bd,3d701bf5,3d7097ce,3d79ff11,3d871244,3d9e3377,3da0029a,3da268d0,3db1a5bf,3dcd178a,3dd7a730,3dee9d58,3df0e8d5,3e01f0a2,3e12edb7,3e1326aa,3e1af163,3e1b9cfa,3e281196,3e343767,3e3625cc,3e4eccc6,3e522be0,3e626fab,3e63236c,3e74361b,3e75c7c4,3e78d306,3e948d40,3e9dd636,3ebe5bc5,3ec3f7bb,3ecc4351,3eed5052,3eef5b1c,3eff5024,3f158eb3,3f1af2f6,3f2fa904,3f31d7d5,3f31ee2c,3f32f3f1,3f3c25e3,3f41edf4,3f58c355,3f5fb72a,3f6a862d,3f7ee859,3f7f7660,3f939955,3fc7a4bd,3febfd95,3ff7dd82,4001f3c8,403a45b7,403e91d7,404310fb,404b4511,4080bd35,4088ff57,409c1329,40ac5906,40ba8cf1,40c24b95,40dd5b08,40e787ec,40edadcd,40f0c819,4114ef32,41161012,4117d682,411ad5bc,4130c5da,41446260,414762fe,41598e5e,41660a4f,41721a55,4174432d,418014d0,4183746f,4184ca4a,41910452,419d1d5c,41a2a37a,41a7a2fb,41bbb167,41f1cff9,41f1fc22,41f66dca,4204ae72,42166052,421af7af,422599a1,422f5ea9,423e9c27,4258c26b,426b3252,426e3a2b,4276acfe,428d6604,429a24ee,42a7399e,42bd4ef3,42c5f659,42d191fa,42d2a461,42dd21b4,42dd6fc5,42e3b1a2,42f815e7,42fd96a8,43014cea,430ec474,431c1d3a,4320eca1,43218852,432cf375,432e8f06,436af504,436eced5,43827862,43a2ab1e,43a8499a,43b6e579,43d4110a,43e3d0ad,43f3f60e,43f8517d,44014e7d,4401fa14,4420fbca,442279a7,442a0812,44315849,44335f35,44339eaf,444d105d,447fff10,448ec783,44a44d56,44a589e4,44a9d8e5,44b60313,44e46030,44e88928,44f4a2b5,44f9ea0c,450f32cc,45121353,451afc68,4521ebd8,45236675,453159dc,4536544f,4554fdf9,45553c6b,455d88da,457bb75c,4580b6d1,458bae99,458cd1a7,45a6d20e,45afb2a8,45d0f365,45d47682,45dc506d,45e48cda,45e6a7f4,4625c737,462f64f5,463e77fa,46417998,46514ba0,4656d9a5,46580a98,4664a286,46684802,46752bb0,46853a0c,468740f2,468e4feb,46924f20,46abd039,46c8834f,46e76c70,46f10cb9,46fae461,470b38e4,470e32ee,4759f404,475d40d5,475e26c2,476f409b,47752d43,4789af6f,478ad846,479331af,479f2d15,47adac53,47b0153b,47cb82ec,47cd1877,47e454be,47e61a4b,47f9ce96,48047061,480fd952,482f681b,483bff59,4846794d,4862bf73,48752ed6,4881558d,48aaf940,48cee102,48fd1093,490c7017,493323a3,493748ba,49394c7c,495dfa91,4975d915,49915873,49986804,49a83338,49adceb6,49aeaeb2,49cc31a9,49da0e98,49ede31c,4a0018ee,4a072e78,4a308561,4a353352,4a44c68b,4a4d39cb,4a69b4f8,4a75daa8,4a763c9d,4a813e1b,4a87724d,4a9c95aa,4aa3eea2,4aa448b3,4aae7814,4ab29a86,4ab8176d,4abd5427,4ad361d2,4ad69eb0,4ae102bd,4ae92fc3,4ae94808,4aee19e7,4af0e69c,4af6a685,4afc08ea,4b0f7b2a,4b1d781c,4b3218cf,4b333e6b,4b51ff16,4b669967,4b80a796,4b89b533,4b97989e,4ba0a4d2,4ba59ce8,4baa65f3,4bb4051b,4bbfa705,4bc7b7a1,4be44fc3,4bf0ac8d,4bf2c572,4c0e1bbe,4c29bd7e,4c2cd27a,4c316f53,4c462b6d,4c56e7c7,4c602bf1,4c61431b,4c6ea14c,4c7b3259,4ca0abb7,4ca2ebb3,4cdad5ae,4cdeeabb,4ce1fb6f,4ce2954f,4ce5990e,4ceacf5b,4cf02089,4cf5d63f,4cf686a5,4d156975,4d226686,4d41b902,4da4c213,4db26d79,4dbbc2ed,4e05b5f1,4e0c33b4,4e1afdb1,4e21d3b3,4e26aa37,4e4394dc,4e481444,4e5ee298,4e757cd8,4e813cb5,4e8df79e,4eb91de3,4ed052e6,4ef30e83,4f2ecd4c,4f38743c,4f605ddb,4f7539db,4f7b8e35,4fa79c70,4fc7bded,50433458,5058c963,506e3177,50aad12d,50d50da4,50d6309e,50d7d402,50e43814,50f82bf1,50ff7131,51031b28,51198249,512e07ae,5137976f,513a7115,514b9d24,5167287e,516d0783,516e7ecd,51707000,51776dbb,51892a56,51915fe5,5197050e,51c67102,51e38d0f,51ff8a56,521e1347,52302f99,523acc69,5242adf2,52457f5e,524d8ced,5260a210,52a79842,52a9fd1d,52be125b,530f3c6f,530fb186,533852d9,534eedd5,53520bae,53684adf,5369b2fe,5387ec19,538be0de,53ad5524,53bb485f,53c6b17d,53cd0fce,53df17f8,53f29e47,541253c8,54277781,5430fd47,545161aa,546436ab,546c0225,546c97b5,547c467e,5494d777,5498ccb7,54a80a1b,54c355d8,54c362e1,54ca377c,54d63ec7,54f067de,551a0f80,55237371,553b771d,55415553,55503c61,5550ab21,55528a0a,5552972f,555dd5b0,55665d28,5575aa2f,558e2fb5,55a590aa,55ae24a5,55af5f4c,55b01963,55c7daac,55d2395d,55dc1bbc,55f0df66,560a79a1,560e8da6,560ece3d,562160ce,562e4cc7,56334fbc,5642107f,564e5fda,565164d0,56731735,56746427,567b68ea,567c15cc,56d1f7ff,5710eca3,5722bc89,5740ed68,5745eb63,57524873,57587741,576fcde7,57771987,5786b014,57a74d59,57acd4dc,57c60368,57cf5b34,57d3e3e9,57d687be,57e7d025,57edcb41,58026232,58075740,5813c74d,5815dd06,58192c68,581b5bbc,582b9cc8,582d79fd,583d807b,58401ed5,5846927d,585a3d3a,58657a04,586756d9,58717287,587f5799,5883329d,58a6d853,58b4d828,58c3076f,58cf54b0,58d33828,59055234,5909069c,59156dba,591c5963,59335475,593ac2f6,594690f6,5969ab96,5971f939,5995d540,59a6f964,59aade33,59afaaa7,59bc02cf,59bd6943,59d2742a,59e1620e,59ed5705,59ffbdf4,5a1503fa,5a33fcb6,5a4864d9,5a4f5cfa,5a99747a,5acc4c6c,5ad53073,5ae77dfb,5aea2c7d,5af89148,5b128752,5b26f3aa,5b2864d3,5b2a386b,5b2d5001,5b355685,5b40cf25,5b41518b,5b47a556,5b4ded79,5b649207,5b731c64,5b805097,5b95f1f7,5bcb2556,5bd1f3f7,5c10bb6d,5c11ad62,5c33592e,5c354fa8,5c3f5a45,5c521d8a,5c594cef,5c6f6b9d,5c74b082,5c9fc314,5cbd1884,5d12fe6e,5d25e241,5d380ea4,5d3cd9d6,5d660487,5d7da68b,5d877f85,5da338ff,5db90a64,5dea231a,5e05bd2b,5e11a1fe,5e2041ba,5e440138,5e5da43b,5e6c10d1,5e7019b8,5e9cbabd,5eaf9a87,5ec8a974,5ecda3af,5ed6ba22,5ef61b9e,5f110d5b,5f2b8bb9,5f2f5f92,5f3c4242,5f3e7a1a,5f46efe4,5f5b69fa,5f620c9f,5f741f63,5f9e0e25,5fb70b11,5fb94f03,5fbdb8f4,60497e09,6067e494,60abec76,60b19f43,60b6adf1,60bff69a,60c7e5c1,60dc55c7,60f7f855,60fb830f,610147cc,610b1f91,610ca21f,6113a744,612d2111,613b5f2b,61456f76,614ee63a,615976a4,618cd3a4,6197a0e1,61af32e2,61eb2ba1,61f2cbf2,6220aee0,6235591a,625177b4,62759ad9,627b7c85,6282b5a5,6285dfe5,628cdc0d,628f8c03,62a08ab7,62a9d3cc,62b0f496,62c122e3,62caaaa8,62dceb4c,62e5e334,62f40c90,62f994e6,62ffaf8e,6312bed9,631c0eb7,6338c5b1,633ae3fe,6340dbbd,6352ef66,6357dff5,635faab6,63980528,639f496b,63a66d5c,63b29672,63e149db,63e97240,63e98196,642dbcee,643250f3,6440fa8d,647518e8,6479cbe1,64974b7f,649fa7c2,64a3194b,64a86fd2,64c41c60,64fe8c91,65138e65,6531c13d,653354d3,654f1020,65512511,655b2f52,656fd17a,65846277,658c3663,65954784,6595afa3,65b69870,65d9114d,65e6e5ec,65f8212f,660e5ae2,6617469e,661c6c67,6632b79d,663464c5,6634da6e,66445ea3,666d9fe7,6690fd02,66966b5a,6698f6d7,66a20a35,66a86aad,66afc43a,66b846f7,66c270e1,66c482e0,66ed294e,66f2111d,6709d4ad,6717d65e,6726bb7b,67480566,67572016,677e2622,67cc60e3,67d244db,67da16da,67fe29a6,68248c9f,68377aa2,6837a9ea,688a3a10,68ca1ba3,68cb559f,68d465b2,68dfbfb8,68e2a1cd,68ff9242,69035f25,690bc530,6912b2b8,693219de,69336da5,69352f0d,694d928b,695bc003,697d5632,69bd6a7c,69c9baee,69cc6409,69cfacac,69ddad2a,69e9a173,6a00515b,6a3a5efa,6a421324,6a5c5b6f,6a6170d0,6a6893a6,6a69bfb2,6a85f537,6a8e2f06,6b075c28,6b382688,6b45d858,6b522906,6b62566a,6b758a07,6b78cb38,6b7e6382,6b84a9da,6b914fb9,6bb41b76,6bc84579,6bcd4934,6bcff3fe,6bd6e5ee,6c0438fc,6c40e9e8,6c561f12,6c692f3d,6c6e62e0,6c75e541,6c8e3dec,6c9e9899,6cbfbf90,6cc26f18,6cd1c698,6cdb89d6,6cf66c58,6d1f0104,6d30ba20,6d3373f1,6d55028b,6d58e3bb,6d66bc10,6d676cf2,6d7491d8,6d8cee3b,6d970eae,6da80327,6e004d7a,6e00be19,6e0e7305,6e1a808f,6e2e0771,6e347eb0,6e34fa30,6e48fd04,6e9aa43c,6e9c05a2,6ebfb4cd,6ecc6be8,6ed4ad4e,6eeb7b33,6ef12fc9,6ef5d63e,6f07bbb2,6f18106c,6f23753d,6f29830b,6f468942,6f5d6a6b,6f6cbaff,6f6e8dc4,6f6ed2f6,6f859ed9,6f918bdd,6f9cf416,6faa27e7,6fab3f9b,6fc3e2ea,6fc4b62d,6fd0722a,6fdd131c,7023066c,702ba37f,703458e1,704ec62c,70505d54,70537bbe,70582424,706e1ac9,706ed13c,70733a54,70b51d6b,70ccd854,710c8218,711a438e,71262322,712fbe08,713e1f1b,714da113,714f959c,7155083a,71591bac,715d5a7f,7166c797,7192a81d,71a5065a,71ae3dfb,71c1ca66,71ca918d,71dc99a3,71e28ac9,71e72f7b,72026d32,7203d297,7206aeb8,720e4b50,721e8a5e,722775d8,722b4863,72302967,7230bce2,7287e97b,72a002b8,72c8538c,72de191b,72e67597,72e99d97,72f01dbb,72fd6c86,7311743d,73235f37,7352a679,735c3e00,7385a509,738e40c5,7399fb78,73b6c99a,73e51da1,73f97427,7437d510,744dde4c,74828538,74986ca1,749880e6,74d91c7f,74d9cf47,74ee26ca,74fb4d04,750d40a4,752ecfb0,757575ad,757a53cc,75942491,75a2a4cd,75baab5e,75d6bd76,75ddc00e,75fef0b3,76005044,76137b32,76222664,76401224,764ec4cf,7671b8d7,768bb11f,768c1099,7699b12d,769a1986,769d3cc4,76ef4c8e,76f25f9e,76f48245,76fa2a02,7705ae2f,7729c4ae,7753c834,775c901b,77662f00,776a8aa1,778492ee,7790e422,7792d75e,779cb4c6,77a56a01,77aa77eb,77ab10cc,77b43b48,77b7148b,77bc42c7,77c0d2bb,77fbd620,780b513e,78539aa5,78667739,786f056c,7870299d,787d73b8,78827251,7893f10b,78b8d554,78ce7bcb,78d95d14,79037a64,790e3c8e,791dc290,792681e3,7936e9b7,79390c64,79413540,794c56b7,7953d233,79714830,79787601,797b6c43,7983e864,798eecb7,79a48954,79a6724b,79ac09f4,79d321b3,79d449ba,79e038b9,79fa7b69,79fe80f5,7a1c801b,7a2fe500,7a31c4ce,7a53e657,7a7bf0cd,7a7ca6b7,7a7cc9f5,7a982bab,7a9d3b53,7a9da925,7abf8085,7ac55d8a,7ac7fb60,7aff7a4d,7affdd65,7b04c9b6,7b17e2e5,7b1d3ebc,7b2105e4,7b4fa04d,7b4fdcff,7b67e6e1,7b78dcd9,7b807116,7b85fb92,7b874a7c,7b906040,7bab2276,7bb04576,7c14088a,7c3b2fe5,7c4f7ba1,7c563ed7,7c5b3c47,7c78a130,7c7f3d30,7ca2f667,7d02972e,7d1bca8e,7d215b27,7d4a9c23,7d63a58b,7d7aa81f,7da90804,7dcd1231,7df2a77f,7e0541fc,7e1753f1,7e1ad4f9,7e1c69b7,7e338004,7e6ec05b,7e72af1a,7e9c97e7,7eb600a6,7ecfd4fd,7edfe031,7efb3987,7f1b7331,7f3774e1,7f3c2297,7f3de413,7f567ae3,7f59d5e6,7f679b79,7f727a0c,7f7f8956,7fc15d07,7ff182e7,801aeda6,8045dc74,804700f2,80642e96,806d7829,807951f8,808da29b,80a06d7b,80dee124,80df181a,80e0ea08,80e42b8c,80e82c92,80e95121,8113d250,8117082c,811d4175,814e50ff,81500616,81929b61,8197ef98,81b32889,81beb797,81bf10de,81ca8128,81d0fabf,81ddfc59,81f9c7e3,8204b55f,820ffa7c,82103507,82135653,82190449,821947f6,822b6bf0,8240d8df,8264392d,8265446d,828f7f24,82985887,829b6667,82ae72ec,82d76e70,82d99d98,82f8b17e,82ff7d07,8303bedc,8314d5c3,832ee5ba,833d89d6,838eefc1,83a41766,83b7eb0c,83bc56fd,83c80a1d,83d142aa,83f260a4,83fbe525,84037010,840a52b9,842aa5e7,8431a3b6,8440fd5e,846303c7,84898a03,84a2aa17,84d503c2,84f3246e,85134333,851fd25c,853a67f7,855ccf30,85603562,85893d8d,85b49d43,85b554d0,85b719bd,85eaa8a9,860f626d,861317ec,86250d8c,862744ac,86335240,864e25a4,86569c07,866d43ba,86802127,86860d7e,86b03161,86b29cb9,86c3a9ea,86fd54de,87013bf9,8704d5c1,87079614,8719bbfc,87296afe,872adb37,872bfc0b,8736d761,873d155f,8781e390,87b203bf,87b91a32,87c6a0e6,87fbca5e,880201a6,880ddebe,88177fd8,8830021e,8843075f,8871d864,88726496,887e1707,887e4a33,8888ea7e,88971da1,88979013,889f3178,88a1c7ec,88a1f32a,88afb7ad,88b33893,88b9bb04,88bfee90,88c24bae,88cf489e,88d07273,88d66b17,89081d9f,8919153e,892ff6f7,89306d55,894765d9,894d12e0,89513a0a,896f15ad,896f46eb,8989fec8,89a8791d,89c35f62,89c787e7,89ced500,89e815c7,8a04c25a,8a0e8e86,8a1fa27c,8a4cb163,8a50bab3,8a648d40,8a684b97,8a6baf2d,8a6d7009,8a73932b,8a79bafb,8a7e3e01,8acba8b0,8acc7c0f,8aec0649,8af388a0,8af45954,8afe57c2,8aff45df,8b051f3b,8b116810,8b1972c8,8b2c10d5,8b3cb99e,8b3de8ae,8b40328e,8b40b441,8b432c41,8b76e236,8b970c92,8bb4b38e,8bbd706b,8bca8606,8bd0447b,8bdbced3,8c35a555,8c438c54,8c4b7c18,8c4ef802,8c50ed4d,8c531cca,8c7a6b7e,8c9aec9b,8cace810,8cad6efc,8cc301a9,8ccd951b,8cee7df4,8cfa548e,8d2fa10f,8d3a8bea,8d502f28,8d67b183,8d68a45d,8d6f948e,8d8e711e,8daea5f6,8db0f4f7,8dc4ebc6,8de04887,8dfc969c,8e098d4a,8e246444,8e287e57,8e505400,8e5277a5,8e621da4,8e6433d9,8e76ecd7,8e794319,8e83a782,8e92713b,8ed67afc,8edc0686,8eea39af,8eeea043,8eeebd25,8f0d11f3,8f411224,8f594a59,8f6aab35,8f7230a7,8f7461cd,8f9069e9,8f96b584,8fab52da,8fba1509,8fc13049,8fc59e49,8fc887ef,8fc89e4c,8fdb9c13,8ff9659e,9021ede6,90273270,9034bf09,903d272a,9061a2c9,906b3e1e,907603d1,9077c785,908524af,90a4ab5e,90c37749,90d7391f,90dd6b02,90e02926,90e4ea32,90ff0218,910054b8,910c5afc,912d0f49,913e4b37,91447257,914cc279,91715214,91726f38,91824d1c,919bbf49,91b6990d,91c42444,91f7e6f8,91fe7090,92021164,925374b5,92557c6d,928a112a,928a4ba4,9299a174,92a4affe,92c25ab5,92fb3599,930134b4,930d0999,9329ef50,932efeea,93543930,9369c86f,93876d75,93d37d49,93ff1e14,943c3f39,943fdff6,9443afe6,9446c116,946364f4,948c2a8d,94a615e7,94ca8cb6,9502161d,9503f8cd,950949e8,951944a6,95279c18,953ac4ca,953d0066,954aaa8c,9573d6ad,95964409,95bf841a,95f12483,960217b0,96100466,96238b08,96581637,965fd22c,966a0f94,968a51f0,96942257,96974b4f,969bd293,96a4a5fa,96b48883,96c39e6e,96c4debd,96c9cd7b,96d15d7f,96ed05ed,96f2b759,96f8c9ba,9717a0bd,971fb4af,9720355c,97238a30,972ac706,972c267d,972f0536,973e1dbe,9767e068,9768df40,9769c3a5,9783393c,97a3045b,97a504c6,97bb28f6,97beb028,97c9a48c,97e0342b,97ff6d2e,980e9800,981f51b6,9844c282,98484ec8,9859783a,9869897f,987cd330,9881d8bd,98b34f73,98ba4a2f,98e07be7,98ef0c9d,98fcb77d,99003b52,990cc69f,99102050,992a7426,99721f63,99abaa78,99d828f9,99ddafde,99e48d17,99fe76c5,9a33dade,9a52fdba,9a68e3f9,9a76de3d,9a80c1cf,9a91de66,9a9dbef9,9ae340ea,9ae8fee0,9b35cb09,9b489614,9b4e8374,9b50ceb0,9b5f18ff,9b6334d4,9b67c78d,9ba4c80c,9bb159ff,9bb475a3,9bc8bf98,9bd166a1,9be11b97,9c022122,9c022d95,9c1f056c,9c22a6f2,9c3790fd,9c3e0356,9c5c35ad,9c66f99b,9c8a5b62,9c9198ac,9c950377,9c998c75,9cbf7bed,9ccf834f,9cd28818,9cfaaaab,9d3a8be2,9d3f11f3,9d4e49d9,9d5eb48e,9d6283e6,9d64626e,9d781d74,9d877aac,9db2f898,9db5f00c,9dba520e,9def147c,9e0d58ac,9e2459f6,9e425620,9e68ea45,9e728690,9ea8ff18,9ebf5c71,9ee23b1c,9eeb3f15,9ef2644e,9ef2e7a6,9efecc65,9f02c90f,9f205c0b,9f41dcce,9f450a2c,9f49ed76,9f4c73f9,9f5523cd,9f5baadd,9f66f156,9f6969b3,9f7315d7,9fa075df,9fa3a408,9fb9408e,9fd78991,9fef17a2,a01a8de1,a03e63f8,a0410a00,a04c2df7,a0513d2a,a05d1bb4,a064c264,a068ed6b,a087b290,a09af5f4,a0a992c0,a0b67775,a0c5d3a3,a0d118ae,a0efd1ba,a10c214b,a10fd481,a125626f,a12eda22,a13ed929,a1595fd5,a16095c0,a165810a,a168eefe,a1755895,a17f3b11,a188134c,a1a97ecb,a1b643d2,a1c103a2,a1d12b2c,a203d98e,a2092dcb,a22db29f,a268f091,a26cfb04,a2751503,a27ae25e,a293035a,a2961aa7,a2bc9e36,a2c58cb7,a2d9c107,a2f01ddc,a2f197da,a2f41238,a2fc7633,a3107456,a31508a9,a31a5b3a,a3299f11,a333e504,a33a3c9b,a3477bc2,a351aa5c,a38904bb,a3988da7,a3a6b1e4,a3b778cb,a3bb463e,a3dc5f96,a3edb9c6,a3f2ef85,a3f5203a,a4005c46,a40b1145,a4169308,a41f984a,a426be2a,a429951a,a43f51d8,a447789c,a468f3b7,a4833241,a4a2e5ba,a4b9c46b,a4befd32,a4c187f7,a4c576f5,a4cec81a,a4ee8ee6,a505cb74,a511a98a,a5256cbd,a544e18f,a57427f7,a5881998,a58d99e4,a5becc4c,a5d1ef3e,a5d9caa3,a5eacb5d,a601c1fa,a60f69d8,a62d7dd1,a6431541,a647810d,a65b1096,a6670e2a,a6699746,a66f4761,a69cfd78,a6c7878c,a6c7f9f2,a6ce4bd3,a6dadae3,a6e6b394,a6eee275,a712e3b2,a7157857,a725872f,a72b1e79,a7380cec,a742292b,a743e13e,a7590392,a764c70a,a787c30f,a7881cbe,a7a73a7d,a7a8834d,a7d179c9,a7f0b3ba,a80161b0,a81085da,a81466e7,a82bf237,a84fbc02,a8685640,a875bf7e,a88433ee,a88b9fcd,a8a3cb3d,a8ac8fba,a8dfb9af,a8f74939,a91ff634,a93785b9,a94ca875,a964cef1,a978ce3b,a9976b38,a9a1253f,a9a81980,a9d3ca82,a9e502e0,a9efd07a,a9f2f8f7,aa5a014b,aa69a5d5,aaa5a5d3,aab5365e,aac59165,aadcdc74,aae6ac8a,aaf2fa8a,ab176b7d,ab1befd5,ab212936,ab3edb7b,ab4a39af,ab4c6b0c,ab5909de,ab5c5e75,ab69b8be,ab6a468a,ab8be4e6,ab904f66,aba36628,abc6ee61,abdc49f9,abfd3f15,ac023a52,ac142249,ac241b37,ac2cc8f2,ac2de909,ac2f0794,ac484940,ac4e834f,acb4db6d,acbcca52,acc19086,accd8a6b,acda59b3,acfa4c6a,ad008abd,ad029d1e,ad04b989,ad1a39bf,ad27c7a4,ad39f7e5,ad4756fe,ad7dad85,ad8ce867,ad9275d0,ada09cdf,ada4ca2f,ada58fad,adafc831,adbc3d39,adc6bd9f,add6f8cb,addb4fca,ae008cbc,ae11cf47,ae145a91,ae5a6dec,ae5c5972,ae5d7d66,ae77128f,ae8742f6,ae8c0a33,ae9c960d,aed53c4d,aed8d351,aeecf754,aeed6efb,aefc9d34,aefee917,af0e7ca1,af0f9040,af100630,af303632,af43ea25,af47638f,af64eb7d,af7556b4,af84eca8,af95b71e,af967b18,afa35c53,afaa1001,afaca8b0,afaf4279,afbf5dbe,afc6dfa8,afc82515,afd5823c,afe059f3,afee3062,afee76fd,affe7e57,b0052f34,b008c158,b019bde9,b020c524,b059b70f,b092a02e,b092c7ec,b0960661,b0a74d51,b0bb5ab5,b0e05b86,b0f66a8c,b1034e01,b1290984,b12a1a49,b16d4bc0,b18b25de,b199b701,b1d4014f,b202d809,b2705079,b27c620c,b28cddfa,b2964261,b2a3e682,b2e9b203,b2f395be,b2f99e92,b2fa8491,b2fade82,b2fdebb1,b3024557,b31c5387,b31e2c03,b322f39b,b3440399,b35493ee,b3565f58,b378dd74,b37ba0b3,b39d1f38,b3a2b019,b3d2e8b5,b3e2cb48,b3f9f0ba,b41c4996,b420dcae,b4633bfb,b467ce02,b46b2b93,b4883135,b4b422ec,b4c4f713,b4cb00a3,b4d4d06d,b4d816e5,b4e15b71,b4e9ebd1,b5086539,b51d2d70,b522cc07,b52be336,b5687183,b56ab984,b56eb988,b5805275,b58b759d,b59f4bee,b5a59611,b5b032ea,b5b6c491,b5d64b37,b5e06365,b5ea2d2a,b64ab665,b66700a8,b669bba4,b66f79fc,b6744f8f,b6897cf5,b699d191,b69cfb1d,b6a6db98,b6bf3a81,b6cad1fb,b6cc918e,b6d6d3f3,b6d989c4,b6ea85db,b703ecc9,b716dcb8,b74efe3d,b751096d,b76e377a,b797f331,b7adcf62,b7afaad0,b7f667a4,b8138707,b8445e4d,b84ffa80,b869beca,b86df58e,b87642c9,b880f856,b8a3e4db,b8bb99f3,b8cbfe63,b8d7d25e,b8d7fffa,b8f31094,b8f3d72f,b9072f71,b92e8444,b93cee3c,b95d6c5a,b96914c6,b9793fe8,b98f264c,b9a7c5e1,b9a82084,b9b79749,b9bac647,b9bef6c9,b9e6b62f,b9eee632,b9f1fdb0,b9fee897,ba06d3fd,ba273aa2,ba2f9f0b,ba2fb6e0,ba419796,ba496303,ba53799a,ba58de81,ba6164d2,ba7f46a3,ba80c6e8,ba972f4c,baaeca19,babd44af,bac1ba2c,bad2d08b,badb8c78,baf8da87,bb021846,bb299732,bb489122,bb5043e9,bb5d07c8,bb6917ec,bb7295a8,bb764782,bba1c079,bbba83b6,bbe171fa,bc046f76,bc06c36a,bc181567,bc1b59c9,bc21250a,bc28530f,bc29caf3,bc306592,bc31a5d2,bc420977,bc646c02,bc6d85ab,bc6e5c4a,bc7b8f14,bc856c6f,bca629f2,bcb0bd9d,bcd9beb1,bcfa4886,bcfd0ea4,bd17f2e1,bd2046ae,bd31e9b4,bd3aada6,bd5370cf,bd5adeae,bd769c68,bd818029,bd8391c2,bd9b3644,bdb88ccc,bdc1afda,bde08065,be0b08e7,be1d3c70,be26dab9,be31e3c5,be323f71,be34f91c,be36bf1f,be3729a6,be4ff656,be674a38,be6f56ba,be708d96,be715846,be75d9d2,be75e9b4,be8aaf31,be8bd4f4,be9cd14d,bead849a,bec7d106,bec98afb,bee03702,bee3c364,bef15d7b,bef637df,bf0af213,bf33bc33,bf3ab0cc,bf493a6e,bf533055,bf573ffa,bfa0fabb,bfa4980f,bfb13ac9,bfc62fa6,bfe07323,bfe8bf06,bff4ec3c,c016f4de,c01942d6,c01b8ad6,c0321cca,c04c4d40,c04fbc89,c0510753,c069cb62,c072896d,c0789135,c0884419,c0a0afa8,c0a7244f,c0e24659,c0e707f6,c0f5e560,c1167df4,c123aade,c123ecc0,c146b8cb,c1517d65,c169215e,c1866090,c189f93f,c1e4f377,c1faf448,c2182f58,c21edc6a,c22b9419,c22d2534,c26a5e4b,c273534d,c2952e85,c2bc74a2,c2ff1ba1,c3092223,c311d62e,c31fa4cd,c346f5e5,c36201d8,c36e1b45,c3a3d665,c3bac1a7,c3ccfd9a,c3fde25e,c41b6705,c42e5904,c432795e,c44205a3,c442fedf,c46b57ec,c48ce652,c498e7ef,c49aab28,c4aefe55,c4afc58e,c4bf5a26,c4d6d1f2,c4fd9506,c5047217,c50bf5c3,c52ffdee,c54141e0,c54aadee,c578310d,c5a98903,c5b0ba66,c5b49cb2,c5b4f070,c5c426b4,c5e0be75,c5ebf1be,c60ba27d,c618298f,c6400bab,c6667991,c681cfa4,c693c6f1,c6a63f06,c6b154e8,c6b694f4,c6bad228,c6c63aab,c6cc3672,c6ec61e6,c6f8910e,c7132050,c719ed08,c71eb84a,c71f569a,c7294f8f,c74f84cb,c75390ed,c7672840,c77a9629,c7a29437,c7b57246,c7cbc2c2,c7cf369a,c7e07fbb,c7f96f02,c8183222,c8261fe1,c82b4047,c833d3f2,c855edf8,c878231f,c886469f,c8901444,c89a7771,c8a158e0,c8ab271a,c8b85611,c8bb8e7f,c8c9c31b,c8e0b3f1,c8f329c4,c8f614f3,c90e60f9,c931136c,c954cc47,c957a6af,c97052e9,c981fbfe,c9933214,c9ad1d57,c9ce236c,c9d7aa3d,c9df48dc,c9f4f12f,ca0191eb,ca148da9,ca254d71,ca2a2ace,ca465070,ca53d4f5,ca5a3490,ca6abcdb,ca7271a7,ca9340d2,ca9a47c8,ca9a987f,caad0708,cac1c3c9,caea9773,cb06827b,cb072ed9,cb0c5b59,cb11ac13,cb12886a,cb1d4683,cb21df73,cb3c3049,cb7c2f55,cb8310ce,cb8540f2,cb959564,cbbbd745,cbbf7ee5,cbc6428a,cbd1f198,cbd47d62,cbdb9e8e,cbec6116,cc2aabaf,cc58d806,cc5e5c08,cc747826,cc884cbb,ccb31b9c,ccb793cd,ccc1d890,ccc69c5f,ccc7d6be,ccd00b33,ccf6d2a5,cd14d24f,cd18e02b,cd2122fd,cd3b7a37,cd3d04cb,cd69dfd9,cd7e1ec1,cdbd63a1,cdc1d636,cdc4aef9,cdcb5e20,cdcd3595,cdeb22c3,cdefb46e,cdf2981d,ce048583,ce09c77b,ce1447f0,ce2860e7,ce34db34,ce4248e5,ce58557e,ce6aa596,ce82dd0a,ce844f30,ce899cf0,ce93da6b,cec552cc,cedff3d9,cee9ed7a,cef6c724,cf13cc76,cf2b2dbb,cf4795ef,cf68eefd,cf706d3e,cf7ed66c,cf8ca7e4,cfbbe468,cfc1d3b7,cfc648d6,cfcbf512,cfe368b8,cfee5e02,cffea7bc,d011986c,d0347f20,d039bc30,d04d7a4a,d0524775,d0533931,d0549ff8,d08631cc,d09220f2,d0e02bcb,d0e83049,d0f3365c,d0f502d8,d0f7bff9,d106f1bf,d109f76e,d10ec019,d11426c6,d1162a63,d1189eea,d121135e,d1267b54,d1271ffb,d130f1f9,d136fb8b,d1530e28,d1559d66,d1693a8e,d17fe723,d19d71c6,d1f46ca0,d24976a4,d24a02c9,d2581ead,d25854c8,d28710a0,d28fb162,d2914868,d29bed3b,d2a63a98,d2bd6c23,d2c1d061,d2da01df,d2dbd476,d32d3968,d33f26de,d395d70b,d3a03e5d,d3acc837,d3d020d0,d3d99501,d3db2336,d3e4d2ae,d3ea7e95,d3f5ad57,d3f8d95a,d41be8ef,d41c576e,d42f8c92,d44e1a9a,d47c1e21,d48a0023,d4a20c51,d4b9cfcd,d4ba1ab2,d4be8bf6,d4c1416d,d4c650b5,d4fd0e4d,d5017af2,d5228654,d525235c,d5279afd,d52ed862,d548ed08,d562b406,d564eeb7,d56e59e6,d5782933,d57cab8e,d57d54e8,d5b26652,d5c280b1,d5ce4e79,d5d884bd,d5dc3d21,d5de75ee,d5e3d0cb,d5e630a6,d5ed05a1,d63d02f2,d63e6834,d65e46a9,d65ff54c,d6a5e9d7,d6a610ff,d6ad338c,d6aeef34,d6c47264,d6c540b0,d6d19e7e,d6d60188,d6d90279,d6e31224,d6e5be1b,d6f65da7,d708c3bd,d7195d53,d725993c,d76a103b,d770406d,d7a2c377,d7a33250,d7e4e569,d810b53c,d812f667,d8169146,d817894d,d818d24a,d821ae42,d82ca2a2,d8427584,d86140d8,d8720194,d8842930,d891648e,d897ac20,d8aec938,d8bcd3f6,d8d4241f,d8df9d99,d8f5b536,d903aacc,d94446df,d9471887,d949ddcf,d94e76a4,d94f493d,d963dd95,d96dc454,d97202e2,d98b6eaf,d9980444,d99dd0f8,d9a37c17,d9b8cc70,d9e71bad,d9ef689e,d9efe856,d9f8e7b2,da14c245,da2334b3,da29a38b,da3fed83,da4a4fcc,da6a0985,da6a8615,da786bdd,daa81856,daad932b,dad40ef4,dae46064,db15a315,db1d6421,db360c88,db3a0fcb,db3a39f4,db3cabda,db4759f9,db8439b7,db949192,dba14858,dba331d8,dbb6ec04,dbb8bb73,dbc45cd7,dbd717ad,dbf5b9ef,dc1c398d,dc2101cc,dc214565,dc232cfc,dc3274dc,dc364eeb,dc370cdc,dc474145,dc4ff11e,dc5712fc,dc6543b3,dcabf64f,dcc3f7ab,dd119fa6,dd183561,dd25c8bc,dd380006,dd6dcaa0,dd8e2cd8,dd98a946,ddbc8e84,de14a4cf,de1ac486,de2ef8e2,de348c0e,de45e531,de4a3c5a,de7d52a8,de7df3ed,de8b0889,de8dc16c,dea77e31,decad223,ded2d7b0,ded6c21e,dedc69a9,dee39582,dee6099e,def92556,df01d626,df125f72,df18fc81,df19c6a4,df3377b3,df36b949,df3ba54e,df51cfe9,df69c9cc,df69fc2f,df6e795d,df7154cb,dfb33dde,dfb4ad24,dfb67d54,dfc190d5,dfc9fc53,dfdb7c6c,dfe522b1,dfeb8cc9,dff2682e,dffcbb1e,e002058d,e00c1c2d,e00f5bae,e0187f4d,e01a90c0,e02044b7,e0215c2f,e051ae0a,e09a436b,e09dece0,e0ac8d59,e0c589c6,e0c66399,e0db441a,e0ee5f8d,e0fa33e2,e10498ad,e11e749e,e1219b7b,e12dd242,e130d3fc,e1497c65,e14db384,e150bcc9,e1541482,e167b4b0,e171f0a1,e182905e,e1976653,e197d9b8,e1d6c6da,e1e27982,e205e79c,e20e2519,e21978a8,e2261e8c,e2450b82,e25e850c,e26a49ef,e276292b,e27a1da4,e284a328,e2c6e396,e2cf33b0,e2e5276a,e2ef303a,e33134c5,e3328cec,e33913e6,e36c28a7,e38f5c8b,e398abcb,e39b0824,e3a24b91,e3a2a96b,e3bcd91e,e3c71dd8,e3e8dc09,e3f14bef,e3ffff93,e400372d,e41fb45a,e4453430,e45c6b4e,e46c6f59,e488fc17,e4a7c983,e4b9d94c,e4d1b9d8,e4d9423a,e4ff866a,e5518f78,e56e82cf,e572742e,e579be09,e581a3c6,e58d1c17,e591dbe4,e5bb53e8,e5c6f888,e5ccd2b8,e5e0a3c7,e5f7749a,e60712ce,e6187b99,e621711e,e6245a28,e643b248,e65a9f07,e67a035e,e67d194e,e67d64fa,e685d814,e697a4ff,e699c90c,e699cc1f,e69d972f,e6ab609a,e6b5f9d9,e6b828bf,e6beda19,e6d7b62c,e6d7c5fb,e6d9ec00,e6de9832,e6e7b097,e6f8c36c,e712266e,e72ff9a2,e7321c7c,e7522a8a,e75e87f3,e76dda5e,e77aa0c7,e789b964,e79a863f,e7aa73aa,e7ad6f4d,e7b462c4,e7b80884,e7ccdc19,e7d560a4,e7e794c6,e7e96b4a,e80bbe66,e84780a4,e85a9759,e85c1fd3,e86a5bb0,e87a2e54,e8b80cc9,e90f9d11,e912e4da,e94bf64e,e9504050,e95aaed9,e962840b,e9aaecde,e9ad1d34,e9ae8b0b,e9c08221,e9c2f909,e9cd689e,e9e09d87,ea07e2d2,ea0e92f9,ea1a216c,ea21a94c,ea2fc39b,ea34dec2,ea3d7750,ea3e04c4,ea5a7620,ea6ddf17,ea770645,ea9d65e8,eab8076c,eadedf7a,eaec0774,eb003e61,eb091bb0,eb0c42a2,eb1732d1,eb5a1228,eb9a0ef9,eb9e0f8c,eb9efb98,ebaae24f,ebdcf7c9,ebf4603b,ec0cbb49,ec11ff27,ec1e9e1b,ec5e8189,ec6e573e,ec7fe5a9,ec9da23d,ec9e4831,eca18648,ecd6288a,ecd9eabe,ecda0ac3,ece1ab73,ece9039d,ecf30703,ed0d1151,ed13108e,ed150e31,ed252446,ed3a7d6e,ed4b89ef,ed529582,ed5c2003,ed6e8d4e,ed7b3952,ed7eb001,ed84ba68,ed94acbd,ed997c2c,ed9a4c89,eda734cf,edaf5983,edb6c7c2,edb76cd3,edd23a1f,eddecbec,ede60e28,ee2f77ce,ee33b77e,ee4afc14,ee4d98d8,ee846c38,eea36517,eebf95e7,eed0dc01,eedb0b47,eedb7b59,eee475e1,eeea831c,ef0ab269,ef0abf1d,ef16dd78,ef34c63b,ef39f433,ef3a119c,ef44118b,ef506c7c,ef574ac5,ef6b6816,ef6de6f6,ef704916,ef75eaec,efa36700,efc3b42f,efc48b65,efcd03b2,efda8100,effc4d13,f00c9ab4,f00f54ed,f012f2d9,f0154038,f01a36db,f0565bea,f06f25b8,f0806126,f086b793,f0a0c759,f0a6f371,f0e257c2,f0f92f92,f1171579,f12af136,f132c093,f13f1bfa,f1449043,f153c94e,f1590fd8,f17b3398,f18887b6,f191b860,f1a29e36,f1be0d3f,f1cf5103,f1e1e943,f1e98e54,f1f172d4,f2143a00,f21aca63,f22e3cba,f239e2d8,f2472f51,f24817a3,f24e361e,f2598ee6,f267b87d,f27176c2,f27760f5,f280264d,f281632a,f295dc9f,f2ac8485,f2c7c07a,f2ccb2ae,f2cf972a,f2dcb657,f2e03d93,f2e05f2c,f2ed3488,f2fa4b17,f3046bb2,f30e3027,f323f8a3,f326eb32,f34e7bb9,f3596a1d,f3df5845,f400fa73,f4217390,f43156ea,f43af455,f43c0dc1,f44ad66e,f4714256,f475b1a2,f4bf5c08,f4c842fe,f4d62089,f4df1fb6,f500a0e8,f5015fe8,f50eb056,f51be0f7,f51fabf5,f55a5560,f57730d3,f5a27443,f5aebe34,f5b6b329,f5b6d955,f5c63aa3,f5c64683,f5d1ab4c,f5e7206e,f5f20339,f5ff0852,f60eaa87,f6113c15,f619935b,f6204661,f649f22a,f6575b10,f67ddffd,f69ae645,f69bc5bb,f6c9ec8b,f6f856d8,f6f912e8,f70d4893,f7192249,f71a5985,f73a8d2c,f74f3ade,f76401bd,f77a6cfd,f7a0670e,f7b7b9cd,f7c5f030,f7cc0351,f7dc1d10,f7e797b4,f7fbcf2f,f80870ea,f8221a74,f8388087,f838c075,f8441ed3,f8529deb,f852a53c,f87be1ac,f8ae3f6e,f8ce8bdf,f8e67cf6,f8f08ec0,f8f83058,f916d095,f91f732e,f936ec54,f94f217e,f95082d4,f96016e7,f97416ec,f97b9be1,f97bbfd9,f98d9422,f9976181,f99b94ab,f9acc89f,f9b24765,f9be5a11,f9c05c2c,f9c30cc5,f9e7f091,f9e91239,f9ebcd57,fa097e28,fa4c56ce,fa59bb7e,fa6df847,fa7c20ed,fa7d7242,fa83c929,fabf4290,fae1c1e0,fae24411,faea03de,fafa66e1,fafc3102,fb020da4,fb02f600,fb263af5,fb28c6a7,fb5d25ba,fb6c60ea,fb8176bb,fba9d3c0,fbce8b64,fbf73faa,fc04b540,fc179b81,fc27435b,fc3885b5,fc3cf521,fc448bb7,fc55b05d,fc61e1d6,fc647239,fc653d11,fc6e706e,fc7842f7,fc86ec38,fc87b8f2,fc9868c4,fcbc6e9a,fcbf03ae,fcc5fe89,fcc68fad,fccefbf9,fcda5254,fce2dca7,fce524bc,fce90e4a,fcf5b144,fd39edf6,fd703ac9,fd80b4ac,fd80dd0a,fd9dbed8,fdb58b78,fdd321b3,fdff9038,fe08fba2,fe154e36,fe23246d,fe346953,fe3e6000,fe468316,fe5dd60a,fe80684c,fe994172,fe99b9a9,feb89323,fec4fcbc,feccfc62,fed39395,fedded7f,feec6469,fef22f0d,fef82c79,ff154611,ff1ab75a,ff2e0751,ff2f32d3,ff3036ed,ff39c979,ff40fc7f,ff4e7b83,ff5e0bf5,ff686335,ff6eabbd,ff6fd4a6,ff8b9149,ff8d35dc,ffaf50f3,ffc11135,ffd09e6e'.split(',').filter(Boolean));
 const vcharOn=()=>!(S.set&&S.set.vchar===false);
 const voAI=()=>!(S.set&&S.set.vsrc==='device')&&VO_KEYS.size>0;
 function voKey(vk,t){let h=0x811c9dc5;for(const b of new TextEncoder().encode(vk+'|'+String(t).replace(/\s+/g,''))){h^=b;h=Math.imul(h,0x01000193)>>>0;}return h.toString(16).padStart(8,'0');}
@@ -29091,7 +29341,7 @@ try{if(Array.isArray(SYNC_KEYS)){['hsk-tour'].forEach(k=>{if(!SYNC_KEYS.includes
 
 /* ---------- 5. Phễu chuyển đổi (ẩn danh: mã máy ngẫu nhiên, không gắn tên hay tài khoản) ---------- */
 const FUNK='hsk-fun';
-const FUN_EV=['open','start','guest','trial','onbdone','words','gate','acc','pass','back','pro_view','pro_invite','pro_buy'];
+const FUN_EV=['open','start','begin','skip','ob_lv','guest','trial','ob_write','onbdone','words','prac','day1','gate','acc','pass','back','pro_view','pro_invite','pro_buy'];
 function funGet(){try{return JSON.parse(localStorage.getItem(FUNK)||'null');}catch(e){return null;}}
 function funPut(f){try{localStorage.setItem(FUNK,JSON.stringify(f));}catch(e){}}
 function funPlat(){return window.__TAMHSK_IOS?'ios':window.AndroidApp?'android':'web';}
@@ -29222,10 +29472,10 @@ function u190Ready(n){const r=Object.keys(LEVEL_READY||{}).map(Number).filter(x=
 onboarding=function(force){if(!force&&onbDone())return;let st=0,name=(S.set&&S.set.name)||'',lv=LEVEL,pick=0,zh='',py='';window.__skipHandle=1;
   const ov=document.createElement('div');ov.className='onb';document.body.appendChild(ov);document.body.style.overflow='hidden';
   const close=()=>{ov.remove();document.body.style.overflow='';try{localStorage.setItem(ONBKEY,'1');}catch(e){}delete window.__skipHandle;setTimeout(()=>{try{if(SOC.auth&&accCloud())meFetch();}catch(e){}},400);};
-  const dots=()=>`<div class="onbdots">${[1,2,3,4,5,6,7].map(i=>`<i class="${i<=st?'on':''}"></i>`).join('')}</div>`;
+  const U202_ORD=[2,4,5,6,1,3,7],dots=()=>{const k=U202_ORD.indexOf(st===2.5?2:st);return `<div class="onbdots">${U202_ORD.map((x,i)=>`<i class="${i<=k?'on':''}"></i>`).join('')}</div>`;};
   let TW=U190_TW[lv]||U190_TW[1];let wi=0,qi=0,qok=0,qs=null,nmGood='',cloud=false,hasId=false;
   const draw=()=>{let h='';
-    if(st===0)h=`${baoSVG('cheer',140)}<h1>Xin chào! Mình là Tiểu Long Hổ 小龙虎</h1><p>Mình sẽ cùng bạn học tiếng Trung mỗi ngày một chút, vui như chơi game. Chỉ mất 1 phút để làm quen nhé!</p><button class="btn pri big" id="on">Bắt đầu thôi →</button><button class="btn big" id="skip">👀 Vào xem ngay (tài khoản khách)</button><p class="small muted" style="margin:0">Xem thử tự do, đăng nhập sau cũng được.</p>`;
+    if(st===0)h=`${baoSVG('cheer',140)}<h1>Xin chào! Mình là Tiểu Long Hổ 小龙虎</h1><p>Mình sẽ cùng bạn học tiếng Trung mỗi ngày một chút, vui như chơi game. Học thử 3 từ đầu tiên ngay bây giờ nhé, chỉ mất 1 phút!</p><button class="btn pri big" id="on">Học 3 từ đầu tiên →</button><button class="u202skip" id="skip">Xem app trước</button>`;
     if(st===0.5)h=`${baoSVG('happy',90)}<h2>Bạn muốn lưu tiến độ học thế nào?</h2><div id="onbacc" style="width:100%"></div><p class="small muted">Chơi khách vẫn đăng nhập được sau, trong mục Cài đặt.</p>`;
     if(st===0.8)h=`${baoSVG('happy',90)}<h2>Đang chuẩn bị tài khoản…</h2><p class="muted">Chờ Tiểu Long Hổ một chút nhé.</p>`;
     if(st===1){if(cloud)h=`${baoSVG('happy',90)}<h2>Đặt tên cho tài khoản</h2><p class="muted" style="margin:0">Tên của bạn để Tiểu Long Hổ gọi, Tên ID để bạn bè tìm thấy bạn.</p>
@@ -29235,21 +29485,21 @@ onboarding=function(force){if(!force&&onbDone())return;let st=0,name=(S.set&&S.s
     if(st===2)h=`${baoSVG('think',96)}<h2>Bạn đã biết tiếng Trung chưa?</h2><div class="onbopts"><button class="onbopt" data-olv="1" data-new="1"><span class="oic">🌱</span><span><b>Mình chưa biết gì</b><small>Bắt đầu từ HSK1: chào hỏi, số đếm</small></span></button></div>
       <div class="label u190lvt">Hoặc chọn trình độ của bạn</div><div class="u190lv">${HSK_LEVELS.map(([n,nm])=>`<button class="u190lvb" data-olv="${n}" style="--lc:${LEVEL_COL[n]}"><b>HSK${n}</b><small>${esc(nm)}</small></button>`).join('')}</div>`;
     if(st===2.5)h=`${baoSVG('think',96)}<h2>HSK${pick} đang được soạn</h2><p>${U190_SOON} Tiểu Long Hổ đưa bạn vào <b>HSK${lv}</b>, cấp cao nhất hiện có. Bạn trải nghiệm app trước rồi chờ thêm nhé!</p><button class="btn pri big" id="on">Đồng ý, học HSK${lv} →</button><button class="btn ghost sm" id="onbk">‹ Chọn lại</button>`;
-    if(st===3){h=`${baoSVG('wow',90)}<div class="label">Tên tiếng Trung của bạn</div><div class="onbname han">${esc(zh||'你好')}</div><div class="onbpy">${esc(py)}</div><p class="muted">${zh?'Mỗi tiếng trong tên được đổi qua âm Hán Việt thành chữ Hán. Hay không nào?':'Bạn chưa nhập tên, nên Tiểu Long Hổ chào bạn bằng 你好 (nǐ hǎo) nhé!'}</p><div class="row" style="justify-content:center">${speakBtn(zh||'你好')}<button class="btn pri big" id="on">Học thử 3 từ HSK${lv} →</button></div>`;}
+    if(st===3){h=`${baoSVG('wow',90)}<div class="label">Tên tiếng Trung của bạn</div><div class="onbname han">${esc(zh||'你好')}</div><div class="onbpy">${esc(py)}</div><p class="muted">${zh?'Mỗi tiếng trong tên được đổi qua âm Hán Việt thành chữ Hán. Hay không nào?':'Bạn chưa nhập tên, nên Tiểu Long Hổ chào bạn bằng 你好 (nǐ hǎo) nhé!'}</p><div class="row" style="justify-content:center">${speakBtn(zh||'你好')}<button class="btn pri big" id="on">Tiếp tục →</button></div>`;}
     if(st===4){const w=TW[wi];h=`<div class="label">Bài học thử HSK${lv} · Từ ${wi+1}/3</div><button class="onbword" id="onw" aria-label="Nghe lại">${esc(w[0])}</button><div class="onbpy">${w[1]}</div><div class="onbhv">Hán Việt: <b>${w[2]}</b></div><div class="onbvi">${w[3]}</div><p class="small muted">${wi===0?'Mẹo của người Việt: âm Hán Việt giúp đoán nghĩa rất nhanh. Chạm chữ để nghe lại.':'Chạm chữ để nghe lại.'}</p><button class="btn pri big" id="on">${wi<2?'Từ tiếp theo →':'Làm 3 câu đố →'}</button>`;}
     if(st===5){if(!qs)qs=shuffle(TW);const w=qs[qi];h=`<div class="label">Câu đố ${qi+1}/3 · HSK${lv}</div><h2>Chữ này nghĩa là gì?</h2><button class="onbword sm" id="onw">${esc(w[0])}</button><div class="onbopts">${shuffle(TW.map(x=>x[3]).concat(['con mèo'])).map(v=>`<button class="onbopt onbq" data-qv="${esc(v)}"><span><b>${esc(v)}</b></span></button>`).join('')}</div>`;}
     if(st===6)h=onbWriteHTML();
     if(st===7){h=`${baoSVG('happy',96)}<h2>Mấy giờ Tiểu Long Hổ nhắc bạn học?</h2><p class="muted">Học đều mỗi ngày 5–10 phút là cách nhớ lâu nhất. Chọn giờ bạn rảnh nhé.</p><div class="onbopts onbtimes">${[[7,'🌅','Buổi sáng','7:00'],[12,'☀️','Giờ nghỉ trưa','12:00'],[20,'🌙','Buổi tối','20:00'],[22,'🌃','Trước khi ngủ','22:00']].map(([hh,ic,t,d])=>`<button class="onbopt" data-rt="${hh}"><span class="oic">${ic}</span><span><b>${t}</b><small>${d}</small></span></button>`).join('')}</div><button class="btn ghost sm" id="onnor">Không cần nhắc</button>`;}
-    if(st===8)h=`${baoSVG('cheer',130)}<h1>Giỏi quá${name?', '+esc(name.trim().split(/\s+/).pop()):''}!</h1><p>Bạn vừa học <b>3 từ HSK${lv} đầu tiên</b> và viết <b>chữ Hán đầu tiên</b>. Quà của Tiểu Long Hổ: <b>30 Nguyên bảo</b>, <b>10 giọt nước</b>, <b>1 băng chuỗi</b> và huy hiệu <b>Ngày đầu tiên</b>.</p><div class="onbgift"><span>${YB} +30</span><span>💧 +10</span><span>❄️ +1</span><span>🏅</span></div>${pick>=5?`<p class="small u190soon">📚 ${U190_SOON} Bạn đang học HSK${lv}, Tiểu Long Hổ sẽ báo khi có HSK${pick}.</p>`:''}${!isApp()&&rmGet().on?`<p class="small muted">Trên web, bấm để thêm giờ nhắc ${rmTime(rmGet())} vào Lịch điện thoại: <button class="btn sm" id="onics">📅 Thêm vào Lịch</button></p>`:''}<button class="btn pri big" id="on">Tiếp tục với HSK${lv} →</button>`;
+    if(st===8)h=`${baoSVG('cheer',110)}<h1>Giỏi quá${name?', '+esc(name.trim().split(/\s+/).pop()):''}!</h1><p style="margin:0">Bạn vừa học <b>3 từ HSK${lv} đầu tiên</b> và viết <b>chữ Hán đầu tiên</b>.</p>${u202QuestHTML(true)}${pick>=5?`<p class="small u190soon">📚 ${U190_SOON} Bạn đang học HSK${lv}, Tiểu Long Hổ sẽ báo khi có HSK${pick}.</p>`:''}${!isApp()&&rmGet().on?`<p class="small muted">Trên web, bấm để thêm giờ nhắc ${rmTime(rmGet())} vào Lịch điện thoại: <button class="btn sm" id="onics">📅 Thêm vào Lịch</button></p>`:''}<button class="btn pri big" id="on">Học Từ mới Bài 1 →</button>`;
     ov.innerHTML=`<div class="onbcard">${st>0&&st<8&&st!==0.8?dots():''}${h}${typeof onbTip==='function'?onbTip(st):''}</div>`;
     const on=ov.querySelector('#on'),sk=ov.querySelector('#skip');
-    if(sk)sk.onclick=()=>{funTrack('start');funTrack('guest');if(!accCloud())accSet({mode:'guest'});close();if(!location.hash||location.hash==='#'||location.hash==='#home'){location.hash='#home';setTimeout(()=>{try{tourSchedule();}catch(e){}},50);}else location.hash='#home';};
-    if(st===0)on.onclick=()=>{sfx('tap');funTrack('start');if(accCloud()){cloud=true;st=0.8;draw();u190MeReady().then(()=>{hasId=!!myHandle();st=1;draw();});}else{st=0.5;draw();}};
+    if(sk)sk.onclick=()=>{funTrack('skip');funTrack('guest');if(!accCloud())accSet({mode:'guest'});u202Start(lv,true);close();if(!location.hash||location.hash==='#'||location.hash==='#home'){location.hash='#home';setTimeout(()=>{try{tourSchedule();}catch(e){}},50);}else location.hash='#home';};
+    if(st===0)on.onclick=()=>{sfx('tap');funTrack('begin');st=2;draw();};
     if(st===0.5)accUI(ov.querySelector('#onbacc'),{guest:true,done:r=>{if(r==='error')gardenToast('Đã đăng nhập, sẽ đồng bộ lại sau.');
       if(r==='guest'||!accCloud()){funTrack('guest');cloud=false;st=1;draw();return;}
       cloud=true;st=0.8;draw();u190MeReady().then(m=>{hasId=!!(m&&m.handle)||!!myHandle();if(!name)name=realName()||'';st=1;draw();});}});
     if(st===1){const i=ov.querySelector('#onm');setTimeout(()=>i.focus(),100);
-      const after=()=>{if(name){try{localStorage.setItem('hsk-name',name);}catch(e){}setv().name=name;save();const sy=name.split(/\s+/).map(nameSyl);if(sy.every(s=>s.ch)){zh=sy.map(s=>s.ch).join('');try{py=pinyinPro.pinyin(zh,{surname:'head'});}catch(e){}}}sfx('tap');st=2;draw();};
+      const after=()=>{if(name){try{localStorage.setItem('hsk-name',name);}catch(e){}setv().name=name;save();const sy=name.split(/\s+/).map(nameSyl);if(sy.every(s=>s.ch)){zh=sy.map(s=>s.ch).join('');try{py=pinyinPro.pinyin(zh,{surname:'head'});}catch(e){}}}sfx('tap');st=3;draw();speak(zh||'你好');};
       if(cloud){const er=ov.querySelector('.u190err');const upd=()=>{on.disabled=!(i.value.trim().length>=2&&(hasId||nmGood));};
         if(!hasId)u190IdWire(ov,v=>{nmGood=v;upd();});i.oninput=upd;upd();
         ov.querySelector('form').onsubmit=async e=>{e.preventDefault();if(on.disabled)return;on.disabled=true;on.textContent='Đang lưu…';er.textContent='';
@@ -29257,17 +29507,17 @@ onboarding=function(force){if(!force&&onbDone())return;let st=0,name=(S.set&&S.s
           catch(x){on.disabled=false;on.textContent='Tiếp tục →';er.innerHTML=`<span style="color:var(--seal)">${esc(x.message)}</span>`;}};}
       else{const go=()=>{name=i.value.trim();after();};on.onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go();};}}
     if(st===2)ov.querySelectorAll('[data-olv]').forEach(b=>b.onclick=()=>{pick=+b.dataset.olv;lv=u190Ready(pick>=5?4:pick);TW=U190_TW[lv]||U190_TW[1];qs=null;sfx('tap');
-      try{localStorage.setItem('hsk-pick',String(pick));}catch(e){}if(pick>=5){st=2.5;draw();return;}st=3;draw();speak(zh||'你好');});
-    if(st===2.5){on.onclick=()=>{sfx('tap');st=3;draw();speak(zh||'你好');};ov.querySelector('#onbk').onclick=()=>{st=2;draw();};}
-    if(st===3)on.onclick=()=>{st=4;wi=0;draw();setTimeout(()=>speak(TW[0][0]),250);};
+      try{localStorage.setItem('hsk-pick',String(pick));}catch(e){}funTrack('ob_lv');if(pick>=5){st=2.5;draw();return;}st=4;wi=0;draw();setTimeout(()=>speak(TW[0][0]),250);});
+    if(st===2.5){on.onclick=()=>{sfx('tap');st=4;wi=0;draw();setTimeout(()=>speak(TW[0][0]),250);};ov.querySelector('#onbk').onclick=()=>{st=2;draw();};}
+    if(st===3)on.onclick=()=>{sfx('tap');st=7;draw();};
     if(st===4){ov.querySelector('#onw').onclick=()=>speak(TW[wi][0]);on.onclick=()=>{sfx('tap');if(wi<2){wi++;draw();setTimeout(()=>speak(TW[wi][0]),200);}else{st=5;qi=0;qok=0;qs=null;draw();setTimeout(()=>speak(qs[0][0]),200);}};}
     if(st===5){const w=qs[qi];ov.querySelector('#onw').onclick=()=>speak(w[0]);ov.querySelectorAll('[data-qv]').forEach(b=>b.onclick=()=>{const ok=b.dataset.qv===w[3];ov.querySelectorAll('[data-qv]').forEach(x=>{x.disabled=true;if(x.dataset.qv===w[3])x.classList.add('ok');});if(!ok)b.classList.add('no');if(ok)qok++;sfx(ok?'ok':'no');
       setTimeout(()=>{if(qi<2){qi++;draw();setTimeout(()=>speak(qs[qi][0]),150);}else{try{localStorage.setItem('hsk-trialw',JSON.stringify(TW.map(t=>t[0])));}catch(e){}S.trial=qok;save();funTrack('trial');if(qok>=2){try{confetti(50);}catch(e){}}gardenToast(qok===3?'3/3 câu đúng! Xuất sắc 🎉':qok+'/3 câu đúng, giỏi lắm!');st=6;draw();}},ok?700:1300);});}
     if(st===7){let picked=false;const pk=hh=>{if(picked)return;picked=true;rmSet({on:true,h:hh,m:0});sfx('tap');const bt=ov.querySelector(`[data-rt="${hh}"]`);if(bt)bt.classList.add('picked');const go=()=>{if(st===7){st=8;draw();}};if(isApp()){let done=false;try{askNotify(()=>{if(!done){done=true;go();}});}catch(e){}setTimeout(()=>{if(!done){done=true;go();}},2500);}else{if(pushOK()){try{Promise.race([pushEnable(),new Promise(r=>setTimeout(()=>r('timeout'),20000))]).then(r=>{if(r==='ok')gardenToast('🔔 Đã bật nhắc học lúc '+hh+':00');}).catch(()=>{});}catch(e){}}setTimeout(go,350);}};ov.querySelectorAll('[data-rt]').forEach(b=>b.onclick=()=>pk(+b.dataset.rt));ov.querySelector('#onnor').onclick=()=>{rmSet({on:false});st=8;draw();};}
-    if(st===6){onbWrite(ov,()=>{if(st===6){st=7;draw();}});}
-    if(st===8){const ic=ov.querySelector('#onics');if(ic)ic.onclick=()=>icsDownload();on.onclick=()=>{try{localStorage.setItem('hsk-gift','1');}catch(e){}funTrack('onbdone');close();
-      if(lv!==LEVEL&&window.HSK_SITE&&LEVEL_READY[lv]){try{localStorage.setItem('hsk-level',String(lv));}catch(e){}location.hash='#home';location.reload();return;}
-      onbGiftApply();sfx('coin');if(location.hash==='#home'){try{route();}catch(e){}setTimeout(()=>{try{tourSchedule();}catch(e){}},300);}else location.hash='#home';};}
+    if(st===6){onbWrite(ov,()=>{if(st!==6)return;funTrack('ob_write');if(accCloud()){cloud=true;st=0.8;draw();u190MeReady().then(m=>{hasId=!!(m&&m.handle)||!!myHandle();if(!name)name=realName()||'';st=1;draw();});}else{st=1;draw();}});}
+    if(st===8){const ic=ov.querySelector('#onics');if(ic)ic.onclick=()=>icsDownload();on.onclick=()=>{funTrack('onbdone');if(!accCloud())accSet({mode:'guest'});u202Start(lv);close();
+      if(lv!==LEVEL&&window.HSK_SITE&&LEVEL_READY[lv]){try{localStorage.setItem('hsk-level',String(lv));}catch(e){}location.hash='#l1';location.reload();return;}
+      u202TrialLearn();sfx('tap');u202Go();};}
   };draw();};
 
 /* ---------- 4. Tiểu Long Hổ hướng dẫn: hỏi học hay chơi trước, hướng dẫn theo từng phần ---------- */
@@ -29739,7 +29989,7 @@ if(window.__T)window.__u193={setPay:v=>{KC_PAY=v;},kcCap,kcPayItem,KCS,kcBal,kcS
   return 'Không nhận được giọng nói (mã '+n+'). Thử lại nhé.';};})();
 
 /* ---------- 2. Đồng bộ: gộp từng mục ---------- */
-const SY_KH='hsk-synckh',SY_PROG=/^hsk[1-6]-progress-v1$|^hsk-common-v1$/;
+const SY_KH='hsk-synckh',SY_PROG=/^(hsk|n)[1-6]-progress-v1$|^hsk-common-v1$/;
 function syKH(){try{return JSON.parse(localStorage.getItem(SY_KH)||'null')||{};}catch(e){return {};}}
 function syKHSet(blob){const o={};let b={};try{b=JSON.parse(blob)||{};}catch(e){}for(const k in b)o[k]=hashStr(String(b[k]));try{localStorage.setItem(SY_KH,JSON.stringify(o));}catch(e){}}
 const syJ=s=>{try{const o=JSON.parse(s);return o&&typeof o==='object'?o:null;}catch(e){return null;}};
@@ -30560,7 +30810,7 @@ const FWX_IC={redo:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden=
   more:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="6" cy="12" r="1.900" fill="currentColor"/><circle cx="12" cy="12" r="1.900" fill="currentColor"/><circle cx="18" cy="12" r="1.900" fill="currentColor"/></svg>',
   rad:'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="3.500" width="7.200" height="17" rx="2.200" fill="#d9503c"/><rect x="12.600" y="3.500" width="8.400" height="7.300" rx="2.200" fill="none" stroke="#2f7fc4" stroke-width="1.800"/><rect x="12.600" y="13.200" width="8.400" height="7.300" rx="2.200" fill="#2f7fc4"/></svg>',
   back:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M14.500 5.500 8 12l6.500 6.500" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
-const fwxPhone=()=>matchMedia('(max-width:760px)').matches;
+const fwxPhone=()=>matchMedia('(max-width:760px), (max-width:1100px) and (orientation:portrait)').matches;
 const fwxHan=c=>/[㐀-鿿]/.test(c);
 function fwxWord(){const b=app.querySelector('#fwbig .fwbigzh');return b?b.textContent.trim():'';}
 /* ---- bảng phân tích bộ thủ ---- */
@@ -30644,6 +30894,420 @@ new MutationObserver(()=>{if(!fwxDress._r)fwxDress._r=requestAnimationFrame(()=>
 /* tranh của bài không tự bật che màn hình nữa */
 (function(){const b=scenePop;scenePop=function(fig,th,auto){if(auto)return;return b(fig,th,auto);};})();
 if(window.__T)window.__u200={fwxDress,fwxRad,fwxSheet,fwxSkinDlg,fwxSkinGet,FWX_SKINS};
+
+/* ===== 5.154: Trang "Thông tin ứng dụng" (#app-info) + nút tải iOS / Android cố định trên web =====
+   - Bấm logo Tâm HSK ở đầu trang → #app-info (thay vì về trang chủ). Trong trang có nút "Về trang chủ".
+   - Trang gồm: phiên bản + tải app (App Store, Google Play, web), cộng đồng (nhóm Facebook, fanpage, YouTube, TikTok),
+     nhật ký cập nhật (U201_UPD — mỗi lần có bản cập nhật lớn, thêm 1 mục lên ĐẦU mảng), giới thiệu Kasser, hệ sinh thái Kasser Group.
+   - Đường link lấy từ trang quản trị (Trang khóa học & liên kết) giống trang #lienket; App Store / CH Play có link mặc định.
+   - Trong app iOS: không hiện link CH Play (quy định App Store); trong app Android: không hiện link App Store.
+   - Nút tải cố định: chỉ trên web (không hiện trong app). Máy tính: hai nút iOS · Android ở đầu trang; điện thoại: nút "Tải app" cạnh logo. */
+const U201_VER='5.155';
+/* nhật ký cập nhật lớn — mục mới nhất ở đầu */
+const U201_UPD=[
+  ['5.155','01/12/2026','Ra mắt giáo trình chuẩn HSK 3.0 và Vườn mới',['Giáo trình chuẩn HSK 3.0 cho HSK1–3: 48 bài, gần 1.000 từ, hội thoại và ngữ pháp mới, giọng đọc thu sẵn cho từng nhân vật. Vẫn chuyển về giáo trình cũ được trong Cài đặt › Học tập.','Vườn mới: sân vườn vẽ lại hoàn toàn.','Cài đặt chia thẻ: Giọng đọc, Giao diện, Tài khoản, Học tập, Khác.','Sổ từ có kiểu Thẻ lật: rê chuột hoặc chạm để lật và nghe.','Khám phá ở cột phải: tự chọn tối đa 9 tính năng.','Chạm mượt hơn trên điện thoại.']],
+  ['5.154','28/11/2026','Giáo trình chuẩn HSK 3.0',['HSK1 theo chuẩn HSK 3.0: 15 bài, khoảng 300 từ, hội thoại và giọng đọc mới.','Người đang học được giữ lại từ đã thuộc khi chuyển; đổi lại giáo trình cũ lúc nào cũng được.','Nhiệm vụ ngày đầu: học xong Từ mới và Luyện tập Bài 1 để nhận quà và chìa khóa mở Nhà, Vườn Hán tự.','Thẻ Từ mới có hình minh họa to hơn trên điện thoại và máy tính bảng.','Bấm logo Tâm HSK để xem thông tin ứng dụng, tải app, cộng đồng và nhật ký cập nhật.']],
+  ['5.153','27/11/2026','Học từ mới kiểu mới',['Màn Từ mới gọn lại: thẻ lớn giữa màn hình, khay thẻ nhỏ, ba nút Chưa nhớ · nghe · Đã nhớ.','Nút Bộ thủ tách thành phần từng chữ Hán.','Giữ ngón tay trên thẻ để tạo ảnh thẻ; chọn được 3 kiểu mặt úp có Tiểu Long Hổ.','Đăng nhập bằng Apple ID trên web.']],
+  ['5.152','26/11/2026','Vườn mới: tự bày đồ trang trí',['Dời đồ trang trí sang chỗ khác trong vườn mới (bản thử).','7 món trang trí cao cấp bằng Kim Cương có hiệu ứng động.']],
+  ['5.150','26/11/2026','Tâm HSK có mặt trên App Store',['Ra mắt bản iPhone và iPad.','Quà 500 Nguyên bảo cho 100 người đầu tiên đăng nhập trên iOS.']],
+  ['5.147','25/11/2026','Đăng Nguyệt Chi Lộ',['Hành trình tháng 30 bậc, mùa 1 "Tuyết Nguyệt" mở từ 01/12/2026.','Dải quà miễn phí và dải Nguyệt Lệnh.']],
+  ['5.145','25/11/2026','Kim Cương',['Thêm tiền tệ Kim Cương cho tính năng nâng cao.','Nhiệm vụ săn Kim Cương mỗi tuần.']]];
+/* hệ sinh thái Kasser Group: [tên, mô tả, link, nhãn, màu, chữ biểu tượng] — link trống = chưa mở */
+const U201_ECO=[
+  ['Tâm HSK','Học tiếng Trung HSK 1–6 bằng trò chơi, linh thú và khu vườn.','https://hsk.kassertam.com','Bạn đang ở đây','#0d7a63','汉'],
+  ['Kasser English','App học tiếng Anh, cùng cách học và giao diện với Tâm HSK.','https://english.kassertam.com','','#1d6fb8','En'],
+  ['XinLi Hanyu 心里汉语','Trung tâm dạy HSK online cùng giáo viên, đồng hành với Tâm HSK.','#hoc-online','','#2f6b3a','心'],
+  ['Dựng AI Có Tâm','Từ kịch bản ra phân cảnh và câu lệnh cho video AI.','https://dungai.kassertam.com','','#e8640c','▶'],
+  ['Chợ Công Cụ','Nhiều công cụ tiện ích cho mọi ngành nghề.','','Sắp ra mắt','#7b3fa0','⚒'],
+  ['Lạc Hồng Cyper 2026','Game nhập vai tu tiên × cyberpunk lấy bối cảnh Việt Nam.','','Sắp ra mắt','#b9281c','龍']];
+const u201InApp=()=>{try{return !!window.AndroidApp||(typeof IOS_APP!=='undefined'&&IOS_APP);}catch(e){return !!window.AndroidApp;}};
+const u201Android=()=>!!window.AndroidApp;
+const u201IosApp=()=>{try{return typeof IOS_APP!=='undefined'&&!!IOS_APP;}catch(e){return false;}};
+const u201AS=()=>{try{return lpLink('appstore')||U164_AS;}catch(e){return 'https://apps.apple.com/vn/app/id6837971457';}};
+const u201Play=()=>{try{return u164Play();}catch(e){return 'https://play.google.com/store/apps/details?id=com.kasser.tamhsk';}};
+const u201L=k=>{try{return lpLink(k)||'';}catch(e){return '';}};
+const U201_IC={apple:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.300 1.900-3.400 2-3.500-1.100-1.600-2.800-1.800-3.400-1.800-1.400-.1-2.800.9-3.500.9-.7 0-1.800-.9-3-.8-1.500 0-3 .9-3.800 2.300-1.600 2.800-.4 7 1.200 9.300.8 1.100 1.700 2.400 2.900 2.300 1.200 0 1.600-.7 3-.7s1.800.7 3 .7c1.300 0 2-1.100 2.800-2.300.9-1.300 1.200-2.500 1.300-2.600-.1 0-2.500-.9-2.500-3.800zM14.200 5.800c.6-.8 1.100-1.800 1-2.900-.9 0-2.100.6-2.700 1.400-.6.700-1.100 1.800-1 2.800 1 .1 2.100-.5 2.700-1.300z"/></svg>',
+  play:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4.600 3.300 13.700 12l-9.100 8.700a1.400 1.400 0 0 1-.6-1.200V4.500c0-.5.2-.9.6-1.200z" fill="#34a853"/><path d="m16.700 9.100-3 2.900 3 2.900 3.300-1.900c.9-.5.9-1.500 0-2z" fill="#fbbc04"/><path d="M4.600 3.300 13.700 12l3-2.900L6.200 3.100c-.6-.3-1.200-.2-1.600.2z" fill="#4285f4"/><path d="M4.600 20.700 13.700 12l3 2.900-10.500 6c-.6.300-1.200.2-1.600-.2z" fill="#ea4335"/></svg>',
+  web:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.800"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.600 2.600 3.900 5.600 3.900 9s-1.300 6.400-3.900 9c-2.600-2.600-3.900-5.600-3.900-9S9.400 5.600 12 3z"/></svg>',
+  fb:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M13.500 21v-7.600h2.600l.4-3h-3V8.500c0-.9.3-1.500 1.500-1.500h1.600V4.300c-.3 0-1.200-.1-2.300-.1-2.300 0-3.900 1.400-3.900 4v2.200H7.800v3h2.600V21z"/></svg>',
+  grp:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"><circle cx="9" cy="8.500" r="3.200"/><circle cx="17" cy="9.500" r="2.500"/><path d="M3 19c.6-3.300 3-5 6-5s5.400 1.700 6 5M15.500 14.300c2.400-.3 4.700 1 5.500 4.200"/></svg>',
+  yt:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.500" y="5.500" width="19" height="13" rx="4" fill="currentColor"/><path d="M10 9v6l5.200-3z" fill="#fff"/></svg>',
+  tt:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M15.500 3h-3v12.300a2.700 2.700 0 1 1-2.700-2.700c.3 0 .5 0 .8.1V9.600a5.800 5.800 0 1 0 4.900 5.700V9.100a7 7 0 0 0 4 1.300V7.400A4 4 0 0 1 15.500 3z"/></svg>',
+  go:'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 5.500 15.500 12 9 18.500" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  dl:'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v10.500M7.500 10.500l4.500 4.500 4.500-4.500M5 19.500h14" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+function u201Row(ic,col,title,sub,href,tag){const ext=/^https:/.test(href||'');
+  if(!href)return `<span class="u201r dis" style="--c:${col}"><span class="u201ri">${ic}</span><span class="u201rt"><b>${esc(title)}</b><small>${esc(sub)}</small></span><span class="u201soon">${esc(tag||'Sắp có')}</span></span>`;
+  return `<a class="u201r" style="--c:${col}" href="${esc(href)}"${ext?' target="_blank" rel="noopener"':''}><span class="u201ri">${ic}</span><span class="u201rt"><b>${esc(title)}</b><small>${esc(sub)}</small></span>${tag?`<span class="u201tag">${esc(tag)}</span>`:''}<span class="u201go">${U201_IC.go}</span></a>`;}
+function viewAppInfo(){const ios=u201IosApp(),and=u201Android(),inApp=ios||and;let mas='';try{mas=charPoseSrc('cheer');}catch(e){}
+  const dl=[];
+  if(!and)dl.push(u201Row(U201_IC.apple,'#1f2a26',ios?'Đánh giá trên App Store':'App Store',ios?'Mỗi đánh giá giúp Tâm HSK đến với nhiều người hơn':'iPhone · iPad · miễn phí',u201AS()));
+  if(!ios)dl.push(u201Row(U201_IC.play,'#0d7a63',and?'Đánh giá trên Google Play':'Google Play',and?'Mỗi đánh giá giúp Tâm HSK đến với nhiều người hơn':'Điện thoại Android · miễn phí',u201Play()));
+  dl.push(u201Row(U201_IC.web,'#0f8a8a','Học trên web','hsk.kassertam.com · cùng tài khoản với app',inApp?'https://hsk.kassertam.com/':'',inApp?'':'Bạn đang ở đây'));
+  const com=[u201Row(U201_IC.grp,'#e8640c','Nhóm Facebook Tâm HSK','Hỏi đáp, chia sẻ tài liệu, tìm bạn học',u201L('group')),
+    u201Row(U201_IC.fb,'#1877f2','Fanpage Tâm HSK','Mẹo học, sự kiện, ưu đãi mới',u201L('fanpage'))];
+  if(u201L('youtube'))com.push(u201Row(U201_IC.yt,'#c62828','YouTube','Video bài giảng, luyện nghe',u201L('youtube')));
+  if(u201L('tiktok'))com.push(u201Row(U201_IC.tt,'#1f2a26','TikTok','Mỗi ngày một mẹo tiếng Trung',u201L('tiktok')));
+  const upd=U201_UPD.map(([v,d,t,L],i)=>`<li class="u201u${i?'':' new'}"><div class="u201uh"><span class="u201uv">${esc(v)}</span><b>${esc(t)}</b><time>${esc(d)}</time></div><ul>${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></li>`).join('');
+  const eco=U201_ECO.map(([n,d,h,tag,c,ic])=>{const inner=`<span class="u201ei" style="--c:${c}">${esc(ic)}</span><span class="u201et"><b>${esc(n)}</b><small>${esc(d)}</small></span>${tag?`<span class="u201tag${h?'':' soon'}">${esc(tag)}</span>`:''}`;
+    return h&&!/hsk\.kassertam\.com/.test(h)?`<a class="u201e" href="${esc(h)}"${/^https:/.test(h)?' target="_blank" rel="noopener"':''}>${inner}</a>`:`<div class="u201e${h?' here':' dis'}">${inner}</div>`;}).join('');
+  app.innerHTML=`<div class="stack u201w">
+  <div class="u201top"><a class="btn sm ghost u201home" href="#home">‹ Về trang chủ</a></div>
+  <section class="u201hero"><div class="u201ht"><div class="label">Thông tin ứng dụng</div><h1>Tâm HSK</h1>
+    <p>Học tiếng Trung HSK 1–6 bằng trò chơi, linh thú và khu vườn. Một tài khoản dùng chung trên web, iPhone, iPad và Android.</p>
+    <div class="u201chips"><span>Phiên bản ${esc(U201_VER)}</span><span>Miễn phí</span><span>iOS · Android · Web</span></div></div>
+    ${mas?`<img class="u201m" src="${mas}" alt="Tiểu Long Hổ" draggable="false">`:''}</section>
+  <section class="u201g"><h2>${inApp?'Ứng dụng':'Tải ứng dụng'}</h2><div class="u201list">${dl.join('')}</div></section>
+  <section class="u201g"><h2>Cộng đồng</h2><div class="u201list">${com.join('')}</div><a class="small u201more" href="#lienket">Liên hệ tư vấn: Zalo, Messenger, điện thoại, email ›</a></section>
+  <section class="u201g"><h2>Cập nhật</h2><ol class="u201upd">${upd}</ol></section>
+  <section class="u201g u201k"><h2>Về Kasser</h2><div class="u201kb"><p><b>Kasser</b> là thương hiệu làm media, video và ứng dụng tại Việt Nam. Kasser xây dựng các ứng dụng học tập và công cụ sáng tạo dễ dùng, gom chung trong hệ sinh thái Kasser Group.</p>
+    <a class="btn sm" href="https://kassertam.com" target="_blank" rel="noopener">${U201_IC.web}<span>kassertam.com</span></a></div></section>
+  <section class="u201g"><h2>Hệ sinh thái Kasser Group</h2><div class="u201eco">${eco}</div></section>
+  <p class="small muted u201foot">© ${new Date().getFullYear()} Kasser Group · Tâm HSK ${esc(U201_VER)}</p>
+  </div>`;
+  window.scrollTo({top:0});
+  try{lpLoad().then(()=>{if(location.hash==='#app-info'&&!app.querySelector('.u201w[data-r]')){const w=app.querySelector('.u201w');if(w){w.dataset.r=1;const g=u201L('group')+u201L('fanpage')+u201L('youtube')+u201L('tiktok')+u201L('appstore');if(g!==viewAppInfo.sig){viewAppInfo.sig=g;viewAppInfo();}}}});}catch(e){}}
+viewAppInfo.sig=null;
+/* đường dẫn #app-info */
+(function(){const base=route;route=function(){const h=(location.hash||'').split('?')[0];if(h==='#app-info'){try{document.querySelectorAll('#nav a,#nav2 a').forEach(a=>a.classList.remove('on'));}catch(e){}viewAppInfo();return;}return base.apply(this,arguments);};})();
+/* logo → trang thông tin; nút tải cố định trên web */
+function u201Head(){const b=document.querySelector('header.top .brand');if(b&&b.getAttribute('href')!=='#app-info'){b.setAttribute('href','#app-info');b.setAttribute('aria-label','Thông tin ứng dụng Tâm HSK');b.title='Thông tin ứng dụng';}
+  if(u201InApp())return;const inn=document.querySelector('header.top .in');if(!inn||inn.querySelector('.u201dl'))return;
+  const d=document.createElement('div');d.className='u201dl';
+  d.innerHTML=`<a class="u201db" href="${esc(u201AS())}" target="_blank" rel="noopener" aria-label="Tải Tâm HSK trên App Store">${U201_IC.apple}<span>iOS</span></a><a class="u201db" href="${esc(u201Play())}" target="_blank" rel="noopener" aria-label="Tải Tâm HSK trên Google Play">${U201_IC.play}<span>Android</span></a><a class="u201dm" href="#app-info" aria-label="Tải app Tâm HSK">${U201_IC.dl}<span>Tải app</span></a>`;
+  const st=inn.querySelector('#stat');if(st)inn.insertBefore(d,st);else inn.appendChild(d);}
+u201Head();setTimeout(u201Head,800);addEventListener('hashchange',()=>setTimeout(u201Head,50));
+try{lpLoad().then(()=>{const a=document.querySelector('.u201dl .u201db');if(a)a.href=u201AS();});}catch(e){}
+if(window.__T)window.__u201={viewAppInfo,U201_UPD,U201_ECO,u201Head};
+
+/* ===== 5.154: Nhiệm vụ ngày đầu =====
+   Người mới không còn nhận quà ngay khi làm quen. Quà (30 Nguyên bảo, 10 giọt nước, 1 băng chuỗi, huy hiệu Ngày đầu tiên)
+   cùng 2 chìa khóa mở Nhà và Vườn Hán tự được trao khi học xong Từ mới + Luyện tập của Bài 1.
+   Trong lúc làm nhiệm vụ: Luyện tập mở ngay sau Từ mới, Nhà và Vườn bị khóa, Tiểu Long Hổ nhắc liên tục. */
+const D1K='hsk-d1';
+function d1Get(){try{return JSON.parse(localStorage.getItem(D1K)||'null');}catch(e){return null;}}
+function d1Put(o){try{localStorage.setItem(D1K,JSON.stringify(o));}catch(e){}return o;}
+try{if(Array.isArray(SYNC_KEYS)&&!SYNC_KEYS.includes(D1K))SYNC_KEYS.push(D1K);}catch(e){}
+function d1N(){try{return (LESSONS[0]&&LESSONS[0].n)||1;}catch(e){return 1;}}
+function d1Prog(){const n=d1N();let st={};try{st=(L(n).stages)||{};}catch(e){}let pr=!!st.practice;try{if(!pr&&typeof pOK==='function')pr=!!(st.words&&pOK(n));}catch(e){}return {n,w:!!st.words,p:pr};}
+// người cũ (đã qua bài, đã nhận quà làm quen kiểu cũ) không bao giờ bị khóa
+function d1Old(){try{if(S.badgeFirst)return true;if(LESSONS.some(l=>passed(l.n)))return true;}catch(e){}return false;}
+function d1On(){const d=d1Get();if(!d||!d.on||d.got)return false;if(d1Old()){d.got=1;d.silent=1;d1Put(d);return false;}return true;}
+function u202Start(lv,skip){if(d1Get())return;d1Put({on:1,lv:lv||LEVEL,t:Date.now(),skip:skip?1:0});try{u190Set({path:'d1'});tourMark('path');}catch(e){}}
+function u202TrialLearn(){try{const tw=JSON.parse(localStorage.getItem('hsk-trialw')||'null');if(!tw)return;tw.forEach(z=>{const aw=ALLW.find(x=>x.zh===z);if(aw)learn(aw);});localStorage.removeItem('hsk-trialw');bump(6);touch();save();}catch(e){}}
+function u202Go(stage){const n=d1N();cur={n,stage:stage||(d1Prog().w?'practice':'words')};if(location.hash==='#l'+n){try{viewLesson(n,cur.stage);}catch(e){}}else location.hash='#l'+n;try{window.scrollTo({top:0});}catch(e){}}
+const U202_GIFT=[['🔑','Chìa khóa Nhà'],['🔑','Chìa khóa Vườn Hán tự'],[YB,'30 Nguyên bảo'],['💧','10 giọt nước'],['❄️','1 băng chuỗi'],['🏅','Huy hiệu Ngày đầu']];
+function u202QuestHTML(pre){const p=pre?{w:false,p:false}:d1Prog();const n=pre?1:d1N();
+  const it=(ok,t,s)=>`<li class="${ok?'ok':''}"><span class="u202ck" aria-hidden="true">${ok?'✓':''}</span><span><b>${t}</b><small>${s}</small></span></li>`;
+  return `<div class="u202q"><div class="u202qh">🎁 Nhiệm vụ ngày đầu</div><ol>${it(p.w,'Từ mới Bài '+n,'Lật thẻ, nghe và nhớ từ mới')}${it(p.p,'Luyện tập Bài '+n,'Mở ngay sau Từ mới, đạt 7/10 câu')}</ol>
+    <div class="u202gl">Quà khi xong</div><div class="u202gift">${U202_GIFT.map(([i,t])=>`<span><i>${i}</i>${t}</span>`).join('')}</div></div>`;}
+/* ---------- Luyện tập mở ngay sau Từ mới ---------- */
+(function(){const base=stageLocked;stageLocked=function(n,k){try{if(k==='practice'&&+n===d1N()&&d1On()&&((L(n).stages)||{}).words)return false;}catch(e){}return base.apply(this,arguments);};})();
+// tài khoản khách vẫn học tiếp được Bài 1 cho tới khi xong nhiệm vụ (mời đăng nhập lúc nhận quà)
+(function(){const base=guestWall;guestWall=function(n){try{if(+n===d1N()&&d1On())return false;}catch(e){}return base.apply(this,arguments);};})();
+// đang làm nhiệm vụ: không chen bảng mời đăng nhập sau Từ mới (mời ở lúc nhận quà)
+(function(){const base=guestPrompt;guestPrompt=function(kind){if(kind==='lesson'&&d1On())return;return base.apply(this,arguments);};})();
+(function(){const base=markStage;markStage=function(n,st){const r=base.apply(this,arguments);try{if(+n===d1N()&&d1On()){
+  if(st==='words')setTimeout(u202AfterWords,2600);
+  if(st==='practice'){try{funTrack('prac');}catch(e){}setTimeout(u202Check,1600);}}}catch(e){}return r;};})();
+function u202Pop(html,wire){document.querySelectorAll('.u202pop,#pmsay').forEach(x=>x.remove());const ov=document.createElement('div');ov.className='onb u202pop';ov.innerHTML=`<div class="onbcard">${html}</div>`;document.body.appendChild(ov);document.body.style.overflow='hidden';
+  const close=()=>{ov.remove();document.body.style.overflow='';};wire(ov,close);return ov;}
+function u202AfterWords(){if(!d1On()||d1Prog().p||document.querySelector('.u202pop'))return;
+  u202Pop(`<img class="u202pet" src="${petSrc()}" alt="" width="90" height="105"><h2>Xong Từ mới rồi! 🎉</h2><p class="muted" style="margin:0">Còn <b>1 bước</b> nữa là nhận quà và 2 chìa khóa mở Nhà, Vườn Hán tự: làm <b>Luyện tập Bài ${d1N()}</b> ngay nhé.</p>${u202QuestHTML()}<button class="btn pri big" id="u202p">Luyện tập ngay →</button><button class="btn ghost sm" id="u202l">Để sau</button>`,
+    (ov,close)=>{ov.querySelector('#u202p').onclick=()=>{close();try{sfx('tap');}catch(e){}u202Go('practice');};ov.querySelector('#u202l').onclick=()=>{close();try{petSay('Nhớ quay lại làm Luyện tập để nhận quà nhé! 🎁',4500);}catch(e){}};});}
+/* ---------- Nhận quà + chìa khóa ---------- */
+function u202Check(){const d=d1Get();if(!d||!d.on||d.got)return;if(!d1On())return;const p=d1Prog();if(p.w&&p.p)u202Reward();}
+function u202Reward(){const d=d1Get();if(!d||d.got)return;d.got=1;d.at=Date.now();d1Put(d);
+  try{localStorage.setItem('hsk-gift','1');onbGiftApply();}catch(e){}try{renderWallet(true);}catch(e){}try{funTrack('day1');}catch(e){}try{queueSync();}catch(e){}
+  let g=false;try{g=isGuest();}catch(e){}
+  u202Pop(`<div class="u202keys" aria-hidden="true"><span>🔑</span><span>🔑</span></div><h1>Hoàn thành nhiệm vụ ngày đầu!</h1><p class="muted" style="margin:0">Tiểu Long Hổ tặng bạn 2 chìa khóa: <b>Nhà của bạn</b> và <b>Vườn Hán tự</b> đã mở. Trồng cây bằng câu trả lời đúng, cây chín thì thu hoạch ra Nguyên bảo.</p>
+    <div class="u202gift big">${U202_GIFT.map(([i,t])=>`<span><i>${i}</i>${t}</span>`).join('')}</div>
+    <div class="u202go"><button class="btn pri big" id="u202g">🌱 Vào Vườn Hán tự</button><button class="btn big" id="u202h">🏠 Xem Nhà của bạn</button></div>
+    ${g?`<div class="u202acc"><b>Đăng nhập để giữ quà và tiến độ</b><small>Miễn phí. Đổi máy hay cài lại app vẫn còn nguyên.</small><div id="u202acc"></div></div>`:''}`,
+    (ov,close)=>{try{confetti(90);sfx('win');}catch(e){}
+      if(g){try{accUI(ov.querySelector('#u202acc'),{guest:false,done:r=>{try{pendClaim();}catch(e){}const a=ov.querySelector('.u202acc');if(a)a.innerHTML='<b>☁️ Đã đăng nhập, quà và tiến độ được lưu.</b>';}});}catch(e){}}
+      ov.querySelector('#u202g').onclick=()=>{close();location.hash='#garden';};ov.querySelector('#u202h').onclick=()=>{close();location.hash='#house';};});}
+/* ---------- Nhà và Vườn khóa cho tới khi xong nhiệm vụ ---------- */
+function u202Locked(kind){const nm=kind==='garden'?'Vườn Hán tự':'Nhà của bạn',ic=kind==='garden'?'🌱':'🏠';
+  app.innerHTML=`<div class="stack u202lock"><div class="lhead"><button class="icon-btn" data-go="#home" aria-label="Về trang chủ">${ICON.back}</button><div><div class="label">${ic} ${nm}</div><h1>Đang khóa</h1></div></div>
+    <div class="panel u202lk"><div class="u202lkic" aria-hidden="true"><img class="u202pet" src="${petSrc()}" alt="" width="84" height="98"><span>🔒</span></div>
+    <p style="margin:0">Tiểu Long Hổ đang giữ chìa khóa <b>${nm}</b>. Học xong <b>Từ mới</b> và <b>Luyện tập</b> Bài ${d1N()} là nhận chìa khóa cùng quà ngày đầu.</p>
+    ${u202QuestHTML()}<button class="btn pri big" id="u202go">${d1Prog().w?'Làm Luyện tập Bài '+d1N():'Học Từ mới Bài '+d1N()} →</button></div></div>`;
+  try{window.scrollTo(0,0);}catch(e){}app.querySelector('#u202go').onclick=()=>u202Go();
+  setTimeout(()=>{try{petSay('Học xong 2 bước là mình đưa chìa khóa cho bạn liền! 🔑',4500);}catch(e){}},500);}
+(function(){const base=ggInject;ggInject=function(){if(app.querySelector('.u202lock'))return;return base.apply(this,arguments);};})();
+(function(){const base=viewGarden;viewGarden=function(){if(location.hash==='#garden'&&d1On()){u202Locked('garden');return;}return base.apply(this,arguments);};})();
+(function(){const base=viewHouse;viewHouse=function(){if(location.hash==='#house'&&d1On()){u202Locked('house');return;}return base.apply(this,arguments);};})();
+/* ---------- Thẻ nhiệm vụ trên trang chủ ---------- */
+let u202Hide=false;
+function u202Home(){if(!d1On()||u202Hide)return;const a=document.getElementById('app');if(!a||a.querySelector('.u202home'))return;const p=d1Prog();
+  const el=document.createElement('div');el.className='panel u202home';
+  el.innerHTML=`<img class="u202pet" src="${petSrc()}" alt="" width="64" height="75"><div class="u202hb"><b>🎁 Nhiệm vụ ngày đầu · ${(p.w?1:0)+(p.p?1:0)}/2</b><small>Xong Từ mới + Luyện tập Bài ${p.n} để nhận quà và chìa khóa mở Nhà, Vườn Hán tự</small>
+    <div class="u202bar"><i style="width:${((p.w?1:0)+(p.p?1:0))*50}%"></i></div><button class="btn pri sm" id="u202hgo">${p.w?'Làm Luyện tập':'Học Từ mới'} →</button></div><button class="u202x" aria-label="Ẩn">✕</button>`;
+  a.prepend(el);setTimeout(()=>{if(el.isConnected&&a.firstElementChild!==el)a.prepend(el);},900);el.querySelector('#u202hgo').onclick=()=>u202Go();el.querySelector('.u202x').onclick=()=>{u202Hide=true;el.remove();};}
+(function(){const base=viewHome;viewHome=function(){const r=base.apply(this,arguments);try{u202Home();}catch(e){}return r;};})();
+/* ---------- Tiểu Long Hổ nhắc liên tục ---------- */
+const U202_NAG=['Học xong Từ mới và Luyện tập Bài 1 để nhận quà nhé! 🎁','Mình đang giữ 2 chìa khóa Nhà và Vườn cho bạn đó 🔑','Chỉ vài phút thôi, xong là được 30 Nguyên bảo và trồng cây kiếm tiền! 🌱','Vườn Hán tự đang chờ bạn mở khóa đấy 🌸'];
+let u202NagI=0,u202NagAt=0;
+function u202Nag(force){if(!d1On()||document.hidden)return;const h=location.hash||'';if(/^#l\d/.test(h))return;
+  if(document.querySelector('.onb,dialog[open]')||(typeof TUR!=='undefined'&&TUR))return;if(!force&&Date.now()-u202NagAt<60e3)return;u202NagAt=Date.now();
+  try{petSay(U202_NAG[u202NagI++%U202_NAG.length],5000);}catch(e){}}
+setInterval(()=>u202Nag(),75e3);
+addEventListener('hashchange',()=>{setTimeout(()=>u202Nag(),1800);setTimeout(u202Check,700);});
+setTimeout(()=>{try{u202TrialLearn();}catch(e){}u202Check();u202Nag(true);},3500);
+if(window.__T)window.__u202={mark:(n,st)=>markStage(n,st),d1Get,d1Put,d1On,d1Prog,u202Start,u202Reward,u202Check,u202Go,u202Nag};
+
+/* ===== 5.154: Giáo trình chuẩn HSK 3.0 =====
+   - Gói riêng packs/nN.js, tiến độ lưu khóa nN-progress-v1 (gói cũ vẫn giữ nguyên tiến độ).
+   - Người mới cài: mặc định HSK 3.0 (bộ nạp trang đặt hsk-cur='30'). Người đang học: được mời chuyển, chuyển lại được.
+   - Chuyển giáo trình: từ đã học trùng chữ Hán được giữ; bài có đủ từ đã thuộc thì tính xong chặng Từ mới. */
+const CUR30=window.HSK_CUR==='30';
+const R30=window.HSK_READY30||{};
+try{if(Array.isArray(SYNC_KEYS))for(let i=1;i<=6;i++){const k='n'+i+'-progress-v1';if(!SYNC_KEYS.includes(k))SYNC_KEYS.push(k);}}catch(e){}
+const U203K='hsk-cur-ask';
+function u203Ask(){try{return JSON.parse(localStorage.getItem(U203K)||'{}')||{};}catch(e){return {};}}
+function u203AskSet(o){try{localStorage.setItem(U203K,JSON.stringify(Object.assign(u203Ask(),o)));}catch(e){}}
+function u203Switch(to,lv){lv=lv||LEVEL;
+  try{const c={};WORDS.forEach(w=>{const k=S.cards&&S.cards[w.id];if(k)c[w.zh]=k;});localStorage.setItem('hsk-carry',JSON.stringify({lv,c}));}catch(e){}
+  try{save();}catch(e){}
+  try{localStorage.setItem('hsk-cur',to==='30'?'30':'old');localStorage.setItem('hsk-level',String(lv));sessionStorage.setItem('hsk-sw',JSON.stringify({t:Date.now()}));}catch(e){}
+  u203AskSet({done:1});
+  if(window.HSK_SITE){location.hash='#home';location.reload();}}
+// vừa chuyển xong: mang từ đã học sang giáo trình đang mở
+(function(){let c=null;try{c=JSON.parse(localStorage.getItem('hsk-carry')||'null');}catch(e){}if(!c||+c.lv!==LEVEL)return;
+  try{localStorage.removeItem('hsk-carry');}catch(e){}
+  let n=0,ls=0;try{WORDS.forEach(w=>{if(!S.cards[w.id]&&c.c&&c.c[w.zh]){S.cards[w.id]=c.c[w.zh];n++;}});
+    LESSONS.forEach(l=>{const ws=byLesson(l.n);if(ws.length&&ws.every(w=>S.cards[w.id])){const x=L(l.n);x.stages=x.stages||{};if(!x.stages.words){x.stages.words=true;ls++;}}});
+    save();}catch(e){}
+  setTimeout(()=>{try{gardenToast(`📘 Đang học <b>${u203Name()}</b>. Giữ lại <b>${n} từ</b> đã học${ls?`, <b>${ls} bài</b> có đủ từ đã thuộc được tính xong phần Từ mới`:''}.`);}catch(e){}},1800);})();
+function u203Name(lv){lv=lv||LEVEL;return 'HSK'+lv+(CUR30?' · chuẩn 3.0':' · giáo trình cũ');}
+/* ---------- trang giới thiệu + công tắc ---------- */
+const U203_DIFF=[['📚','Nhiều từ hơn, sát đề thi mới','HSK1 chuẩn 3.0 khoảng 300 từ (cũ khoảng 150), HSK2 thêm khoảng 200 từ, HSK3 thêm gần 500 từ trong 18 bài. Đề thi HSK từ 2026 ra theo chuẩn này.'],
+  ['🗣️','Chủ đề đời sống hiện đại','Điện thoại, mua sắm, thời tiết, đi sân bay… học xong là dùng được ngay.'],
+  ['♻️','Không mất gì khi chuyển','Từ đã học trùng nhau được giữ lại. Tiến độ giáo trình cũ vẫn còn, chuyển lại bất cứ lúc nào.'],
+  ['🚧','Đang cập nhật','Đã có HSK1, HSK2, HSK3 chuẩn 3.0. Các cấp HSK4 trở lên đang soạn; trong lúc chờ vẫn học theo giáo trình cũ.']];
+function u203Toggle(){const ok=!!R30[LEVEL];
+  return `<div class="u203tg" role="radiogroup" aria-label="Chọn giáo trình"><button role="radio" aria-checked="${CUR30}" class="${CUR30?'on':''}" data-u203="30"${ok?'':' disabled'}><b>Chuẩn HSK 3.0</b><small>${ok?'Mới · khuyên dùng':'HSK'+LEVEL+' đang soạn'}</small></button><button role="radio" aria-checked="${!CUR30}" class="${CUR30?'':'on'}" data-u203="old"><b>Giáo trình cũ</b><small>HSK 2.0</small></button></div>`;}
+function u203Wire(root){root.querySelectorAll('[data-u203]').forEach(b=>b.onclick=()=>{const v=b.dataset.u203;if(b.disabled)return;if((v==='30')===CUR30)return;
+  if(v==='30'&&!R30[LEVEL]){u203Switch('30',1);return;}u203Switch(v);});
+  const g=root.querySelector('[data-u203go1]');if(g)g.onclick=()=>u203Switch('30',1);}
+function viewHsk30(){app.innerHTML=`<div class="stack u203pg"><div class="lhead"><button class="icon-btn" data-go="#home" aria-label="Về trang chủ">${ICON.back}</button><div><div class="label">Giáo trình</div><h1>Chuẩn HSK 3.0</h1></div></div>
+  <div class="panel u203hero"><div class="u203big" aria-hidden="true">3.0</div><div><b>Bạn đang học: ${esc(u203Name())}</b><p class="small muted" style="margin:4px 0 0">Chọn giáo trình cho cấp HSK${LEVEL}. Đổi lúc nào cũng được, tiến độ mỗi giáo trình lưu riêng.</p></div></div>
+  ${u203Toggle()}${!R30[LEVEL]&&LEVEL!==1?`<button class="btn pri" data-u203go1>Học HSK1–3 chuẩn 3.0 →</button>`:''}
+  <div class="u203diff">${U203_DIFF.map(([i,t,d])=>`<div class="panel"><span aria-hidden="true">${i}</span><div><b>${t}</b><p class="small muted">${d}</p></div></div>`).join('')}</div></div>`;
+  u203Wire(app);try{window.scrollTo(0,0);}catch(e){}}
+(function(){const base=route;route=function(){if((location.hash||'')==='#hsk30'){viewHsk30();return;}return base.apply(this,arguments);};})();
+addEventListener('hashchange',()=>{if(location.hash==='#hsk30')viewHsk30();});
+/* ---------- công tắc trong bảng chọn cấp ---------- */
+(function(){const base=levelPicker;levelPicker=function(){base.apply(this,arguments);const d=document.getElementById('lvdlg');if(!d)return;const p=d.querySelector('.in > p');
+  if(p&&!d.querySelector('.u203tg')){p.insertAdjacentHTML('afterend',`<div class="u203lp"><div class="label">Giáo trình cấp HSK${LEVEL}</div>${u203Toggle()}<a class="small" href="#hsk30">HSK 3.0 khác gì? →</a></div>`);u203Wire(d);const a=d.querySelector('.u203lp a');if(a)a.onclick=()=>d.close();}};})();
+// nhãn 3.0 cạnh nút chọn cấp
+(function(){const c=document.getElementById('lvchip');try{if(c&&CUR30&&!c.querySelector('.u203b'))c.insertAdjacentHTML('beforeend','<span class="u203b">3.0</span>');}catch(e){}})();
+/* ---------- lời mời chuyển cho người đang học ---------- */
+function u203Invite(){const a=u203Ask();if(CUR30||a.done||(a.later&&Date.now()-a.later<14*864e5))return;const ap=document.getElementById('app');if(!ap||ap.querySelector('.u203inv'))return;
+  const el=document.createElement('div');el.className='panel u203inv';
+  const can=!!R30[LEVEL];
+  el.innerHTML=`<div class="u203big sm" aria-hidden="true">3.0</div><div class="u203ib"><b>${can?'Đã có HSK'+LEVEL+' theo chuẩn HSK 3.0':'Giáo trình chuẩn HSK 3.0 đã có HSK1–3'}</b><small>${can?'Sát đề thi mới. Từ bạn đã học được giữ lại, chuyển lại giáo trình cũ lúc nào cũng được.':'HSK'+LEVEL+' chuẩn 3.0 đang soạn. Bạn vẫn học tiếp như bình thường.'}</small>
+    <div class="row u203ia">${can?'<button class="btn pri sm" data-u203="30">Chuyển sang HSK 3.0</button>':''}<a class="btn sm" href="#hsk30">Xem khác gì</a></div></div><button class="u202x" aria-label="Để sau">✕</button>`;
+  ap.prepend(el);u203Wire(el);el.querySelector('.u202x').onclick=()=>{u203AskSet({later:Date.now()});el.remove();};}
+(function(){const base=viewHome;viewHome=function(){const r=base.apply(this,arguments);try{u203Invite();}catch(e){}return r;};})();
+if(window.__T)window.__u203={CUR30,R30,u203Switch,viewHsk30,u203Invite,lp:()=>levelPicker(),vk:(v,t)=>{try{return VO_KEYS.has(voKey(v,t));}catch(e){return false;}}};
+/* giọng thu sẵn cho từ mới và câu ví dụ (giọng nữ chính f1): chỉ dùng khi không có giọng Doubao trực tuyến (mất mạng, Doubao lỗi) */
+(function(){const base=u162File;u162File=function(vk,t){const r=base.apply(this,arguments);if(r||vk)return r;
+  try{if(!vcharOn()||(S.set&&S.set.vsrc==='device'))return null;const k=voKey('f1',t);if(VO_KEYS.has(k))return {u:'vo/'+k+'.mp3',db:false};}catch(e){}return null;};})();
+// số từ của cấp đang học theo đúng gói 3.0; chú thích nguồn ở cuối trang chủ
+try{if(CUR30){const r=HSK_LEVELS.find(x=>x[0]===LEVEL);if(r)r[2]=LESSONS.reduce((a,l)=>a+l.words.length,0);}}catch(e){}
+(function(){const base=viewHome;viewHome=function(){const r=base.apply(this,arguments);try{if(CUR30){const f=app.querySelector('footer');if(f&&/Giáo trình chuẩn/.test(f.textContent))f.textContent='Danh sách từ mới và điểm ngữ pháp từng bài theo chuẩn HSK 3.0. Tiêu đề bài, hội thoại, câu ví dụ và giải thích do Tâm HSK tự soạn; giọng đọc do máy tạo nên đôi khi chưa đúng thanh nhẹ.';}}catch(e){}return r;};})();
+/* 5.154: trừ năng lượng không hiện thông báo đè lên bài học nữa — số "−1" bay lên ngay tại ô năng lượng trên đầu trang */
+function enFly(c,msg){const p=document.getElementById('enpill');const r=p&&p.getBoundingClientRect();
+  if(!p||!r.width||r.bottom<0||getComputedStyle(p).visibility==='hidden'){try{gardenToast(msg);}catch(e){}return;}
+  p.classList.remove('u203enhit');void p.offsetWidth;p.classList.add('u203enhit');
+  const f=document.createElement('span');f.className='u203enfly';f.textContent='−'+c;f.setAttribute('aria-hidden','true');
+  f.style.left=(r.left+r.width/2)+'px';f.style.top=(r.top-2)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1300);
+  try{p.setAttribute('aria-label',`Năng lượng ${enGet()}/${EN_MAX}`);}catch(e){}}
+/* pinyin chữ nhiều cách đọc: 谁 đọc shéi như sách, 了 đứng riêng là trợ từ le */
+(function u203Py(t){if(window.pinyinPro&&pinyinPro.customPinyin){try{pinyinPro.customPinyin({'谁':'shéi','了':'le','了解':'liǎo jiě','了不起':'liǎo bu qǐ','受不了':'shòu bu liǎo','为了':'wèi le','除了':'chú le'});}catch(e){}return;}if((t||0)<40)setTimeout(()=>u203Py((t||0)+1),500);})();
+
+/* ===== 5.155 Cài đặt dạng thẻ: chuyển qua lại bằng thanh thẻ thay vì cuộn dài.
+   Thứ tự: Giọng đọc → Giao diện → Tài khoản → Học & nhắc → Khác. Nhớ thẻ đang mở. ===== */
+const U204_TABS=[['sound','🔊','Giọng đọc',['sound']],['look','🎨','Giao diện',['look']],['acc','👤','Tài khoản',['acc']],['noti','🎯','Học tập',['study','noti']],['more','💾','Khác',['data','help']]];
+function u204Get(){try{return localStorage.getItem('hsk-settab')||'sound';}catch(e){return 'sound';}}
+function u204Set(k){try{localStorage.setItem('hsk-settab',k);}catch(e){}}
+(function(){const base=viewSettings;viewSettings=function(){const r=base.apply(this,arguments);try{u204Build();}catch(e){console.warn(e);}return r;};})();
+function u204Build(){const st=app.querySelector(':scope > .stack');if(!st||st.querySelector('.u204bar'))return;
+  const secs={};st.querySelectorAll(':scope > section.setgrp').forEach(s=>{secs[s.id.replace('setg-','')]=s;});if(!Object.keys(secs).length)return;
+  st.classList.add('u204');
+  // tiêu đề gọn: bỏ dải chip cũ, tiêu đề một dòng
+  const hero=st.querySelector(':scope > .pgxhero');if(hero)hero.remove();
+  const sup=st.querySelector(':scope > a.supset');
+  const head=document.createElement('div');head.className='u204head';head.innerHTML='<div class="label">Cài đặt</div><h1>Tùy chỉnh cách học</h1>';st.prepend(head);
+  // ưu tiên khối quan trọng trong từng nhóm
+  const firstBy=(sec,re)=>{if(!sec)return;const ps=[...sec.querySelectorAll(':scope > .setp')];const hit=ps.filter(p=>re.test(((p.querySelector('h3,summary,b')||p).textContent||'').toLowerCase().slice(0,60)));hit.reverse().forEach(p=>sec.querySelector('.setgh').after(p));};
+  firstBy(secs.sound,/giọng đọc/);try{const vc=st.querySelector('#vocfg');const vp=vc&&vc.closest('.setp');if(vp){const h=vp.querySelector('h3');(h||vp.firstChild).after(vc);}}catch(e){}firstBy(secs.look,/^giao diện|hiển thị/);
+  const tabs=U204_TABS.filter(t=>t[3].some(k=>secs[k]));
+  const bar=document.createElement('div');bar.className='u204bar';bar.setAttribute('role','tablist');bar.style.setProperty('--n',tabs.length);
+  bar.innerHTML=tabs.map(t=>`<button role="tab" data-u204="${t[0]}" aria-controls="u204p-${t[0]}"><span aria-hidden="true">${t[1]}</span><b>${t[2]}</b></button>`).join('');
+  head.after(bar);try{const hd=document.querySelector('header.top');if(hd)bar.style.setProperty('--u204top',Math.round(hd.getBoundingClientRect().height)+'px');}catch(e){}
+  const panes={};tabs.forEach(t=>{const p=document.createElement('div');p.className='u204pane';p.id='u204p-'+t[0];p.setAttribute('role','tabpanel');
+    t[3].forEach(k=>{const s=secs[k];if(!s)return;s.classList.add('u204sec');if(t[3].length===1){const h=s.querySelector('.setgh');if(h)h.remove();}p.appendChild(s);});
+    if(t[0]==='more'){if(sup)p.prepend(sup);else p.insertAdjacentHTML('afterbegin','<a class="panel row supset" href="#support"><span class="supi" aria-hidden="true">🛟</span><span style="flex:1"><b>Hỗ trợ</b><br><span class="small muted">Câu hỏi thường gặp và nhắn quản trị viên</span></span><em class="supb" hidden></em><span aria-hidden="true">›</span></a>');}st.appendChild(p);panes[t[0]]=p;});
+  Object.values(secs).forEach(s=>{if(!s.parentNode.classList.contains('u204pane'))(panes.more||st).appendChild(s);});
+  const show=k=>{if(!panes[k])k=tabs[0][0];u204Set(k);bar.querySelectorAll('[data-u204]').forEach(b=>{const on=b.dataset.u204===k;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;});Object.entries(panes).forEach(([kk,p])=>{p.hidden=kk!==k;});};
+  bar.querySelectorAll('[data-u204]').forEach(b=>b.onclick=()=>{show(b.dataset.u204);const top=bar.getBoundingClientRect().top+scrollY-70;if(scrollY>top)window.scrollTo({top:Math.max(0,top),behavior:'instant'});});
+  bar.onkeydown=e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const bs=[...bar.querySelectorAll('[data-u204]')];let i=bs.findIndex(b=>b.getAttribute('aria-selected')==='true');i=(i+(e.key==='ArrowRight'?1:-1)+bs.length)%bs.length;bs[i].click();bs[i].focus();};
+  show(u204Get());}
+if(window.__T)window.__u204={U204_TABS,u204Build};
+
+/* ===== 5.155 Sổ từ: thêm kiểu hiển thị "Thẻ lật" (giống thẻ Từ mới).
+   Máy tính: rê chuột lên thẻ, dừng 0,5 giây thì thẻ lật ngay tại chỗ và đọc từ. Điện thoại: chạm lần 1 lật + đọc, chạm lần 2 mở chi tiết. ===== */
+function u205Mode(){try{return localStorage.getItem('hsk-dictview')==='card'?'card':'list';}catch(e){return 'list';}}
+function u205SetMode(m){try{localStorage.setItem('hsk-dictview',m);}catch(e){}}
+const U205_HOVER=matchMedia('(hover: hover) and (pointer: fine)');
+(function(){const base=viewDict;viewDict=function(){const r=base.apply(this,arguments);try{u205Init();}catch(e){console.warn(e);}return r;};})();
+function u205Init(){const g=app.querySelector('#dg'),dc=app.querySelector('#dc');if(!g||!dc||app.querySelector('.u205sw'))return;
+  const sw=document.createElement('div');sw.className='seg u205sw';sw.setAttribute('role','radiogroup');sw.setAttribute('aria-label','Kiểu hiển thị');
+  sw.innerHTML=[['list','Danh sách'],['card','Thẻ lật']].map(([k,t])=>`<button role="radio" data-u205="${k}">${t}</button>`).join('');
+  const wrap=document.createElement('div');wrap.className='row u205row';dc.replaceWith(wrap);wrap.append(dc,sw);
+  const paint=()=>{const m=u205Mode();sw.querySelectorAll('[data-u205]').forEach(b=>{const on=b.dataset.u205===m;b.classList.toggle('on',on);b.setAttribute('aria-checked',on);});g.classList.toggle('u205cards',m==='card');if(m==='card')u205Cards(g);else u205Unwrap(g);};
+  sw.onclick=e=>{const b=e.target.closest('[data-u205]');if(!b)return;u205SetMode(b.dataset.u205);paint();};
+  new MutationObserver(()=>{if(u205Mode()==='card'&&g.querySelector('.dword:not(.u205c)'))u205Cards(g);}).observe(g,{childList:true});
+  // rê chuột: dừng 0,5 giây mới lật + đọc
+  let tmr=null,curC=null;
+  const close=c=>{if(c){c.classList.remove('u205open');}};
+  g.addEventListener('mouseover',e=>{if(!g.classList.contains('u205cards')||!U205_HOVER.matches)return;const c=e.target.closest('.u205c');if(c===curC)return;clearTimeout(tmr);close(curC);curC=c;if(!c)return;
+    tmr=setTimeout(()=>{if(curC!==c)return;c.classList.add('u205open');const w=ALLW.find(x=>x.id===c.dataset.w);if(w){try{speak(w.zh);}catch(_){}}},500);});
+  g.addEventListener('mouseleave',()=>{clearTimeout(tmr);close(curC);curC=null;});
+  // chạm (không có chuột): lần 1 lật + đọc, lần 2 mở chi tiết
+  g.addEventListener('click',e=>{if(!g.classList.contains('u205cards')||U205_HOVER.matches)return;if(e.target.closest('[data-fav],[data-speak]'))return;const c=e.target.closest('.u205c');if(!c||c.classList.contains('u205open'))return;
+    e.stopImmediatePropagation();e.preventDefault();g.querySelectorAll('.u205open').forEach(x=>x!==c&&x.classList.remove('u205open'));c.classList.add('u205open');const w=ALLW.find(x=>x.id===c.dataset.w);if(w){try{speak(w.zh);}catch(_){}}},true);
+  paint();}
+function u205Cards(g){g.querySelectorAll('.dword:not(.u205c)').forEach(d=>{const w=ALLW.find(x=>x.id===d.dataset.w);if(!w)return;const [lc,lt]=levelOf(w);
+  d.dataset.u205old=d.innerHTML;d.classList.add('u205c');
+  d.innerHTML=`<div class="u205in"><div class="u205f"><span class="han u205zh">${esc(w.zh)}</span><small aria-hidden="true">${U205_HOVER.matches?'Dừng chuột để lật':'Chạm để lật'}</small></div>
+    <div class="u205b"><span class="han u205zh2">${esc(w.zh)}</span><b class="u205py">${esc(w.py)}</b><span class="u205hv hvx">${esc(w.hv)}</span><span class="u205vi">${esc(w.vi)}</span><span class="u205meta">${w.l>NL?'HSK 3.0':'Bài '+w.l} <span class="lv ${lc}">${lt}</span></span></div></div>${typeof favBtn==='function'?favBtn(w):''}`;});}
+function u205Unwrap(g){g.querySelectorAll('.u205c').forEach(d=>{if(d.dataset.u205old!=null)d.innerHTML=d.dataset.u205old;d.classList.remove('u205c','u205open');delete d.dataset.u205old;});}
+if(window.__T)window.__u205={u205Cards,u205Mode};
+
+/* ===== 5.155 Chạm mượt hơn trên điện thoại (app iOS, Android và web):
+   1) bỏ chớp xám khi chạm; 2) phản hồi nhấn tức thì (thu nhỏ nhẹ) ngay khi ngón tay chạm, kể cả khi trang mới đang dựng;
+   3) bỏ hiệu ứng "hover dính" sau khi chạm; 4) chuyển trang mờ dần nhẹ 160ms; 5) Android: tắt làm mờ nền (backdrop-filter) nặng máy. ===== */
+(function(){
+  const R=document.documentElement,TOUCH=matchMedia('(hover: none)').matches||matchMedia('(pointer: coarse)').matches,RM=matchMedia('(prefers-reduced-motion: reduce)');
+  R.classList.toggle('u206t',TOUCH);if(/Android/i.test(navigator.userAgent))R.classList.add('u206and');
+  document.addEventListener('touchstart',()=>{},{passive:true}); // iOS: cho :active hoạt động
+  // phản hồi nhấn
+  const SEL='button,.btn,a[href],[role="button"],[role="tab"],[role="radio"],.fchip,.chip,label.tgl,summary';let pe=null,pt=0;
+  const off=()=>{if(!pe)return;const t=pe,d=Math.max(0,90-(performance.now()-pt));pe=null;setTimeout(()=>t.classList.remove('u206p'),d);};
+  document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||e.button>0)return;const t=e.target.closest&&e.target.closest(SEL);if(!t||t.disabled||t.getAttribute('aria-disabled')==='true')return;
+    const r=t.getBoundingClientRect();if(r.width*r.height>window.innerWidth*window.innerHeight*.4)return; // khối quá lớn: không thu nhỏ
+    off();pe=t;pt=performance.now();t.classList.toggle('u206big',r.width>220||r.height>120);t.classList.add('u206p');},{passive:true,capture:true});
+  ['pointerup','pointercancel','dragstart'].forEach(ev=>document.addEventListener(ev,off,{passive:true,capture:true}));
+  window.addEventListener('scroll',()=>{if(pe&&performance.now()-pt>60)off();},{passive:true});
+  // bỏ hover dính trên màn cảm ứng: gỡ phần ":hover" khỏi các quy tắc CSS
+  function unhover(){if(!TOUCH)return;let n=0;for(const sh of document.styleSheets){let rules;try{rules=sh.cssRules;}catch(e){continue;}
+      const walk=list=>{for(let i=list.length-1;i>=0;i--){const r=list[i];if(r.cssRules&&!r.selectorText){walk(r.cssRules);continue;}if(!r.selectorText||r.selectorText.indexOf(':hover')<0)continue;
+        const keep=r.selectorText.split(',').filter(s=>s.indexOf(':hover')<0);try{if(keep.length){r.selectorText=keep.join(',');}else{(r.parentRule||r.parentStyleSheet).deleteRule(i);}n++;}catch(e){}}};walk(rules);}
+    window.__u206n=(window.__u206n||0)+n;}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',unhover);else unhover();setTimeout(unhover,2500);
+  // chuyển trang: mờ dần nhẹ (chỉ đổi độ trong suốt, không xê dịch bố cục)
+  window.addEventListener('hashchange',()=>{if(RM.matches)return;const a=document.getElementById('app');if(!a)return;a.classList.remove('u206in');requestAnimationFrame(()=>{void a.offsetWidth;a.classList.add('u206in');});});
+})();
+
+/* ===== 5.155 Ra mắt 01/12/2026 00:00 (giờ Việt Nam): Giáo trình chuẩn HSK 3.0 (HSK1–3) + Vườn mới.
+   - Trước giờ ra mắt: ẩn giáo trình 3.0 (trừ máy bật xem trước: localStorage hsk-pre30=1), Vườn mới theo công tắc máy chủ như cũ.
+   - Từ giờ ra mắt: người mới mặc định HSK 3.0; người đang học giáo trình cũ được hỏi MỘT lần (chọn gì hay đóng cũng không hỏi lại).
+     Công tắc giáo trình trong Cài đặt › Học tập và trong bảng chọn cấp. Vườn mới bật cho mọi người.
+   - Thông báo ra mắt trên trang chủ (đếm ngược trước 01/12, "Đã ra mắt" 7 ngày sau đó).
+   - Cột phải máy tính › Khám phá: tự chọn tối đa 9 tính năng, mặc định app tự đề xuất. ===== */
+const U207_LAUNCH=1796058000000;
+function u207Pre(){try{return localStorage.getItem('hsk-pre30')==='1';}catch(e){return false;}}
+function u207Live(){try{if(window.__T&&window.__u207live!=null)return !!window.__u207live;}catch(e){}return Date.now()>=U207_LAUNCH||u207Pre();}
+/* ---------- giáo trình ---------- */
+(function(){const baseT=u203Toggle;u203Toggle=function(){if(!u207Live())return `<div class="u207soon"><b>Giáo trình chuẩn HSK 3.0 ra mắt ngày 01/12</b><small>HSK1–3 với hội thoại, ngữ pháp và giọng đọc mới. Bạn đang học giáo trình cũ, tiến độ được giữ nguyên.</small></div>`;return baseT.apply(this,arguments);};})();
+function u203Invite(){if(!u207Live()||CUR30)return;const a=u203Ask();if(a.done)return;if(document.querySelector('.onb,.u207ask'))return;
+  const any=Object.keys(R30).some(k=>R30[k]);if(!any)return;const can=!!R30[LEVEL];
+  setTimeout(()=>{if(document.querySelector('.onb,.u207ask')||u203Ask().done||location.hash&&!/^#(home)?$/.test(location.hash))return;
+    const ov=document.createElement('div');ov.className='onb u207ask';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-labelledby','u207askt');
+    ov.innerHTML=`<div class="onbcard u207askc"><div class="u203big" aria-hidden="true">3.0</div><h2 id="u207askt">Đã có giáo trình chuẩn HSK 3.0</h2>
+      <p class="muted">${can?`HSK${LEVEL} theo chuẩn mới: nhiều từ hơn, sát đề thi HSK từ 2026, hội thoại đời sống và giọng đọc mới. Từ bạn đã học được giữ lại.`:`Đã có HSK1–3 theo chuẩn mới. HSK${LEVEL} chuẩn 3.0 đang soạn; bạn có thể học HSK1–3 chuẩn mới hoặc ở lại giáo trình cũ.`}</p>
+      <p class="small muted" style="margin:0">Câu hỏi này chỉ hiện một lần. Đổi lại lúc nào cũng được trong <b>Cài đặt › Học tập</b>.</p>
+      <div class="u207askb"><button class="btn pri" data-u207="go">${can?'Chuyển sang HSK 3.0':'Học HSK1–3 chuẩn 3.0'}</button><button class="btn" data-u207="stay">Giữ giáo trình cũ</button></div></div>`;
+    document.body.appendChild(ov);document.body.style.overflow='hidden';
+    const fin=()=>{u203AskSet({done:1,at:Date.now()});ov.remove();document.body.style.overflow='';};
+    ov.querySelector('[data-u207="go"]').onclick=()=>{fin();u203Switch('30',can?LEVEL:1);};
+    ov.querySelector('[data-u207="stay"]').onclick=()=>{fin();try{gardenToast('Bạn vẫn học giáo trình cũ. Đổi lại trong Cài đặt › Học tập.');}catch(e){}};
+    ov.addEventListener('keydown',e=>{if(e.key==='Escape')ov.querySelector('[data-u207="stay"]').click();});
+    try{ov.querySelector('[data-u207="go"]').focus();}catch(e){}},1600);}
+// trang #hsk30 trước giờ ra mắt
+(function(){const base=viewHsk30;viewHsk30=function(){const r=base.apply(this,arguments);try{if(!u207Live()){const b=app.querySelector('[data-u203go1]');if(b)b.remove();}}catch(e){}return r;};})();
+// Cài đặt › Học tập: công tắc giáo trình
+(function(){const base=viewSettings;viewSettings=function(){const r=base.apply(this,arguments);try{const pane=app.querySelector('#u204p-noti')||app.querySelector('#setg-study');if(pane&&!pane.querySelector('.u207cur')){
+  const p=document.createElement('div');p.className='panel stack setp u207cur';p.innerHTML=`<h3>Giáo trình</h3><p class="small muted" style="margin:0">Đang học: <b>${esc(u203Name())}</b>. Tiến độ mỗi giáo trình lưu riêng, đổi qua lại không mất gì.</p>${u203Toggle()}${u207Live()?'<a class="small" href="#hsk30">HSK 3.0 khác gì? →</a>':''}`;
+  const sec=pane.querySelector('section.setgrp');if(sec){const h=sec.querySelector('.setgh');(h?h.nextSibling:sec.firstChild)?sec.insertBefore(p,h?h.nextSibling:sec.firstChild):sec.appendChild(p);}else pane.prepend(p);u203Wire(p);}}catch(e){console.warn(e);}return r;};})();
+/* ---------- Vườn mới ---------- */
+(function(){const base=g6On;g6On=function(){try{if(u207Live()&&!(G6E&&G6E.failed)&&!(window.__T&&window.__g6!=null))return true;}catch(e){}return base.apply(this,arguments);};})();
+/* ---------- thông báo ra mắt ---------- */
+const U207_ANN='hsk-ann155';
+function u207AnnHTML(){const now=Date.now(),live=now>=U207_LAUNCH;let off=null;try{off=localStorage.getItem(U207_ANN);}catch(e){}
+  if(off===(live?'live':'pre')||now>U207_LAUNCH+7*864e5)return '';
+  let cd='';if(!live){const ms=U207_LAUNCH-now,d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);cd=d>0?`còn ${d} ngày ${h} giờ`:h>0?`còn ${h} giờ ${m} phút`:`còn ${Math.max(1,m)} phút`;}
+  return `<section class="panel u207ann${live?' live':''}" aria-label="Thông báo ra mắt"><div class="u207ah"><span class="u207tag">${live?'ĐÃ RA MẮT':'RA MẮT 01/12'}</span>${live?'':`<span class="u207cd">${cd}</span>`}<button class="u207x" aria-label="Ẩn thông báo">✕</button></div>
+    <h2>${live?'Giáo trình chuẩn HSK 3.0 và Vườn mới đã có!':'Ngày 01/12: giáo trình chuẩn HSK 3.0 và Vườn mới'}</h2>
+    <div class="u207it"><div><span aria-hidden="true">📘</span><span><b>Giáo trình chuẩn HSK 3.0</b><small>HSK1–3: 48 bài, gần 1.000 từ, hội thoại và ngữ pháp mới, giọng đọc thu sẵn cho từng nhân vật. Vẫn chuyển về giáo trình cũ được.</small></span></div>
+      <div><span aria-hidden="true">🌱</span><span><b>Vườn mới</b><small>Sân vườn vẽ lại hoàn toàn: chậu, cây, linh thú và đồ trang trí mới.</small></span></div></div>
+    ${live?`<div class="row u207ab"><a class="btn pri sm" href="#hsk30">Xem HSK 3.0</a><a class="btn sm" href="#garden">Vào Vườn mới</a></div>`:''}</section>`;}
+(function(){const base=viewHome;viewHome=function(){const r=base.apply(this,arguments);try{const ap=document.getElementById('app');if(ap&&!ap.querySelector('.u207ann')){const h=u207AnnHTML();if(h){ap.insertAdjacentHTML('afterbegin',h);const el=ap.querySelector('.u207ann');
+  el.querySelector('.u207x').onclick=()=>{try{localStorage.setItem(U207_ANN,Date.now()>=U207_LAUNCH?'live':'pre');}catch(e){}el.remove();};}}}catch(e){console.warn(e);}return r;};})();
+/* ---------- Khám phá (cột phải): tự chọn tối đa 9 ---------- */
+const U207_DK='hsk-disc';const U207_MAX=9;
+const U207_EMO={'#fish':'🎣','#runner':'🏃','#events':'🎉','#chat':'💬','#blocks':'🧱','#tree':'🌳','#dict':'📒','#evo':'🦋','#puzzle':'🧩','#deck':'🃏','#name':'🏷️','#hv':'🕵️','#sheet':'📝','#radicals':'🧬'};
+function u207Icon(h,c){try{if(TILE_ART[h])return tileArt(h,c);}catch(e){}return `<span class="u207emo" aria-hidden="true">${U207_EMO[h]||'✨'}</span>`;}
+function u207Pool(){const skip=new Set(['#settings','#more','#add','#progress','#hsk3']);return MORE_TILES.filter(t=>!skip.has(t[0]));}
+function u207Mine(){let a=null;try{a=(S.set&&Array.isArray(S.set.disc))?S.set.disc:JSON.parse(localStorage.getItem(U207_DK)||'null');}catch(e){}const ok=new Set(u207Pool().map(t=>t[0]));return Array.isArray(a)?a.filter(h=>ok.has(h)).slice(0,U207_MAX):null;}
+function u207Save(a){try{S.set=S.set||{};if(a)S.set.disc=a;else delete S.set.disc;save();}catch(e){}try{a?localStorage.setItem(U207_DK,JSON.stringify(a)):localStorage.removeItem(U207_DK);}catch(e){}}
+function u207Auto(){const pool=u207Pool();const h=dayNo();const out=[];const seen=new Set();
+  for(let i=0;out.length<6&&i<pool.length*2;i++){const t=pool[(h*5+i*7)%pool.length];if(!seen.has(t[0])){seen.add(t[0]);out.push(t[0]);}}return out;}
+function discoverHTML(){const mine=u207Mine(),list=(mine&&mine.length?mine:u207Auto());const T=h=>MORE_TILES.find(x=>x[0]===h)||[h,'学',h,''];
+  return `<section class="disc u207d"><div class="row" style="justify-content:space-between;align-items:center"><h2>Khám phá</h2><button class="u207cfg" type="button" aria-label="Tùy chỉnh Khám phá" title="Tùy chỉnh"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button></div>
+    <p class="small muted u207hint">${mine&&mine.length?'Tính năng bạn chọn':'App tự đề xuất · bấm biểu tượng để tự chọn'}</p>
+    <div class="u207g">${list.map(h=>{const t=T(h);return `<a class="u207t" href="${h}" title="${esc(t[3]||t[2])}">${u207Icon(h,t[1])}<b>${esc(t[2])}</b></a>`;}).join('')}</div><a class="small" href="#more">Xem tất cả →</a></section>`;}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.u207cfg');if(!b)return;e.preventDefault();u207Open();});
+function u207Open(){if(document.querySelector('.u207dlg'))return;let sel=(u207Mine()||[]).slice();const pool=u207Pool();
+  const d=document.createElement('dialog');d.className='wd u207dlg';d.setAttribute('aria-label','Tùy chỉnh Khám phá');
+  const draw=()=>{d.innerHTML=`<div class="in"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Tùy chỉnh Khám phá</h2><button class="icon-btn" data-x aria-label="Đóng"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <p class="small muted" style="margin:0">Chọn tối đa ${U207_MAX} tính năng hiện ở cột Khám phá. Không chọn gì thì app tự đề xuất mỗi ngày.</p>
+    <div class="u207cnt"><b>${sel.length}/${U207_MAX}</b> đã chọn</div>
+    <div class="u207list">${pool.map(t=>{const on=sel.includes(t[0]),dis=!on&&sel.length>=U207_MAX;return `<label class="u207opt${on?' on':''}${dis?' dis':''}"><input type="checkbox" value="${t[0]}"${on?' checked':''}${dis?' disabled':''}>${u207Icon(t[0],t[1])}<span><b>${esc(t[2])}</b><small>${esc(t[3]||'')}</small></span></label>`;}).join('')}</div>
+    <div class="row u207db"><button class="btn" data-auto>Để app tự đề xuất</button><button class="btn pri" data-save>Lưu</button></div></div>`;
+    d.querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=()=>{if(c.checked){if(sel.length<U207_MAX&&!sel.includes(c.value))sel.push(c.value);}else sel=sel.filter(x=>x!==c.value);const st=d.querySelector('.u207list').scrollTop;draw();d.querySelector('.u207list').scrollTop=st;});
+    d.querySelector('[data-x]').onclick=()=>d.close();
+    d.querySelector('[data-auto]').onclick=()=>{u207Save(null);d.close();u207Refresh();try{gardenToast('Khám phá: app tự đề xuất mỗi ngày');}catch(e){}};
+    d.querySelector('[data-save]').onclick=()=>{u207Save(sel.length?sel:null);d.close();u207Refresh();try{gardenToast(sel.length?`Khám phá: đã lưu ${sel.length} tính năng`:'Khám phá: app tự đề xuất mỗi ngày');}catch(e){}};};
+  draw();document.body.appendChild(d);d.addEventListener('close',()=>d.remove());d.addEventListener('click',e=>{if(e.target===d)d.close();});d.showModal();}
+function u207Refresh(){try{document.querySelectorAll('section.disc.u207d').forEach(s=>{s.outerHTML=discoverHTML();});}catch(e){}}
+if(window.__T)window.__u207={U207_LAUNCH,u207Live,u207AnnHTML,u207Open,u207Mine,u207Auto,u203Invite:()=>u203Invite()};
+
+/* ===== 5.155 Sửa XP lệch giữa điện thoại và máy tính.
+   Lỗi cũ: khi hai máy cùng có thay đổi, phần Khu vườn (nơi giữ XP) chọn nguyên khối của máy lưu sau cùng (ut mới hơn),
+   mà mọi lần lưu bài đều cập nhật ut → XP kiếm được ở máy kia bị mất.
+   Sửa: gộp ba chiều theo mốc lần đồng bộ trước: XP mới = mốc + phần tăng ở máy A + phần tăng ở máy B (tương tự XP tuần, số câu đúng…).
+   Chưa có mốc thì lấy giá trị lớn hơn. Các phần khác của vườn (chậu, cây) vẫn theo bản mới hơn. ===== */
+const U208_BK='hsk-syg0',U208_F=['xp','correct','planted','helped'];
+function u208Snap(blob){try{const b=typeof blob==='string'?JSON.parse(blob||'{}'):blob;const g=JSON.parse((b&&b['hsk-garden'])||'null');if(!g)return;const o={weekId:g.weekId||'',weekXp:+g.weekXp||0};U208_F.forEach(k=>o[k]=+g[k]||0);localStorage.setItem(U208_BK,JSON.stringify(o));}catch(e){}}
+function u208Base(){try{return JSON.parse(localStorage.getItem(U208_BK)||'null');}catch(e){return null;}}
+(function(){const base=syKHSet;syKHSet=function(blob){const r=base.apply(this,arguments);u208Snap(blob);return r;};})();
+function u208Garden(sv,lv,b0){const A=syJ(sv),B=syJ(lv);if(!A)return lv;if(!B)return sv;
+  const N=JSON.parse(JSON.stringify((+A.ut||0)>(+B.ut||0)?A:B));
+  U208_F.forEach(k=>{const a=+A[k]||0,c=+B[k]||0;if(b0&&b0[k]!=null&&a>=b0[k]&&c>=b0[k])N[k]=a+c-b0[k];else N[k]=Math.max(a,c);});
+  const wa=A.weekId||'',wb=B.weekId||'',w=wa>wb?wa:wb;N.weekId=w;
+  const xa=wa===w?(+A.weekXp||0):0,xb=wb===w?(+B.weekXp||0):0;
+  N.weekXp=(b0&&b0.weekId===w&&xa>=b0.weekXp&&xb>=b0.weekXp)?xa+xb-b0.weekXp:Math.max(xa,xb);
+  N.ut=Math.max(+A.ut||0,+B.ut||0);return JSON.stringify(N);}
+syGarden=function(sv,lv){return u208Garden(sv,lv,u208Base());};
+// lần đầu chạy bản này: máy đang khớp tài khoản thì lấy làm mốc
+setTimeout(()=>{try{if(!localStorage.getItem(U208_BK)&&accCloud()&&hashStr(cloudBlob())===accGet().lh)u208Snap(cloudBlob());}catch(e){}},2400);
+if(window.__T)window.__u208={u208Garden,u208Snap,u208Base,syMerge:(a,b,k)=>syMerge(a,b,k)};
+/* lời nhắc cũ còn ghi "bình tưới 30 Nguyên bảo": thay bằng giá thật hôm nay (bình 1: 20 Nguyên bảo, bình 2–3: Kim Cương, tối đa 3 bình/ngày) */
+(function(){const base=gardenToast;gardenToast=function(m){try{if(typeof m==='string'&&m.indexOf('Mua bình tưới 30 Nguyên bảo')>=0)m=m.replace('Mua bình tưới 30 Nguyên bảo để có ngay 3 lượt.',typeof canNext==='function'&&canNext()?`Mua bình tưới (${canPlain()}) để có ngay 3 lượt.`:'Hôm nay đã mua đủ 3 bình tưới.');}catch(e){}return base.apply(this,arguments);};})();
 
 function route(){
   stopGames();
