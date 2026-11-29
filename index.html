@@ -8939,6 +8939,24 @@ html:not(.u211dlr) header.top .u201dm{display:inline-flex!important}
 }
 @media (max-width:420px){header.top .u201dm{width:34px;padding:0!important;justify-content:center;gap:0!important}header.top .u201dm span{display:none}header.top .u201dm svg{width:18px;height:18px}}
 @media (prefers-reduced-motion:reduce){#stat .u211wal>*:hover{filter:none}}
+/* 5.157 Quà Kim Bảng mới + voucher */
+.u212note{margin:10px 0 4px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--jade) 8%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--jade) 25%,transparent)}
+.u212note b{display:block;font-size:13.5px;margin-bottom:2px}
+.u212note p{margin:4px 0 0;font-size:13px;line-height:1.45;color:var(--ink)}
+.u212sec{display:flex;flex-direction:column;gap:8px}
+.u212vc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px}
+.u212vc.off{opacity:.55}
+.u212tk{position:relative;width:58px;height:44px;display:grid;place-items:center;flex:none}
+.u212tk svg{position:absolute;inset:0;width:100%;height:100%;fill:color-mix(in srgb,#f2b100 22%,var(--card));stroke:#c98a0c;stroke-width:1.4}
+.u212tk b{position:relative;font-size:13px;color:#8a5a00}
+:root[data-theme="dark"] .u212tk b{color:#ffd166}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .u212tk b{color:#ffd166}}
+.u212tx{min-width:0}
+.u212tx b{display:block}
+.u212ac{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.u212ac code{font-size:12.5px;letter-spacing:.04em;padding:2px 6px;border-radius:6px;background:color-mix(in srgb,var(--ink) 7%,transparent);white-space:nowrap}
+.u212ac>div{display:flex;gap:6px}
+@media (max-width:520px){.u212vc{grid-template-columns:auto minmax(0,1fr)}.u212ac{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}}
 </style>
 </head><body>
 
@@ -8964,12 +8982,12 @@ html:not(.u211dlr) header.top .u201dm{display:inline-flex!important}
 
 <script>
 window.HSK_SITE=1;window.HSK_READY={"1": 1, "2": 1, "3": 1, "4": 1};
-(function(){var L=2;try{var q=new URLSearchParams(location.search).get('lv');if(q){if(window.HSK_READY[+q])localStorage.setItem('hsk-level',q);history.replaceState(null,'',location.pathname+location.hash);}}catch(e){}try{L=+localStorage.getItem('hsk-level')||2}catch(e){}if(!window.HSK_READY[L])L=2;window.HSK_LEVEL=L;window.HSK_READY30={"1": 1, "2": 1, "3": 1};var LIVE30=Date.now()>=1796058000000;try{if(localStorage.getItem('hsk-pre30')==='1')LIVE30=true;}catch(e){}window.HSK_LIVE30=LIVE30;var CU='';try{CU=localStorage.getItem('hsk-cur')||'';if(!CU&&LIVE30){var fresh=!localStorage.getItem('hsk-onb');for(var i=1;i<=6&&fresh;i++)if(localStorage.getItem('hsk'+i+'-progress-v1'))fresh=false;if(fresh){CU='30';localStorage.setItem('hsk-cur','30');if(!localStorage.getItem('hsk-level')&&window.HSK_READY30[1]){L=1;window.HSK_LEVEL=1;localStorage.setItem('hsk-level','1');}}}}catch(e){}window.HSK_CUR=(LIVE30&&CU==='30'&&window.HSK_READY30[L])?'30':'';var P=(window.HSK_CUR?'n':'hsk')+L;try{var sw=JSON.parse(sessionStorage.getItem('hsk-sw')||'null');if(sw&&Date.now()-sw.t<20000){document.write('<div id="u150ov" class="u150ov" role="status"><div class="u150in"><div class="u150lv">HSK<b>'+L+'</b></div><div class="u150dots" aria-hidden="true"><i></i><i></i><i></i></div><p>Đang chuyển khóa học…</p><small>Nguyên bảo, chuỗi ngày, năng lượng và đồ của bạn được giữ nguyên</small></div></div>');setTimeout(function(){var o=document.getElementById('u150ov');if(o)o.remove();},12000);}}catch(e){}window.HSK_PACK_VER='4ae3d5e3';
-document.write('<script src="packs/'+P+'.js?v=4ae3d5e3"><\/script>');
+(function(){var L=2;try{var q=new URLSearchParams(location.search).get('lv');if(q){if(window.HSK_READY[+q])localStorage.setItem('hsk-level',q);history.replaceState(null,'',location.pathname+location.hash);}}catch(e){}try{L=+localStorage.getItem('hsk-level')||2}catch(e){}if(!window.HSK_READY[L])L=2;window.HSK_LEVEL=L;window.HSK_READY30={"1": 1, "2": 1, "3": 1};var LIVE30=Date.now()>=1796058000000;try{if(localStorage.getItem('hsk-pre30')==='1')LIVE30=true;}catch(e){}window.HSK_LIVE30=LIVE30;var CU='';try{CU=localStorage.getItem('hsk-cur')||'';if(!CU&&LIVE30){var fresh=!localStorage.getItem('hsk-onb');for(var i=1;i<=6&&fresh;i++)if(localStorage.getItem('hsk'+i+'-progress-v1'))fresh=false;if(fresh){CU='30';localStorage.setItem('hsk-cur','30');if(!localStorage.getItem('hsk-level')&&window.HSK_READY30[1]){L=1;window.HSK_LEVEL=1;localStorage.setItem('hsk-level','1');}}}}catch(e){}window.HSK_CUR=(LIVE30&&CU==='30'&&window.HSK_READY30[L])?'30':'';var P=(window.HSK_CUR?'n':'hsk')+L;try{var sw=JSON.parse(sessionStorage.getItem('hsk-sw')||'null');if(sw&&Date.now()-sw.t<20000){document.write('<div id="u150ov" class="u150ov" role="status"><div class="u150in"><div class="u150lv">HSK<b>'+L+'</b></div><div class="u150dots" aria-hidden="true"><i></i><i></i><i></i></div><p>Đang chuyển khóa học…</p><small>Nguyên bảo, chuỗi ngày, năng lượng và đồ của bạn được giữ nguyên</small></div></div>');setTimeout(function(){var o=document.getElementById('u150ov');if(o)o.remove();},12000);}}catch(e){}window.HSK_PACK_VER='bc8c9326';
+document.write('<script src="packs/'+P+'.js?v=bc8c9326"><\/script>');
 window.STROKES={};window.HSK_PACKS={};
 var A=function(src,name){var s=document.createElement('script');s.src=src;s.async=true;s.onload=function(){window.HSK_PACKS[name]=1;window.dispatchEvent(new CustomEvent('hsk-pack',{detail:name}));};document.head.appendChild(s);};
 var F=document.createElement('link');F.rel='stylesheet';F.href='https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;700&display=swap';
-document.addEventListener('DOMContentLoaded',function(){document.head.appendChild(F);setTimeout(function(){A('lib/pinyin-pro.js','pinyin');A('packs/'+P+'-strokes.js?v=4ae3d5e3','strokes-file');A('packs/dict.js?v=4ae3d5e3','dict');},0);});
+document.addEventListener('DOMContentLoaded',function(){document.head.appendChild(F);setTimeout(function(){A('lib/pinyin-pro.js','pinyin');A('packs/'+P+'-strokes.js?v=bc8c9326','strokes-file');A('packs/dict.js?v=bc8c9326','dict');},0);});
 if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});})();
 </script>
 <script>
@@ -31417,6 +31435,7 @@ if(window.__T)window.__u200={fwxDress,fwxRad,fwxSheet,fwxSkinDlg,fwxSkinGet,FWX_
 const U201_VER='5.155';
 /* nhật ký cập nhật lớn — mục mới nhất ở đầu */
 const U201_UPD=[
+  ['5.157','30/11/2026','Quà Kim Bảng mới',['Quà Kim Bảng mới: bảng tuần áp dụng từ tuần 30/11, bảng tháng từ tháng 12. Top 3 nhận Kim Cương, hạng nhất kèm Gói Pro; hạng nhất đã có Gói Pro thì đổi thành Kim Cương (1 ngày Pro = 1 Kim Cương).']],
   ['5.156','29/11/2026','Vườn Cổ Hán Tự, từ điển mới và đầu trang gọn',['Khu vườn đổi tên thành Vườn Cổ Hán Tự: rê chuột hoặc giữ ngón tay lên ngôi nhà để mở menu (về nhà, thăm nhà bạn, tường nhà, điểm sang trọng, bảng tin); thăm vườn bạn bè; điện thoại xoay ngang được.','Từ điển bố cục mới, gọn và dễ tra hơn.','Đầu trang gọn: Năng lượng, Nguyên bảo, Kim Cương và chuỗi ngày chung một khối; băng chuỗi xem khi bấm vào chuỗi; hàng tab con có mũi tên.','Chân trang mới, thêm 3 kiểu chân trang bán trong Cửa hàng.','Giọng đọc mới tự cập nhật, không còn dính giọng cũ.']],
   ['5.155','01/12/2026','Ra mắt giáo trình chuẩn HSK 3.0 và Vườn mới',['Giáo trình chuẩn HSK 3.0 cho HSK1–3: 48 bài, gần 1.000 từ, hội thoại và ngữ pháp mới, giọng đọc thu sẵn cho từng nhân vật. Vẫn chuyển về giáo trình cũ được trong Cài đặt › Học tập.','Vườn mới: sân vườn vẽ lại hoàn toàn.','Cài đặt chia thẻ: Giọng đọc, Giao diện, Tài khoản, Học tập, Khác.','Sổ từ có kiểu Thẻ lật: rê chuột hoặc chạm để lật và nghe.','Khám phá ở cột phải: tự chọn tối đa 9 tính năng.','Chạm mượt hơn trên điện thoại.']],
   ['5.154','28/11/2026','Giáo trình chuẩn HSK 3.0',['HSK1 theo chuẩn HSK 3.0: 15 bài, khoảng 300 từ, hội thoại và giọng đọc mới.','Người đang học được giữ lại từ đã thuộc khi chuyển; đổi lại giáo trình cũ lúc nào cũng được.','Nhiệm vụ ngày đầu: học xong Từ mới và Luyện tập Bài 1 để nhận quà và chìa khóa mở Nhà, Vườn Cổ Hán Tự.','Thẻ Từ mới có hình minh họa to hơn trên điện thoại và máy tính bảng.','Bấm logo Tâm HSK để xem thông tin ứng dụng, tải app, cộng đồng và nhật ký cập nhật.']],
@@ -32036,6 +32055,65 @@ addEventListener('hashchange',()=>setTimeout(u211All,80));addEventListener('resi
 (function(){if(typeof railsSync!=='function')return;const base=railsSync;railsSync=function(){const r=base.apply(this,arguments);try{u211Dl();u211ArrPos();}catch(e){}return r;};})();
 try{if(typeof lpLoad==='function')lpLoad().then(()=>{const c=document.getElementById('u211dl');if(c){c.remove();u211Dl();}}).catch(()=>{});}catch(e){}
 if(window.__T)window.__u211={u211All,u211Wal,u211Dl,u211Arr,u211ArrPos,u211Menu,u211MenuClose};
+
+/* 5.157 Quà Kim Bảng mới (bảng tuần từ tuần 30/11/2026, bảng tháng từ 12/2026) + voucher giảm giá Gói Pro
+   - Tuần: 🥇 Pro 7 ngày + 10 KC · 🥈 5 KC + voucher 30% · 🥉 3 KC + voucher 20% · hạng 4–10 Nguyên bảo như cũ
+   - Tháng: 🥇 Pro 1 tháng + 50 KC + băng · 🥈 25 KC + băng + voucher 50% · 🥉 15 KC + băng + voucher 50% · hạng 4: 300, hạng 5: 240, hạng 6–10: 150 Nguyên bảo + voucher 20%
+   - Hạng nhất đã có Gói Pro: mỗi ngày Pro đổi 1 KC (1 tháng = 30 KC) + voucher 50%.
+   - Voucher chỉ của người nhận, dùng 1 lần, hạn 14 ngày. Chỉ hiện trên web (app không nói tới thanh toán ngoài). */
+const U212_FROM='2026-12-01',U212_WFROM='2026-11-30';
+const U212_NEW={w:[{pro:7,kc:10},{kc:5,vc:30},{kc:3,vc:20}],m:[{pro:30,kc:50,fz:1},{kc:25,fz:1,vc:50},{kc:15,fz:1,vc:50}]};
+const U212_LOWVC={w:0,m:20};
+const U212_LOW2={w:U166_LOW.w.slice(),m:[300,240,150,150,150,150,150]};const U212_LOW0={w:U166_LOW.w.slice(),m:U166_LOW.m.slice()};
+const U212_OLD={w:U166_KC.w.map(z=>({...z})),m:U166_KC.m.map(z=>({...z}))};
+const u212Web=()=>!((typeof u201InApp==='function'&&u201InApp())||window.AndroidApp||window.__TAMHSK_IOS);
+function u212Day(){const d=new Date(Date.now()+7*3600e3);return d.toISOString().slice(0,10);}
+function u212Mon(){const d=new Date(Date.now()+7*3600e3);const w=(d.getUTCDay()+6)%7;d.setUTCDate(d.getUTCDate()-w);return d.toISOString().slice(0,10);}
+function u212IsNew(per){return per==='m'?u212Day().slice(0,7)>=U212_FROM.slice(0,7):per==='w'?u212Mon()>=U212_WFROM:false;}
+function u212Apply(){['w','m'].forEach(p=>{const nw=u212IsNew(p),src=nw?U212_NEW[p]:U212_OLD[p];U166_KC[p].length=0;src.forEach(z=>U166_KC[p].push({...z}));const lo=nw?U212_LOW2[p]:U212_LOW0[p];U166_LOW[p].length=0;lo.forEach(x=>U166_LOW[p].push(x));});}
+u212Apply();
+/* chữ quà: thêm voucher (chỉ web) */
+(function(){const bt=u166Txt;u166Txt=function(z,short){const s=bt.apply(this,arguments);return z&&z.vc&&u212Web()?s+(s?' + ':'')+(short?`🎟 −${z.vc}%`:`voucher giảm ${z.vc}% Gói Pro`):s;};})();
+(function(){const bl=u166LowTxt;window.u212LowTxt=function(per,short){const s=bl(per,short);const v=U212_LOWVC[per];return v&&u212IsNew(per)&&u212Web()?s+(short?` + 🎟 −${v}%`:` + voucher giảm ${v}% Gói Pro`):s;};})();
+function u212Note(){const web=u212Web();
+  return `<div class="u212note"><b>Quà Kim Bảng mới</b><p>Bảng tuần áp dụng từ tuần 30/11/2026, bảng tháng từ tháng 12/2026. Hạng nhất đã có Gói Pro thì phần Gói Pro đổi thành Kim Cương: mỗi ngày Pro = 1 💎 (Pro 1 tháng = 30 💎, Pro 7 ngày = 7 💎)${web?' và nhận thêm voucher giảm 50% Gói Pro':''}.</p>${web?'<p>Voucher chỉ dùng được cho tài khoản nhận quà, dùng 1 lần, hạn 14 ngày, xem trong Cửa hàng › Túi đồ.</p>':''}</div>`;}
+/* bảng quà đầy đủ: thêm ghi chú, hạng 4–10 có voucher */
+(function(){const ba=u166AllHTML;u166AllHTML=function(){let h=ba.apply(this,arguments);
+  ['w','m'].forEach(p=>{const a=u166LowTxt(p),b=u212LowTxt(p);if(a!==b)h=h.split(a).join(b);});
+  const i=h.lastIndexOf('<p class="small muted"');return i<0?h:h.slice(0,i)+u212Note()+h.slice(i);};})();
+(function(){const br=rkRewardsHTML;rkRewardsHTML=function(b,p){let h=br.apply(this,arguments);if(p==='w'||p==='m'){const a=u166LowTxt(p),c=u212LowTxt(p);if(a!==c)h=h.split(a).join(c);
+    if(u212IsNew(p))h=h.replace('<p class="small muted" style="margin:6px 0 0">',`<p class="small muted" style="margin:6px 0 0">Hạng nhất đã có Gói Pro: Gói Pro đổi thành Kim Cương (1 ngày = 1 💎)${u212Web()?' + voucher giảm 50%':''}. `);}
+  return h;};})();
+(function(){const base=viewRank;viewRank=async function(){u212Apply();return base.apply(this,arguments);};})();
+/* thông báo lỗi voucher */
+try{if(typeof VC_ERR!=='undefined'){VC_ERR.VOUCHER_NOT_YOURS='Mã voucher này là quà của tài khoản khác.';if(!VC_ERR.UNAUTHENTICATED)VC_ERR.UNAUTHENTICATED='Hãy đăng nhập đúng tài khoản nhận quà để dùng mã này.';}}catch(e){}
+/* Túi đồ › Voucher của tôi (chỉ web) */
+const U212={list:null,at:0};
+async function u212Load(force){if(!walOn()||!u212Web())return null;if(!force&&U212.list&&Date.now()-U212.at<15000)return U212.list;
+  try{const j=await frApi('GET','/v1/vouchers/mine');U212.list=j.vouchers||[];U212.at=Date.now();}catch(e){}return U212.list;}
+function u212Date(t){const d=new Date(t+7*3600e3);return d.toISOString().slice(0,10).split('-').reverse().join('/');}
+function u212HTML(L){const live=(L||[]).filter(v=>!v.used&&!v.expired),old=(L||[]).filter(v=>v.used||v.expired);
+  const card=v=>`<div class="panel u212vc${v.used||v.expired?' off':''}"><span class="u212tk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg><b>−${v.pct}%</b></span>
+    <div class="u212tx"><b>Giảm ${v.pct}% Gói Pro</b><div class="small muted">${esc(v.note||'Quà Kim Bảng')}</div><div class="small">${v.used?'Đã dùng':v.expired?'Đã hết hạn':'Hạn dùng đến '+u212Date(v.expires)}</div></div>
+    <div class="u212ac"><code>${esc(v.code)}</code>${v.used||v.expired?'':`<button type="button" class="btn sm" data-u212cp="${esc(v.code)}">Chép mã</button><a class="btn sm pri" href="#premium" data-u212use="${esc(v.code)}">Dùng</a>`}</div></div>`;
+  return `<h3 class="u178h">Voucher của tôi</h3>${L==null?'<p class="small muted">Đang tải…</p>':live.length||old.length?live.concat(old.slice(0,5)).map(card).join(''):'<p class="small muted">Chưa có voucher. Lọt top 3 Kim Bảng (hoặc top 10 bảng tháng) để nhận voucher giảm giá Gói Pro.</p>'}`;}
+function u212Mount(body){if(!u212Web()||!walOn())return;const bag=body.querySelector('.u178bag');if(!bag)return;let s=bag.querySelector('#u212sec');
+  if(!s){s=document.createElement('section');s.id='u212sec';s.className='u212sec';const n=bag.querySelector(':scope>p.small.muted:last-child');bag.insertBefore(s,n||null);}
+  const draw=L=>{s.innerHTML=u212HTML(L);s.querySelectorAll('[data-u212cp]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.u212cp);gardenToast('Đã chép mã '+b.dataset.u212cp);}catch(e){gardenToast('Mã: '+b.dataset.u212cp);}});
+    s.querySelectorAll('[data-u212use]').forEach(a=>a.onclick=()=>{try{sessionStorage.setItem('hsk-vc',a.dataset.u212use);}catch(e){}});};
+  draw(U212.list);u212Load(!U212.list).then(L=>{if(s.isConnected&&L)draw(L);});}
+(function(){if(typeof shopBody!=='function')return;const base=shopBody;shopBody=function(body){const r=base.apply(this,arguments);if(shopTab==='tui'){try{u212Mount(body);new MutationObserver((m,o)=>{if(!body.querySelector('#u212sec')&&body.querySelector('.u178bag')){u212Mount(body);}}).observe(body,{childList:true});}catch(e){console.warn(e);}}return r;};})();
+/* bấm "Dùng": sang trang Gói Pro, chọn gói thì mã tự điền vào ô voucher */
+let U212_FT=0;
+function u212Fill(){let c='';try{c=sessionStorage.getItem('hsk-vc')||'';}catch(e){}if(!c){clearInterval(U212_FT);U212_FT=0;return;}
+  const i=document.querySelector('#pvdlg[open] #pvcode')||document.querySelector('#prcode');if(!i)return;
+  try{sessionStorage.removeItem('hsk-vc');}catch(e){}clearInterval(U212_FT);U212_FT=0;
+  i.value=c;const det=i.closest('details');if(det)det.open=true;const sc=i.closest('#pvdlg')||document;const b=sc.querySelector('#pvapply,#prapply');if(b)setTimeout(()=>b.click(),60);}
+function u212Arm(){let c='';try{c=sessionStorage.getItem('hsk-vc')||'';}catch(e){}if(!c||location.hash!=='#premium')return;
+  setTimeout(()=>{try{gardenToast('🎟 Chọn gói Pro, mã '+c+' sẽ tự điền.');}catch(e){}},500);
+  clearInterval(U212_FT);let n=0;U212_FT=setInterval(()=>{if(++n>600){clearInterval(U212_FT);U212_FT=0;return;}u212Fill();},500);}
+addEventListener('hashchange',u212Arm);
+if(window.__T)window.__u212={txt:(z,sh)=>u166Txt(z,sh),open:()=>u166Open(),u212IsNew,u212Apply,u212HTML,U212,u212Mon,u212Day};
 
 function route(){
   stopGames();
