@@ -89,11 +89,11 @@ button.vobox{cursor:pointer}
     if(r.status===401&&AUTH&&AUTH.rf&&!again)return refresh().then(function(){return req(m,p,b,true);});if(!r.ok)throw new Error(emsg(j.error&&j.error.message||r.status));return j;});});}
   var WHO={};function start(){req('GET','/v1/admin/whoami').then(function(j){ROLE=j.role;WHO=j;$('#login').hidden=true;$('#box').hidden=false;
       $('#whoami').innerHTML='Đang đăng nhập: <b>'+esc(j.who)+'</b> · vai trò <b>'+({owner:'Chủ',admin:'Quản trị viên',teacher:'Giáo viên',writer:'Người viết bài',support:'Chăm sóc khách hàng'}[j.role])+'</b>'+(j.bank?'':' · <span class="err">Chưa đặt tài khoản ngân hàng (BANK_ID, BANK_ACC)</span>');
-      var T=ROLE==='teacher'?[['regs','Đăng ký lớp']]:ROLE==='writer'?[['art','Bài viết']]:ROLE==='support'?[['sup','Hỗ trợ']]:[['users','Người dùng'],['stats','Thống kê'],['kc','Kim Cương'],['orders','Đơn mua'],['vouchers','Voucher'],['regs','Đăng ký lớp'],['notify','Gửi thông báo'],['games','Trò chơi'],['garden6','Vườn mới (thử)'],['appver','Phiên bản app'],['cf','Hạn mức Cloudflare'],['sup','Hỗ trợ'],['tapps','Đơn giáo viên'],['olc','Khóa học online'],['char','Asset nhân vật'],['shop','Quản lí cửa hàng'],['lp','Trang khóa học & liên kết'],['art','Bài viết'],['ai','Tiểu Long Hổ AI'],['vo','Quản lý giọng'],['az','Thu giọng Azure'],['el','Thu giọng ElevenLabs'],['ext','Lớp ngoài & cọc'],['prices','Gói & giá'],['exp','Xuất dữ liệu'],['rrep','Báo cáo Phòng Tự Học'],['log','Nhật ký']];
+      var T=ROLE==='teacher'?[['regs','Đăng ký lớp']]:ROLE==='writer'?[['art','Bài viết']]:ROLE==='support'?[['sup','Hỗ trợ']]:[['users','Người dùng'],['stats','Thống kê'],['kc','Kim Cương'],['orders','Đơn mua'],['vouchers','Voucher'],['regs','Đăng ký lớp'],['notify','Gửi thông báo'],['games','Trò chơi'],['garden6','Vườn mới (thử)'],['appver','Phiên bản app'],['cf','Hạn mức Cloudflare'],['sup','Hỗ trợ'],['tapps','Đơn giáo viên'],['olc','Khóa học online'],['char','Asset nhân vật'],['gpt','Tạo hình ChatGPT'],['shop','Quản lí cửa hàng'],['lp','Trang khóa học & liên kết'],['art','Bài viết'],['ai','Tiểu Long Hổ AI'],['vo','Quản lý giọng'],['az','Thu giọng Azure'],['el','Thu giọng ElevenLabs'],['ext','Lớp ngoài & cọc'],['prices','Gói & giá'],['exp','Xuất dữ liệu'],['rrep','Báo cáo Phòng Tự Học'],['log','Nhật ký']];
       $('#tabs').innerHTML=T.map(function(t){return '<button data-t="'+t[0]+'">'+t[1]+'</button>';}).join('');show(TAB&&T.some(function(t){return t[0]===TAB;})?TAB:T[0][0]);})
     .catch(function(e){AUTH=null;sessionStorage.removeItem('adauth');$('#login').hidden=false;$('#box').hidden=true;$('#lmsg').textContent=e.message;});}
   $('#tabs').onclick=function(e){var b=e.target.closest('[data-t]');if(b)show(b.dataset.t);};
-  function show(t){TAB=t;$$('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t);});$('#pane').innerHTML='<div class="card muted">Đang tải…</div>';({users:users,orders:orders,vouchers:vouchers,regs:regs,notify:notify,games:games,garden6:garden6Tab,appver:appverTab,stats:statsTab,kc:kcTab,cf:cfu,rrep:rrep,sup:sup,tapps:tapps,ext:extTab,olc:olcTab,char:charTab,shop:shopTab,lp:lpTab,art:artTab,ai:aiTab,vo:voTab,az:azTab,el:elTab,prices:prices,exp:exp,log:log})[t]();}
+  function show(t){TAB=t;$$('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t);});$('#pane').innerHTML='<div class="card muted">Đang tải…</div>';({users:users,orders:orders,vouchers:vouchers,regs:regs,notify:notify,games:games,garden6:garden6Tab,appver:appverTab,stats:statsTab,kc:kcTab,cf:cfu,rrep:rrep,sup:sup,tapps:tapps,ext:extTab,olc:olcTab,char:charTab,gpt:gptTab,shop:shopTab,lp:lpTab,art:artTab,ai:aiTab,vo:voTab,az:azTab,el:elTab,prices:prices,exp:exp,log:log})[t]();}
   function fail(e){$('#pane').innerHTML='<div class="card err">'+esc(e.message)+'</div>';}
   /* --- Người dùng --- */
   var UQ='',UF={pay:'',plat:'',kind:'',streak:'',words:'',coins:'',kc:'',sort:'recent',limit:'50'},UOFF=0;
@@ -214,7 +214,7 @@ button.vobox{cursor:pointer}
   var AN={games_lock:'Đổi cấp mở trò chơi',reg_status:'Đổi trạng thái đăng ký',notify:'Gửi thông báo',broadcast:'Gửi thông báo toàn bộ',set_password:'Đặt mật khẩu tạm',coins:'Nguyên bảo',premium_on:'Bật gói',plan_month:'Tặng Gói Tháng',plan_year:'Tặng Gói Năm',plan_life:'Tặng Trọn đời',plan_teacher:'Tặng Gói Giáo viên',plan_plus:'Tặng Plus tháng',plan_plus_life:'Tặng Plus trọn đời',plan_replay:'Tặng Chơi Tiếp tháng',plan_replay_year:'Tặng Chơi Tiếp năm',plan_coins1000:'Tặng 1.000 Nguyên bảo',order_paid_auto:'Tự động nhận tiền',premium_off:'Tắt gói',ban:'Khóa tài khoản',unban:'Mở khóa',role:'Phân quyền',delete_user:'Xóa tài khoản',voucher_save:'Lưu voucher',voucher_on:'Bật voucher',voucher_off:'Tắt voucher',order_paid:'Xác nhận thanh toán',order_cancelled:'Hủy đơn'};
   /* --- Trò chơi: cấp mở khóa (5.48) --- */
   var GLIST=[['Hành động',[['race','Đua Xe Hán Tự',1],['bomber','Đặt Bom HSK',1],['defense','Thủ thành chữ Hán',1],['blocks','Xếp chữ rơi',10]]],
-    ['Thế giới',[['wall','Vạn Lý Trường Thành',1],['garden','Khu vườn chữ Hán',1],['travel','Du lịch Trung Quốc',20]]],
+    ['Thế giới',[['wall','Vạn Lý Trường Thành',1],['garden','Vườn Cổ Hán Tự',1],['travel','Du lịch Trung Quốc',20]]],
     ['Đối kháng',[['duel','Thách đấu bạn bè',1]]],
     ['Câu chuyện',[['chat','WeChat tiếng Trung',15]]],
     ['Mini game',[['mini:mem','Lật thẻ ghép đôi',1],['mini:tone','Đua thanh điệu',1],['mini:tf','Đúng hay sai 60 giây',1],['mini:order','Xếp câu 60 giây',10],['mini:rad','Săn bộ thủ',10],['mini:write','Viết nhanh',10],['mini:rain','Mưa chữ',20],['mini:lego','Lò ghép chữ',20]]],
@@ -828,6 +828,237 @@ function artMinutes(md) { const t = artText(md); const w = t.split(' ').filter(B
     $('[data-psave]',box).onclick=function(){save(false);};$('[data-pall]',box).onclick=function(){if(confirm('Dùng vị trí này cho mọi biểu cảm? Các biểu cảm đã canh riêng sẽ bị thay.'))save(true);};}
   function charFileToWebp(f){return new Promise(function(res,rej){var u=URL.createObjectURL(f),im=new Image();im.onload=function(){var s=Math.min(1,512/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
     var d=c.toDataURL('image/webp',0.86);if(d.indexOf('data:image/webp')!==0)d=c.toDataURL('image/png');res({data:d,w:c.width,h:c.height,mime:d.indexOf('image/webp')>0?'image/webp':'image/png'});};im.onerror=function(){URL.revokeObjectURL(u);rej(new Error('Không đọc được ảnh '+f.name));};im.src=u;});}
+    /* ===== 5.156: Tạo hình bằng ChatGPT =====
+     Hồ sơ tạo hình (phong cách, tư thế, danh sách linh thú / bộ đồ / đồ cầm tay / thú cưng) lưu trên Worker (khóa kv "charkit").
+     Từ hồ sơ sinh ra lệnh dán vào ChatGPT; ChatGPT trả "bảng ảnh" 3×2 ô; trang này cắt bảng, tách nền, căn khung rồi tải vào Kho nhân vật. */
+  var GK=null,GK_AT=0,GK_LOCAL=false,GKV='plan',GKJ={};
+  var GK_POSE_VI={front:'Chính diện',q34l:'3/4 bên trái',sidel:'Ngang trái',back:'Sau lưng',q34r:'3/4 bên phải',sider:'Ngang phải',top:'Từ trên xuống',happy:'Vui vẻ',cheer:'Cổ vũ',wow:'Ngạc nhiên',sad:'Buồn',think:'Suy nghĩ',sleep:'Ngủ',wave:'Vẫy chào',point:'Chỉ tay',love:'Thích thú',angry:'Dỗi'};
+  var GK_ANG={front:1,q34l:1,sidel:1,back:1,q34r:1,sider:1,top:1};
+  /* Bảng ảnh: mỗi bảng 3 cột × 2 hàng, đọc trái sang phải, hàng trên rồi hàng dưới. null = ô để trống. */
+  var GK_SHEETS={
+    lt:[['A','Bảng 1 · 6 góc nhìn',['front','q34l','sidel','back','q34r','sider']],['B','Bảng 2 · trên xuống + 5 biểu cảm',['top','happy','cheer','wow','sad','think']],['C','Bảng 3 · 5 biểu cảm',['sleep','wave','point','love','angry',null]]],
+    pet:[['P','Bảng thú cưng',['happy','front','sleep','cheer','wow','sad']]],
+    ct:[['I','Đồ cầm tay',['front']]],
+    bodo:[['O','Bảng bộ đồ (đồ rời, 6 góc)',['front','q34l','sidel','back','q34r','sider']]]};
+  var GK_DEF={v:1,
+    style:'Cute chibi mascot for a Chinese-learning app. Soft 2.5D cel shading, clean dark brown outline, bright warm colors, big head (about 45% of body height), big shiny eyes, friendly expression. Sticker look, no background, no ground shadow.',
+    rules:'No text, no letters, no numbers, no watermark, no frame lines. Full body always visible, nothing cut off. Same character size in every cell. Feet on the same invisible baseline near the bottom of each cell, horizontally centered. Nothing crosses into another cell.',
+    poses:{front:'sitting, facing the camera straight on, friendly smile',q34l:'three-quarter view, body turned 45 degrees toward the viewer\'s left',sidel:'full side profile, facing the viewer\'s left',back:'seen from behind, back to the camera',q34r:'three-quarter view, body turned 45 degrees toward the viewer\'s right',sider:'full side profile, facing the viewer\'s right',top:'high camera looking down at the character, who sits and looks up',happy:'front view, big happy open-mouth smile',cheer:'front view, both arms raised high, cheering',wow:'front view, surprised: round eyes, mouth shaped like an O',sad:'front view, sad, teary eyes',think:'front view, thinking, one hand on the chin, eyes looking up',sleep:'front view, sitting and dozing, eyes closed (do not draw any Z letters)',wave:'front view, waving hello with one hand',point:'front view, pointing to the side with one hand',love:'front view, delighted, heart-shaped eyes, rosy cheeks',angry:'front view, pouting: puffed cheeks, arms crossed'},
+    species:[{id:'xiaolonghu3',name:'Tiểu Long Hổ gốc',desc:'Tieu Long Ho, a baby dragon-tiger cub, the app mascot. Match the attached reference image exactly (colors, horns, stripes, tail, the item it always carries).'}],
+    outfits:[{id:'haiquan',name:'Hải Quân',desc:'white sailor uniform with navy blue collar and red scarf, matching white sailor hat'}],
+    items:[{id:'quatgiay',name:'Quạt giấy',desc:'a small folding paper fan, red and gold, half open'}],
+    pets:[{id:'dove',name:'Tiểu Bồ Câu',desc:'a small round white dove'},{id:'cat',name:'Tiểu Mao',desc:'a small fluffy orange kitten'},{id:'monkey',name:'Khỉ Thông Thái',desc:'a wise little monkey with round glasses'},{id:'dog',name:'Tiểu Cẩu',desc:'a small shiba-like puppy'},{id:'panda',name:'Gấu Trúc Đoàn Đoàn',desc:'a chubby baby panda'},{id:'qilin',name:'Kỳ Lân',desc:'a baby qilin with a small golden horn'},{id:'phoenix',name:'Phượng Hoàng',desc:'a baby phoenix with red and gold feathers'}]};
+  function gkCss(){if($('#gkcss'))return;var s=document.createElement('style');s.id='gkcss';s.textContent=
+    '.gksub{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.gksub button.on{background:var(--jade);color:#fff;border-color:var(--jade)}'+
+    '.gkp{white-space:pre-wrap;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--soft);border-radius:10px;padding:10px;max-height:260px;overflow:auto;overflow-wrap:anywhere;margin:6px 0}'+
+    '.gkstep{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;display:grid;gap:4px}.gkstep h4{margin:0;font-size:15px}'+
+    '.gklist{display:grid;gap:8px}.gkrow{display:grid;grid-template-columns:minmax(110px,150px) minmax(120px,190px) minmax(0,1fr) auto;gap:6px;align-items:start}.gkrow textarea{min-height:40px;width:100%}.gkrow input{width:100%;min-width:0}'+
+    '.gkpose{display:grid;grid-template-columns:minmax(110px,140px) minmax(0,1fr);gap:6px;align-items:center}.gkpose input{width:100%;min-width:0}'+
+    '.gkcells{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0}'+
+    '.gkcell{border:1px solid var(--line);border-radius:12px;padding:6px;display:grid;gap:4px;text-align:center;font-size:12.5px}'+
+    '.gkcv{position:relative;width:100%;aspect-ratio:var(--ar,1);background:repeating-conic-gradient(#e9e9e9 0 25%,#fff 0 50%) 0 0/14px 14px;border-radius:8px;overflow:hidden}'+
+    '.gkcv canvas,.gkcv img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.gkcv img.gh{opacity:.35;pointer-events:none}.gkcv .no{position:absolute;inset:0;display:grid;place-items:center;color:#999}'+
+    '.gkctl{display:flex;gap:3px;justify-content:center;flex-wrap:wrap}.gkctl button{padding:2px 7px;font-size:12px;min-width:28px}'+
+    '.gkok{color:var(--jade);font-weight:700}.gkbad{color:var(--seal);font-weight:700}'+
+    '.gkdrop{border:2px dashed var(--line);border-radius:12px;padding:12px;text-align:center;cursor:pointer}.gkdrop.on{border-color:var(--jade);background:var(--soft)}'+
+    '@media (max-width:640px){.gkrow{grid-template-columns:1fr 1fr}.gkrow textarea{grid-column:1/3}.gkpose{grid-template-columns:1fr}}';document.head.appendChild(s);}
+  function gkClone(o){return JSON.parse(JSON.stringify(o));}
+  function gkFix(k){k=k&&typeof k==='object'?k:{};var d=gkClone(GK_DEF);['style','rules'].forEach(function(f){if(typeof k[f]!=='string')k[f]=d[f];});k.poses=Object.assign(d.poses,k.poses||{});['species','outfits','items','pets'].forEach(function(f){if(!Array.isArray(k[f]))k[f]=d[f];});k.v=1;return k;}
+  function gkLoad(){return req('GET','/v1/admin/charkit').then(function(j){GK_LOCAL=false;GK_AT=j.at||0;GK=gkFix(j.kit||(function(){try{return JSON.parse(localStorage.getItem('gk-kit')||'null');}catch(e){return null;}})());}).catch(function(){GK_LOCAL=true;var l=null;try{l=JSON.parse(localStorage.getItem('gk-kit')||'null');}catch(e){}GK=gkFix(l);});}
+  function gkSave(){try{localStorage.setItem('gk-kit',JSON.stringify(GK));}catch(e){}return req('POST','/v1/admin/charkit',{kit:GK}).then(function(){GK_LOCAL=false;GK_AT=Date.now();return true;}).catch(function(){GK_LOCAL=true;return false;});}
+  function gkFind(list,id){return (GK[list]||[]).filter(function(x){return x.id===id;})[0]||null;}
+  function gkCopyBtn(id){return '<button data-gkcopy="'+id+'">📋 Chép lệnh</button>';}
+
+  /* ---------- Lệnh cho ChatGPT ---------- */
+  function gkSheetSpec(keys,poseOf){var n=keys.length,cols=n===1?1:3,rows=n===1?1:2,size=n===1?'1024x1024':'1536x1024';
+    var lines=keys.map(function(k,i){return (i+1)+'. '+(k?poseOf(k):'leave this cell completely empty');});
+    return {head:'Create ONE image, '+size+', with a TRANSPARENT background (PNG).'+(n>1?' Layout: a clean grid of '+cols+' columns x '+rows+' rows, '+(cols*rows)+' equal square cells, no borders or lines between cells.':' One single centered object.'),cells:n>1?'Cells, left to right, top row first, then bottom row:\n'+lines.join('\n'):''};}
+  function gkPromptSpecies(sp,sheet,variant){var sp1=gkSheetSpec(sheet[2],function(k){return GK.poses[k]||k;});
+    var who='Character: '+(sp.desc||sp.name)+'.';var ref=sheet[0]==='A'?'Use the attached reference image as the exact character design.':'Use the attached reference images (the character\'s front view and/or its sheet 1) as the exact character design.';
+    if(variant)who='Character: the exact character from the attached reference sheet, now WEARING: '+variant.desc+' (the hat is part of the outfit).';
+    var keep=variant?'IMPORTANT: the attached reference sheet has the SAME layout and shows the same character without the outfit. Copy every cell exactly: same pose, camera angle, expression, size and position in its cell, same fur colors and tail. Only add the clothes and hat. Hands and anything the character holds stay in front of the clothes.':ref+' Keep it identical in every cell: same design, colors, proportions and line style.';
+    return [sp1.head,who,keep,'Style: '+GK.style,sp1.cells,'Rules: '+GK.rules].filter(Boolean).join('\n\n');}
+  function gkPromptOutfitAlone(of){var s=gkSheetSpec(GK_SHEETS.bodo[0][2],function(k){return 'the outfit alone, '+(GK.poses[k]||k).replace(/^sitting, /,'');});
+    return [s.head,'Subject: ONLY the outfit, no character inside (empty clothes, like a costume on an invisible mannequin the size of a chibi mascot): '+of.desc+'. Include the hat.','Style: '+GK.style,s.cells,'Rules: '+GK.rules].join('\n\n');}
+  function gkPromptItem(it){return ['Create ONE image, 1024x1024, with a TRANSPARENT background (PNG). One single object, centered, filling about 80% of the image.','Object: '+it.desc+'. It will be held in the hand of a small chibi mascot, so draw it clearly, front view, slightly tilted, no hand.','Style: '+GK.style,'Rules: No text, no letters, no watermark, nothing cut off.'].join('\n\n');}
+  function gkPromptPet(pt){var s=gkSheetSpec(GK_SHEETS.pet[0][2],function(k){return GK.poses[k]||k;});
+    return [s.head,'Character: '+pt.desc+'. It is a garden pet in the same world as the app mascot. If a reference image is attached, keep that exact design.','Style: '+GK.style,s.cells,'Rules: '+GK.rules].join('\n\n');}
+  function gkProject(){var L=function(a){return a.map(function(x){return '- '+x.id+' = '+x.name+': '+x.desc;}).join('\n');};
+    return ['Bạn là họa sĩ vẽ nhân vật cho app học tiếng Trung Tâm HSK. Luôn vẽ đúng các quy định dưới đây.','PHONG CÁCH: '+GK.style,'QUY TẮC CHUNG: '+GK.rules,
+      'BẢNG ẢNH: mỗi lần chỉ vẽ 1 ảnh 1536x1024 nền trong suốt, lưới 3 cột x 2 hàng, 6 ô vuông bằng nhau, đọc trái sang phải, hàng trên trước. Không viết chữ hay số lên ảnh.',
+      'TƯ THẾ (khóa: mô tả):\n'+Object.keys(GK_POSE_VI).map(function(k){return '- '+k+': '+GK.poses[k];}).join('\n'),
+      'BẢNG CỦA LINH THÚ:\n'+GK_SHEETS.lt.map(function(s){return '- Bảng '+s[0]+': '+s[2].map(function(k){return k||'(trống)';}).join(', ');}).join('\n'),
+      'BẢNG THÚ CƯNG: '+GK_SHEETS.pet[0][2].join(', '),
+      'LINH THÚ:\n'+L(GK.species),'BỘ ĐỒ:\n'+L(GK.outfits),'ĐỒ CẦM TAY:\n'+L(GK.items),'THÚ CƯNG:\n'+L(GK.pets),
+      'LỆNH TÔI SẼ GÕ:\n- LINHTHU <mã>: vẽ Bảng A của linh thú đó; tôi gõ "tiếp" thì vẽ Bảng B, rồi Bảng C. Ảnh tôi đính kèm là mẫu gốc, giữ y hệt.\n- TRANGPHUC <mã bộ đồ> CHO <mã linh thú>: tôi đính kèm bảng A/B/C của linh thú (không mặc đồ); vẽ lại đúng bảng đó, giữ nguyên tư thế, cỡ, vị trí từng ô, chỉ mặc thêm bộ đồ (gồm mũ). Tay và đồ đang cầm nằm trước áo.\n- BODO <mã bộ đồ>: vẽ riêng bộ đồ (không có nhân vật) theo 6 góc như Bảng A.\n- CAMTAY <mã>: vẽ 1 ảnh 1024x1024 nền trong suốt, chỉ món đồ, ở giữa.\n- PET <mã>: vẽ bảng thú cưng.\n- SUA <ô số>: <điều cần sửa>: vẽ lại cả bảng, chỉ sửa ô đó, các ô khác giữ nguyên.',
+      'Trả lời ngắn gọn bằng tiếng Việt, chỉ gửi ảnh và 1 dòng ghi đó là bảng nào.'].join('\n\n');}
+
+  /* ---------- Xử lý ảnh: tách nền, cắt bảng, căn khung ---------- */
+  function gkLoadImg(src){return new Promise(function(res){var im=new Image();im.crossOrigin='anonymous';im.onload=function(){res(im);};im.onerror=function(){res(null);};im.src=src;});}
+  function gkFileImg(f){var u=URL.createObjectURL(f);return gkLoadImg(u);}
+  function gkCanvas(w,h){var c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c;}
+  /* Ảnh đã có nền trong suốt thì giữ; nếu không, xóa nền bằng cách loang từ mép ảnh theo màu nền (lấy màu phổ biến nhất ở viền). */
+  function gkCut(im){var W=im.naturalWidth||im.width,H=im.naturalHeight||im.height,c=gkCanvas(W,H),x=c.getContext('2d');x.drawImage(im,0,0);var D=x.getImageData(0,0,W,H),d=D.data,n=W*H,i,tr=0;
+    for(i=0;i<n;i+=7)if(d[i*4+3]<20)tr++;if(tr>n/7*0.04){c._cut='alpha';return c;}
+    var hist={},best=null,bc=0,push=function(p){var k=(d[p*4]>>4)+','+(d[p*4+1]>>4)+','+(d[p*4+2]>>4);hist[k]=(hist[k]||0)+1;if(hist[k]>bc){bc=hist[k];best=p;}};
+    for(i=0;i<W;i++){push(i);push((H-1)*W+i);}for(i=0;i<H;i++){push(i*W);push(i*W+W-1);}
+    /* nền ca rô giả (2 màu xen kẽ): lấy thêm màu phổ biến thứ hai ở viền */
+    var tot=0,k2=null,c2=0,bk=(d[best*4]>>4)+','+(d[best*4+1]>>4)+','+(d[best*4+2]>>4);Object.keys(hist).forEach(function(k){tot+=hist[k];if(k!==bk&&hist[k]>c2){c2=hist[k];k2=k;}});
+    var BG=[[d[best*4],d[best*4+1],d[best*4+2]]];if(k2&&c2>tot*0.2){var q=k2.split(',').map(function(v){return (+v<<4)+8;});BG.push(q);}
+    var tol=40,dist=function(p){var m=1e9;for(var z=0;z<BG.length;z++){var a=d[p*4]-BG[z][0],b=d[p*4+1]-BG[z][1],e=d[p*4+2]-BG[z][2],v=Math.sqrt(a*a+b*b+e*e);if(v<m)m=v;}return m;};
+    var seen=new Uint8Array(n),st=[],p;var seed=function(q){if(!seen[q]&&dist(q)<=tol){seen[q]=1;st.push(q);}};
+    for(i=0;i<W;i++){seed(i);seed((H-1)*W+i);}for(i=0;i<H;i++){seed(i*W);seed(i*W+W-1);}
+    while(st.length){p=st.pop();d[p*4+3]=0;var px=p%W,py=(p-px)/W;if(px>0)seed(p-1);if(px<W-1)seed(p+1);if(py>0)seed(p-W);if(py<H-1)seed(p+W);}
+    /* làm mềm viền: điểm sát vùng đã xóa mà gần màu nền thì trong suốt một phần */
+    for(p=0;p<n;p++){if(seen[p])continue;var px2=p%W,py2=(p-px2)/W,nb=(px2>0&&seen[p-1])||(px2<W-1&&seen[p+1])||(py2>0&&seen[p-W])||(py2<H-1&&seen[p+W]);if(!nb)continue;var dd=dist(p);if(dd<tol*2.2)d[p*4+3]=Math.round(255*Math.max(0,Math.min(1,(dd-tol)/(tol*1.2))));}
+    x.putImageData(D,0,0);c._cut='flood';return c;}
+  function gkBBox(c,rx,ry,rw,rh){var x=c.getContext('2d'),D=x.getImageData(rx,ry,rw,rh).data,cols=new Uint16Array(rw),rows=new Uint16Array(rh),X,Y;
+    for(Y=0;Y<rh;Y++)for(X=0;X<rw;X++)if(D[(Y*rw+X)*4+3]>40){cols[X]++;rows[Y]++;}
+    var x0=0,x1=rw-1,y0=0,y1=rh-1;while(x0<rw&&cols[x0]<2)x0++;while(x1>x0&&cols[x1]<2)x1--;while(y0<rh&&rows[y0]<2)y0++;while(y1>y0&&rows[y1]<2)y1--;
+    if(x0>=rw||y0>=rh||x1-x0<6||y1-y0<6)return null;return {x:rx+x0,y:ry+y0,w:x1-x0+1,h:y1-y0+1};}
+  /* Cắt bảng thành từng ô, mỗi ô lấy khít hình nhân vật */
+  function gkSlice(c,keys){var n=keys.length,cols=n===1?1:3,rows=n===1?1:2,cw=c.width/cols,ch=c.height/rows,out={};
+    keys.forEach(function(k,i){if(!k)return;var cx=Math.floor((i%cols)*cw),cy=Math.floor(Math.floor(i/cols)*ch),bb=gkBBox(c,cx,cy,Math.floor(cw),Math.floor(ch));if(!bb)return;
+      var s=gkCanvas(bb.w,bb.h);s.getContext('2d').drawImage(c,bb.x,bb.y,bb.w,bb.h,0,0,bb.w,bb.h);out[k]={spr:s,touch:bb.x<=cx+1||bb.y<=cy+1||bb.x+bb.w>=cx+cw-1||bb.y+bb.h>=cy+ch-1};});return out;}
+  function gkMed(a){a=a.filter(function(v){return v>0&&isFinite(v);}).sort(function(x,y){return x-y;});return a.length?a[Math.floor(a.length/2)]:1;}
+
+  /* ---------- Trang chính ---------- */
+  function gptTab(){gkCss();var P=$('#pane');P.innerHTML='<div class="card muted">Đang tải hồ sơ tạo hình…</div>';
+    Promise.all([gkLoad(),req('GET','/v1/admin/char').then(function(j){CHAR_L=j.list||[];}).catch(function(){})]).then(gkRender).catch(fail);}
+  function gkRender(){var P=$('#pane');var subs=[['plan','1 · Tạo lệnh cho ChatGPT'],['load','2 · Nạp ảnh từ ChatGPT'],['kit','Hồ sơ tạo hình'],['help','Cách dùng']];
+    P.innerHTML='<div class="card"><h3>🎨 Tạo hình bằng ChatGPT</h3><p class="small muted">Sửa mô tả ở <b>Hồ sơ tạo hình</b> → <b>Tạo lệnh</b> rồi dán vào ChatGPT → tải ảnh ChatGPT trả về lên ở <b>Nạp ảnh</b>. Trang tự cắt bảng, tách nền, căn khung, rồi đưa vào Kho nhân vật như bộ ảnh của KasserVideoAI.</p>'+
+      (GK_LOCAL?'<p class="small err">Worker chưa có chỗ lưu hồ sơ (cần Worker 5.156). Hồ sơ đang lưu tạm trên trình duyệt này.</p>':'')+
+      '<div class="gksub">'+subs.map(function(s){return '<button data-gkv="'+s[0]+'"'+(GKV===s[0]?' class="on"':'')+'>'+s[1]+'</button>';}).join('')+'</div><div id="gkbody"></div></div>';
+    $$('[data-gkv]').forEach(function(b){b.onclick=function(){GKV=b.dataset.gkv;gkRender();};});
+    ({plan:gkPlan,load:gkLoadView,kit:gkKit,help:gkHelp})[GKV]();}
+  function gkSel(id,list,cur,extra){return '<select id="'+id+'">'+(extra||'')+(GK[list]||[]).map(function(x){return '<option value="'+esc(x.id)+'"'+(x.id===cur?' selected':'')+'>'+esc(x.name)+' ('+esc(x.id)+')</option>';}).join('')+'</select>';}
+  function gkBaseSel(id,cur){var B=charBases();return '<select id="'+id+'">'+(B.length?B.map(function(b){return '<option value="'+esc(b.slug)+'"'+(b.slug===cur?' selected':'')+'>'+esc(b.name)+' ('+esc(b.slug)+')</option>';}).join(''):'<option value="">(Kho chưa có linh thú)</option>')+'</select>';}
+  function gkTypeSel(id,cur){return '<select id="'+id+'">'+[['lt','Linh thú mới (17 ảnh)'],['tp','Trang phục cho linh thú có sẵn'],['ct','Đồ cầm tay'],['pet','Thú cưng vườn']].map(function(t){return '<option value="'+t[0]+'"'+(t[0]===cur?' selected':'')+'>'+t[1]+'</option>';}).join('')+'</select>';}
+  /* Ghép ảnh trong kho thành bảng tham chiếu đúng bố cục (để đính kèm cho ChatGPT) */
+  function gkRefSheet(pack,keys){var n=keys.length,cols=n===1?1:3,rows=n===1?1:2,S=512,c=gkCanvas(cols*S,rows*S),x=c.getContext('2d');
+    return Promise.all(keys.map(function(k){return k&&pack.items.some(function(i){return i.key===k;})?gkLoadImg(charImgUrl(pack,k)):Promise.resolve(null);})).then(function(ims){
+      ims.forEach(function(im,i){if(!im)return;var s=Math.min(S*0.94/im.width,S*0.94/im.height),w=im.width*s,h=im.height*s;x.drawImage(im,(i%cols)*S+(S-w)/2,Math.floor(i/cols)*S+S-h-S*0.03,w,h);});return c;});}
+  function gkDl(c,name){var a=document.createElement('a');a.download=name;a.href=c.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();}
+
+  function gkPlan(){var B=$('#gkbody'),j=GKJ.plan=GKJ.plan||{t:'lt'};
+    B.innerHTML='<div class="row"><label>Muốn tạo '+gkTypeSel('gkpt',j.t)+'</label><span id="gkpw"></span></div><div id="gkpout"></div>'+
+      '<details class="gkstep"><summary><b>Hướng dẫn cho Dự án ChatGPT</b> (dán 1 lần vào phần Hướng dẫn của Dự án, sau đó chỉ cần gõ lệnh ngắn)</summary><div class="gkp" id="gkproj">'+esc(gkProject())+'</div>'+gkCopyBtn('gkproj')+'</details>';
+    var pw=$('#gkpw');var draw=function(){j.t=$('#gkpt').value;
+      pw.innerHTML=j.t==='lt'?'<label>Linh thú '+gkSel('gkps','species',j.sp)+'</label>':j.t==='tp'?'<label>Bộ đồ '+gkSel('gkpo','outfits',j.of)+'</label> <label>Mặc cho '+gkBaseSel('gkpb',j.base)+'</label>':j.t==='ct'?'<label>Món '+gkSel('gkpi','items',j.it)+'</label>':'<label>Thú cưng '+gkSel('gkpp','pets',j.pet)+'</label>';
+      $$('select',pw).forEach(function(s){s.onchange=out;});out();};
+    var step=function(no,title,note,text,refs){var id='gkq'+no;return '<div class="gkstep"><h4>Bước '+no+' · '+esc(title)+'</h4>'+(note?'<div class="small muted">'+note+'</div>':'')+(refs||'')+'<div class="gkp" id="'+id+'">'+esc(text)+'</div><div class="row">'+gkCopyBtn(id)+'</div></div>';};
+    var out=function(){var o=$('#gkpout'),h='';
+      if(j.t==='lt'){var sp=gkFind('species',j.sp=($('#gkps')||{}).value);if(!sp){o.innerHTML='<p class="err">Thêm linh thú ở Hồ sơ tạo hình trước.</p>';return;}
+        h=GK_SHEETS.lt.map(function(s,i){return step(i+1,s[1],i===0?'Đính kèm 1 ảnh mẫu của linh thú (vẽ tay, ảnh cũ, ảnh KasserVideoAI…). Nếu đã có trong kho, bấm tải ảnh chính diện bên dưới.':'Đính kèm ảnh Bảng 1 vừa nhận (giữ cùng nhân vật).',gkPromptSpecies(sp,s),i===0?gkRefBtns('lt'):'');}).join('')+
+          '<p class="small muted">Lệnh ngắn trong Dự án ChatGPT: <code>LINHTHU '+esc(sp.id)+'</code>, rồi gõ <code>tiếp</code> 2 lần.</p>';}
+      else if(j.t==='tp'){var of=gkFind('outfits',j.of=($('#gkpo')||{}).value);j.base=($('#gkpb')||{}).value;var base=CHAR_L.filter(function(p){return p.slug===j.base;})[0];
+        if(!of){o.innerHTML='<p class="err">Thêm bộ đồ ở Hồ sơ tạo hình trước.</p>';return;}
+        if(!base){o.innerHTML='<p class="err">Kho nhân vật chưa có linh thú nào. Nạp linh thú trước.</p>';return;}
+        h=step(1,'Bảng bộ đồ (tùy chọn)','Vẽ riêng bộ đồ 6 góc, dùng làm ảnh bộ đồ trong cửa hàng và làm mẫu cho các bước sau.',gkPromptOutfitAlone(of))+
+          GK_SHEETS.lt.map(function(s,i){return step(i+2,s[1]+' · đang mặc','Đính kèm bảng tham chiếu '+s[0]+' của '+esc(base.name)+' (nút bên dưới) và ảnh bảng bộ đồ nếu có.',gkPromptSpecies({desc:base.name},s,of),'<div class="row"><button data-gkref="'+s[0]+'">⬇ Tải bảng tham chiếu '+s[0]+'</button></div>');}).join('')+
+          '<p class="small muted">Lệnh ngắn: <code>TRANGPHUC '+esc(of.id)+' CHO '+esc(base.slug)+'</code> (đính kèm bảng tham chiếu A), rồi làm tiếp B, C.</p>';}
+      else if(j.t==='ct'){var it=gkFind('items',j.it=($('#gkpi')||{}).value);if(!it){o.innerHTML='<p class="err">Thêm đồ cầm tay ở Hồ sơ tạo hình trước.</p>';return;}
+        h=step(1,'Ảnh món đồ','Món đồ dán lên tay mọi linh thú; sau khi nạp nhớ bấm 🎯 Canh vị trí ở Asset nhân vật.',gkPromptItem(it))+'<p class="small muted">Lệnh ngắn: <code>CAMTAY '+esc(it.id)+'</code></p>';}
+      else{var pt=gkFind('pets',j.pet=($('#gkpp')||{}).value);if(!pt){o.innerHTML='<p class="err">Thêm thú cưng ở Hồ sơ tạo hình trước.</p>';return;}
+        var old=CHAR_L.filter(function(p){return p.slot==='pet:'+pt.id;})[0];
+        h=step(1,'Bảng thú cưng','App dùng ô <b>happy</b> (ô 1) làm hình chính trong vườn.'+(old?' Đã có bản cũ trong kho, có thể tải làm mẫu.':''),gkPromptPet(pt),old?'<div class="row"><button data-gkpetref>⬇ Tải ảnh bản cũ làm mẫu</button></div>':'')+'<p class="small muted">Lệnh ngắn: <code>PET '+esc(pt.id)+'</code></p>';}
+      o.innerHTML=h;gkWireCopy(o);
+      $$('[data-gkref]',o).forEach(function(b){b.onclick=function(){var base=CHAR_L.filter(function(p){return p.slug===j.base;})[0],s=GK_SHEETS.lt.filter(function(x){return x[0]===b.dataset.gkref;})[0];gkRefSheet(base,s[2]).then(function(c){gkDl(c,base.slug+'_bang'+s[0]+'.png');});};});
+      var pr=$('[data-gkpetref]',o);if(pr)pr.onclick=function(){var p=CHAR_L.filter(function(x){return x.slot==='pet:'+j.pet;})[0];gkRefSheet(p,['happy']).then(function(c){gkDl(c,p.slug+'_mau.png');});};
+      $$('[data-gkfront]',o).forEach(function(b){b.onclick=function(){var p=CHAR_L.filter(function(x){return x.slug===b.dataset.gkfront;})[0];gkRefSheet(p,['front']).then(function(c){gkDl(c,p.slug+'_front.png');});};});};
+    $('#gkpt').onchange=draw;draw();gkWireCopy(B);}
+  function gkRefBtns(){var B=charBases();return B.length?'<div class="row small">Tải ảnh chính diện có sẵn: '+B.map(function(b){return '<button data-gkfront="'+esc(b.slug)+'">⬇ '+esc(b.name)+'</button>';}).join('')+'</div>':'';}
+  function gkWireCopy(root){$$('[data-gkcopy]',root).forEach(function(b){b.onclick=function(){var t=$('#'+b.dataset.gkcopy).textContent;var done=function(){b.textContent='✓ Đã chép';setTimeout(function(){b.textContent='📋 Chép lệnh';},1500);};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,function(){gkSelText(b.dataset.gkcopy);});else gkSelText(b.dataset.gkcopy);};});}
+  function gkSelText(id){var r=document.createRange();r.selectNodeContents($('#'+id));var s=getSelection();s.removeAllRanges();s.addRange(r);}
+
+  /* ---------- Nạp ảnh ---------- */
+  function gkTarget(j){if(j.t==='lt'){var sp=gkFind('species',j.sp)||{id:'linhthu',name:'Linh thú'};return {slug:charSlug(sp.id+'_linhthu').slice(0,64),name:sp.name,slot:j.mascot?'mascot':'linhthu',meta:{src:sp.id},sheets:GK_SHEETS.lt,W:640,H:736,price:500};}
+    if(j.t==='tp'){var of=gkFind('outfits',j.of)||{id:'bodo',name:'Bộ đồ'},b=CHAR_L.filter(function(p){return p.slug===j.base;})[0];var oid=charSlug(of.id);return {slug:(charSlug(j.base)+'__'+oid+'_trangphuc').slice(0,64),name:(b?b.name:j.base)+' · '+of.name,slot:'trangphuc',meta:{src:j.base+'__'+oid,base:j.base,outfit:oid+'_trangphuc',oname:of.name},base:b,sheets:GK_SHEETS.lt.concat(GK_SHEETS.bodo),price:200,oid:oid+'_trangphuc'};}
+    if(j.t==='ct'){var it=gkFind('items',j.it)||{id:'do',name:'Đồ'};return {slug:charSlug(it.id+'_camtay').slice(0,64),name:it.name,slot:'camtay',meta:{src:it.id},sheets:GK_SHEETS.ct,W:512,H:512,price:100};}
+    var pt=gkFind('pets',j.pet)||{id:'pet',name:'Thú cưng'};return {slug:charSlug('pet_'+pt.id).slice(0,64),name:pt.name,slot:'pet:'+pt.id,meta:{src:pt.id},sheets:GK_SHEETS.pet,W:512,H:512,price:0};}
+  function gkLoadView(){var B=$('#gkbody'),j=GKJ.load=GKJ.load||{t:'lt',cells:{},adj:{}};
+    B.innerHTML='<div class="row"><label>Nạp cho '+gkTypeSel('gklt',j.t)+'</label><span id="gklw"></span></div><div id="gklout"></div>';
+    var lw=$('#gklw');var draw=function(){var nt=$('#gklt').value;if(nt!==j.t){j.t=nt;j.cells={};j.adj={};}
+      lw.innerHTML=j.t==='lt'?'<label>Linh thú '+gkSel('gkls','species',j.sp)+'</label> <label class="small"><input type="checkbox" id="gklm"'+(j.mascot?' checked':'')+'> Thay linh thú mặc định (miễn phí)</label>':j.t==='tp'?'<label>Bộ đồ '+gkSel('gklo','outfits',j.of)+'</label> <label>Mặc cho '+gkBaseSel('gklb',j.base)+'</label>':j.t==='ct'?'<label>Món '+gkSel('gkli','items',j.it)+'</label>':'<label>Thú cưng '+gkSel('gklp','pets',j.pet)+'</label>';
+      var rd=function(){j.sp=($('#gkls')||{}).value;j.of=($('#gklo')||{}).value;j.it=($('#gkli')||{}).value;j.pet=($('#gklp')||{}).value;var nb=($('#gklb')||{}).value;if(nb!==undefined&&nb!==j.base){j.base=nb;j.cells={};j.adj={};}j.mascot=!!($('#gklm')||{}).checked;};
+      $$('select,input',lw).forEach(function(s){s.onchange=function(){rd();gkLoadOut(j);};});rd();gkLoadOut(j);};
+    $('#gklt').onchange=draw;draw();}
+  function gkKeysOf(T){var ks=[];T.sheets.forEach(function(s){s[2].forEach(function(k){if(k){var kk=s[0]==='O'?'bodo_'+k:k;if(ks.indexOf(kk)<0)ks.push(kk);}});});return ks;}
+  function gkLoadOut(j){var o=$('#gklout'),T=gkTarget(j);if(j.t==='tp'&&!T.base){o.innerHTML='<p class="err">Kho nhân vật chưa có linh thú. Nạp linh thú trước.</p>';return;}
+    var exist=CHAR_L.filter(function(p){return p.slug===T.slug;})[0];
+    o.innerHTML='<p class="small">Mã trong kho: <code>'+esc(T.slug)+'</code>'+(exist?' · <span class="gkbad">đã có, tải lên sẽ thay ảnh cũ</span>':'')+'</p>'+
+      T.sheets.map(function(s){return '<div class="gkdrop" data-gkdrop="'+s[0]+'"><b>'+esc(s[1])+'</b><div class="small muted">Kéo thả hoặc bấm để chọn ảnh ChatGPT trả về'+(s[2].length>1?' (lưới 3×2)':'')+'</div><input type="file" accept="image/*" hidden></div>';}).join('')+
+      '<div class="row" style="margin-top:8px">'+(j.t==='tp'?'<label class="small">Căn cỡ theo <select id="gkfit"><option value="w"'+(j.fit!=='h'?' selected':'')+'>bề ngang thân (nên dùng khi có mũ)</option><option value="h"'+(j.fit==='h'?' selected':'')+'>chiều cao</option></select></label><label class="small"><input type="checkbox" id="gkgh"'+(j.ghost!==false?' checked':'')+'> Hiện mờ linh thú gốc để so</label>':'')+'</div>'+
+      '<div class="gkcells" id="gkcells"></div><div class="gkstep"><div class="row"><span id="gkcount"></span></div><div class="row"><label>Tên<input id="gkname" value="'+esc(exist?exist.name:T.name)+'"></label>'+(CHAR_PRICED[T.slot]?'<label>Giá (Nguyên bảo)<input id="gkprice" type="number" min="0" value="'+(exist?exist.price:T.price)+'" style="width:110px"></label>':'')+'<label class="small"><input type="checkbox" id="gkact" checked> Bật ngay</label></div>'+(CHAR_PRICED[T.slot]?charTiersHTML(null,'data-gkt'):'')+'<div class="row"><button class="pri" id="gkup">⬆ Tải lên Kho nhân vật</button><span id="gkmsg" class="small"></span></div></div>';
+    $$('[data-gkdrop]',o).forEach(function(z){var inp=$('input',z);z.onclick=function(e){if(e.target!==inp)inp.click();};inp.onchange=function(){if(inp.files[0])gkTakeSheet(j,T,z.dataset.gkdrop,inp.files[0]);};
+      z.ondragover=function(e){e.preventDefault();z.classList.add('on');};z.ondragleave=function(){z.classList.remove('on');};z.ondrop=function(e){e.preventDefault();z.classList.remove('on');var f=e.dataTransfer.files[0];if(f)gkTakeSheet(j,T,z.dataset.gkdrop,f);};});
+    var fit=$('#gkfit');if(fit)fit.onchange=function(){j.fit=fit.value;gkCells(j,T);};var gh=$('#gkgh');if(gh)gh.onchange=function(){j.ghost=gh.checked;gkCells(j,T);};
+    $('#gkup').onclick=function(){gkUpload(j,T);};gkCells(j,T);}
+  function gkTakeSheet(j,T,sid,f){var s=T.sheets.filter(function(x){return x[0]===sid;})[0],m=$('#gkmsg');if(m)m.textContent='Đang cắt ảnh…';
+    gkFileImg(f).then(function(im){if(!im)throw new Error('Không đọc được ảnh');var c=gkCut(im),parts=gkSlice(c,s[2]);var got=0;
+      Object.keys(parts).forEach(function(k){var kk=sid==='O'?'bodo_'+k:k;j.cells[kk]={spr:parts[k].spr,touch:parts[k].touch,sheet:sid,cut:c._cut};delete j.adj[kk];got++;});
+      if(m)m.innerHTML=got?'<span class="gkok">✓ Cắt được '+got+'/'+s[2].filter(Boolean).length+' ô'+(c._cut==='flood'?' (đã tự xóa nền)':'')+'</span>':'<span class="gkbad">Không thấy hình nào trong ảnh.</span>';gkCells(j,T);}).catch(function(e){if(m)m.innerHTML='<span class="gkbad">'+esc(e.message)+'</span>';});}
+  /* Tính khung cuối cho 1 ô: linh thú/thú cưng/đồ → cỡ chuẩn; trang phục → khớp ảnh gốc cùng khóa */
+  function gkLayout(j,T,k){var cell=j.cells[k];if(!cell)return Promise.resolve(null);var a=j.adj[k]||{s:1,x:0,y:0},spr=cell.spr;
+    var sameSheet=Object.keys(j.cells).filter(function(q){return j.cells[q].sheet===cell.sheet;});
+    if(T.slot==='trangphuc'&&!/^bodo_/.test(k)&&T.base&&T.base.items.some(function(i){return i.key===k;})){
+      return gkBaseBox(T.base,k).then(function(bx){if(!bx)return gkStd(spr,sameSheet,j,640,736,a);
+        return Promise.all(sameSheet.filter(function(q){return !/^bodo_/.test(q);}).map(function(q){return gkBaseBox(T.base,q).then(function(b2){return b2?(j.fit==='h'?b2.bb.h/j.cells[q].spr.height:b2.bb.w/j.cells[q].spr.width):0;});})).then(function(rs){
+          var sc=gkMed(rs)*a.s,c=gkCanvas(bx.W,bx.H),w=spr.width*sc,h=spr.height*sc,cx=bx.bb.x+bx.bb.w/2+a.x*bx.W,by=bx.bb.y+bx.bb.h+a.y*bx.H;c.getContext('2d').drawImage(spr,cx-w/2,by-h,w,h);c._ghost=charImgUrl(T.base,k);return c;});});}
+    var W=/^bodo_/.test(k)?512:T.W||640,H=/^bodo_/.test(k)?512:T.H||736;return Promise.resolve(gkStd(spr,sameSheet,j,W,H,a));}
+  function gkStd(spr,same,j,W,H,a){var mh=gkMed(same.map(function(q){return j.cells[q].spr.height;})),mw=gkMed(same.map(function(q){return j.cells[q].spr.width;}));
+    var sc=Math.min(H*0.80/mh,W*0.86/mw)*a.s;var w=spr.width*sc,h=spr.height*sc;if(h>H*0.97){sc*=H*0.97/h;w=spr.width*sc;h=spr.height*sc;}if(w>W*0.98){sc*=W*0.98/w;w=spr.width*sc;h=spr.height*sc;}
+    var c=gkCanvas(W,H);c.getContext('2d').drawImage(spr,W/2-w/2+a.x*W,H*0.97-h+a.y*H,w,h);return c;}
+  var GK_BB={};
+  function gkBaseBox(pack,k){var u=charImgUrl(pack,k);if(GK_BB[u])return GK_BB[u];return GK_BB[u]=gkLoadImg(u).then(function(im){if(!im)return null;var c=gkCanvas(im.width,im.height);c.getContext('2d').drawImage(im,0,0);var bb=gkBBox(c,0,0,c.width,c.height);return bb?{W:c.width,H:c.height,bb:bb}:null;});}
+  function gkCells(j,T){var g=$('#gkcells');if(!g)return;var keys=gkKeysOf(T);j.final=j.final||{};
+    g.innerHTML=keys.map(function(k){var lab=/^bodo_/.test(k)?'Bộ đồ · '+(GK_POSE_VI[k.slice(5)]||k):(GK_POSE_VI[k]||k);return '<div class="gkcell" data-gkc="'+k+'"><b>'+esc(lab)+'</b><div class="gkcv" style="--ar:'+(T.slot==='trangphuc'&&!/^bodo_/.test(k)&&T.base?'0.87':(T.W||512)/(T.H||512))+'"><span class="no">chưa có</span></div><div class="gkctl"><button data-a="s-" title="Nhỏ lại">−</button><button data-a="s+" title="To lên">+</button><button data-a="l" title="Sang trái">←</button><button data-a="r" title="Sang phải">→</button><button data-a="u" title="Lên">↑</button><button data-a="d" title="Xuống">↓</button><button data-a="0" title="Về mặc định">↺</button><button data-a="f" title="Thay bằng ảnh 1 tư thế">📁</button></div><span class="small" data-gkst></span><input type="file" accept="image/*" hidden></div>';}).join('');
+    var cnt=function(){var n=keys.filter(function(k){return j.final[k];}).length,need=keys.filter(function(k){return !/^bodo_/.test(k);}).length,hv=keys.filter(function(k){return !/^bodo_/.test(k)&&j.final[k];}).length;
+      $('#gkcount').innerHTML=(hv>=need?'<span class="gkok">✓ Đủ '+need+' ảnh</span>':'<span class="gkbad">Có '+hv+'/'+need+' ảnh</span>')+(T.slot==='trangphuc'?' · ảnh bộ đồ: '+(n-hv)+'/6 (không bắt buộc)':'')+(T.slot==='linhthu'||T.slot==='mascot'?'':'');};
+    var paint=function(k){var el=$('[data-gkc="'+k+'"]',g);return gkLayout(j,T,k).then(function(c){j.final[k]=c;var v=$('.gkcv',el);v.innerHTML='';if(!c){v.innerHTML='<span class="no">chưa có</span>';$('[data-gkst]',el).textContent='';return;}
+      if(c._ghost&&j.ghost!==false){var gi=new Image();gi.className='gh';gi.crossOrigin='anonymous';gi.src=c._ghost;v.appendChild(gi);}v.appendChild(c);var cl=j.cells[k];$('[data-gkst]',el).innerHTML=cl&&cl.touch?'<span class="gkbad">Hình chạm mép ô, có thể bị cắt</span>':'';});};
+    keys.forEach(function(k){var el=$('[data-gkc="'+k+'"]',g),inp=$('input',el);
+      $$('[data-a]',el).forEach(function(b){b.onclick=function(){var a=j.adj[k]=j.adj[k]||{s:1,x:0,y:0},t=b.dataset.a;if(t==='f'){inp.click();return;}if(!j.cells[k])return;
+        if(t==='s-')a.s*=0.96;else if(t==='s+')a.s*=1.04;else if(t==='l')a.x-=0.01;else if(t==='r')a.x+=0.01;else if(t==='u')a.y-=0.01;else if(t==='d')a.y+=0.01;else j.adj[k]={s:1,x:0,y:0};paint(k).then(cnt);};});
+      inp.onchange=function(){var f=inp.files[0];if(!f)return;gkFileImg(f).then(function(im){var c=gkCut(im),bb=gkBBox(c,0,0,c.width,c.height);if(!bb)return;var s=gkCanvas(bb.w,bb.h);s.getContext('2d').drawImage(c,bb.x,bb.y,bb.w,bb.h,0,0,bb.w,bb.h);j.cells[k]={spr:s,touch:false,sheet:'1:'+k};delete j.adj[k];return paint(k);}).then(cnt);};});
+    Promise.all(keys.map(paint)).then(cnt);}
+  function gkWebp(c){var s=Math.min(1,512/Math.max(c.width,c.height)),o=gkCanvas(c.width*s,c.height*s);o.getContext('2d').drawImage(c,0,0,o.width,o.height);var d=o.toDataURL('image/webp',0.86),mime='image/webp';if(d.indexOf('data:image/webp')!==0){d=o.toDataURL('image/png');mime='image/png';}return {data:d,mime:mime,w:o.width,h:o.height};}
+  function gkUpload(j,T){var m=$('#gkmsg'),btn=$('#gkup'),keys=gkKeysOf(T).filter(function(k){return j.final&&j.final[k];}),main=keys.filter(function(k){return !/^bodo_/.test(k);});
+    var need=gkKeysOf(T).filter(function(k){return !/^bodo_/.test(k);});
+    if(!main.length){m.innerHTML='<span class="gkbad">Chưa có ảnh nào.</span>';return;}
+    if(main.length<need.length&&!confirm('Mới có '+main.length+'/'+need.length+' ảnh. Vẫn tải lên? Tư thế thiếu sẽ dùng ảnh khác thay.'))return;
+    btn.disabled=true;var done=0,its=[];var run=function(i){if(i>=keys.length)return Promise.resolve();var k=keys[i],x=gkWebp(j.final[k]);its.push({key:k,kind:/^bodo_/.test(k)||GK_ANG[k]?'angle':'expr',label:/^bodo_/.test(k)?'Bộ đồ · '+(GK_POSE_VI[k.slice(5)]||k):(GK_POSE_VI[k]||k),w:x.w,h:x.h});
+      return req('POST','/v1/admin/char/img',{slug:T.slug,key:k,mime:x.mime,data:x.data}).then(function(){done++;m.textContent='Đang tải '+done+'/'+keys.length+' ảnh…';return run(i+1);});};
+    var old=CHAR_L.filter(function(p){return p.slug===T.slug;})[0],pr=$('#gkprice')?+$('#gkprice').value||0:0,tiers=CHAR_PRICED[T.slot]?charTiersRead($('#gkbody'),'data-gkt'):[];
+    run(0).then(function(){m.textContent='Đang lưu…';return req('POST','/v1/admin/char/save',{slug:T.slug,name:$('#gkname').value.trim()||T.name,slot:T.slot,meta:Object.assign({},(old&&old.meta)||{},T.meta,{gpt:1}),price:pr,active:$('#gkact').checked?1:0,items:its});})
+      .then(function(){if(!CHAR_PRICED[T.slot])return;var sid=T.slot==='linhthu'?'lt:'+T.slug:'c3:'+(T.slot==='trangphuc'?T.oid:T.slug);return charShopSet(sid,tiers);})
+      .then(function(){return req('GET','/v1/admin/char');}).then(function(r){CHAR_L=r.list||[];m.innerHTML='<span class="gkok">✓ Đã tải '+keys.length+' ảnh vào Kho nhân vật ('+esc(T.slug)+')</span>'+(T.slot==='camtay'?' · nhớ bấm 🎯 Canh vị trí ở tab Asset nhân vật':'');btn.disabled=false;})
+      .catch(function(e){m.innerHTML='<span class="gkbad">'+esc(emsg(e.message))+'</span>';btn.disabled=false;});}
+
+  /* ---------- Hồ sơ tạo hình ---------- */
+  function gkKit(){var B=$('#gkbody');var lst=function(f,title,hint){return '<h4 style="margin:14px 0 4px">'+title+'</h4><div class="small muted">'+hint+'</div><div class="gklist" data-gkl="'+f+'">'+GK[f].map(function(x,i){return '<div class="gkrow"><input data-f="id" value="'+esc(x.id)+'" placeholder="mã (a-z, 0-9)"><input data-f="name" value="'+esc(x.name)+'" placeholder="Tên hiện trong app"><textarea data-f="desc" placeholder="Mô tả cho ChatGPT">'+esc(x.desc)+'</textarea><button data-gkdel="'+f+':'+i+'" title="Xóa">✕</button></div>';}).join('')+'</div><button data-gkadd="'+f+'">+ Thêm</button>';};
+    B.innerHTML='<p class="small muted">Mọi lệnh ChatGPT đều lấy chữ từ đây. Mô tả viết tiếng Anh cho ChatGPT hiểu chính xác nhất (tiếng Việt vẫn được). Mã chỉ dùng chữ thường không dấu, số, gạch dưới.</p>'+
+      '<label class="small" style="display:grid;gap:4px">Phong cách chung<textarea id="gkstyle" rows="3" style="width:100%">'+esc(GK.style)+'</textarea></label>'+
+      '<label class="small" style="display:grid;gap:4px;margin-top:8px">Quy tắc chung cho mọi bảng<textarea id="gkrules" rows="3" style="width:100%">'+esc(GK.rules)+'</textarea></label>'+
+      lst('species','Linh thú','Mỗi linh thú (Tiểu Long Hổ các màu, bản nữ…) một dòng. Mô tả màu lông, sừng, đuôi, đồ luôn mang theo.')+
+      lst('outfits','Bộ đồ (trang phục, gồm mũ)','Mô tả áo, quần, mũ, màu sắc. Một bộ đồ mặc được cho mọi linh thú.')+
+      lst('items','Đồ cầm tay','Món đồ dán lên tay linh thú.')+
+      lst('pets','Thú cưng vườn','Mã phải trùng mã thú cưng trong app: dove, cat, monkey, dog, panda, qilin, phoenix.')+
+      '<details class="gkstep"><summary><b>Mô tả 17 tư thế</b> (tiếng Anh, dùng chung cho mọi nhân vật)</summary><div class="gklist">'+Object.keys(GK_POSE_VI).map(function(k){return '<div class="gkpose"><span>'+esc(GK_POSE_VI[k])+' <code>'+k+'</code></span><input data-gkpose="'+k+'" value="'+esc(GK.poses[k])+'"></div>';}).join('')+'</div></details>'+
+      '<div class="row" style="margin-top:12px"><button class="pri" id="gksave">💾 Lưu hồ sơ</button><button id="gkexp">⬇ Xuất JSON</button><button id="gkimp">⬆ Nhập JSON</button><button id="gkreset">Về mẫu gốc</button><input type="file" id="gkimpf" accept=".json,application/json" hidden><span id="gksmsg" class="small">'+(GK_AT?'Lưu lần cuối '+dt(GK_AT):'')+'</span></div>';
+    var read=function(){GK.style=$('#gkstyle').value.trim();GK.rules=$('#gkrules').value.trim();$$('[data-gkl]',B).forEach(function(l){var f=l.dataset.gkl;GK[f]=$$('.gkrow',l).map(function(r){return {id:charSlug($('[data-f="id"]',r).value).slice(0,40),name:$('[data-f="name"]',r).value.trim(),desc:$('[data-f="desc"]',r).value.trim()};}).filter(function(x){return x.id;});});$$('[data-gkpose]',B).forEach(function(i){GK.poses[i.dataset.gkpose]=i.value.trim()||GK_DEF.poses[i.dataset.gkpose];});};
+    $$('[data-gkadd]',B).forEach(function(b){b.onclick=function(){read();GK[b.dataset.gkadd].push({id:'',name:'',desc:''});gkKit();};});
+    $$('[data-gkdel]',B).forEach(function(b){b.onclick=function(){read();var p=b.dataset.gkdel.split(':');GK[p[0]].splice(+p[1],1);gkKit();};});
+    $('#gksave').onclick=function(){read();var ids={};var dup=['species','outfits','items','pets'].some(function(f){ids={};return GK[f].some(function(x){if(ids[x.id])return true;ids[x.id]=1;});});var sm=$('#gksmsg');if(dup){sm.innerHTML='<span class="gkbad">Có mã bị trùng trong cùng một danh sách.</span>';return;}
+      gkSave().then(function(ok){sm.innerHTML=ok?'<span class="gkok">✓ Đã lưu lên máy chủ</span>':'<span class="gkbad">Chưa lưu được lên máy chủ (cần Worker 5.156), đã lưu tạm trên trình duyệt này.</span>';});};
+    $('#gkexp').onclick=function(){read();var a=document.createElement('a');a.download='ho-so-tao-hinh-tamhsk.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(GK,null,2)],{type:'application/json'}));document.body.appendChild(a);a.click();a.remove();};
+    $('#gkimp').onclick=function(){$('#gkimpf').click();};$('#gkimpf').onchange=function(){var f=this.files[0];if(!f)return;f.text().then(function(t){try{GK=gkFix(JSON.parse(t));gkKit();$('#gksmsg').innerHTML='<span class="gkok">Đã nhập, bấm Lưu hồ sơ để lưu lên máy chủ.</span>';}catch(e){$('#gksmsg').innerHTML='<span class="gkbad">File JSON lỗi.</span>';}});};
+    $('#gkreset').onclick=function(){if(!confirm('Đưa hồ sơ về mẫu gốc? Các mô tả đã sửa sẽ mất (chưa lưu thì vẫn còn trên máy chủ).'))return;GK=gkClone(GK_DEF);gkKit();};}
+  function gkHelp(){$('#gkbody').innerHTML='<div class="gkstep"><h4>Lần đầu</h4><ol class="small"><li>Vào <b>Hồ sơ tạo hình</b>, sửa mô tả phong cách, linh thú, bộ đồ, đồ cầm tay, thú cưng. Bấm <b>Lưu hồ sơ</b>.</li><li>Trên ChatGPT, tạo một <b>Dự án (Project)</b> tên "Tâm HSK tạo hình". Ở tab <b>1 · Tạo lệnh</b>, mở <b>Hướng dẫn cho Dự án ChatGPT</b>, chép và dán vào phần <b>Hướng dẫn (Instructions)</b> của Dự án. Tải lên Dự án ảnh chính diện của Tiểu Long Hổ gốc.</li></ol></div>'+
+    '<div class="gkstep"><h4>Mỗi lần làm món mới</h4><ol class="small"><li>Thêm món đó vào Hồ sơ tạo hình (ví dụ bộ đồ mới), lưu.</li><li>Tab <b>1 · Tạo lệnh</b>: chọn loại và món → chép từng lệnh dán vào ChatGPT (kèm ảnh tham chiếu trang chỉ ra). Hoặc trong Dự án chỉ cần gõ lệnh ngắn như <code>TRANGPHUC haiquan CHO xiaolonghu3</code>.</li><li>Tải ảnh ChatGPT trả về (nút tải xuống trên ảnh).</li><li>Tab <b>2 · Nạp ảnh</b>: chọn đúng loại và món → thả từng bảng vào ô của bảng đó. Trang tự cắt 6 ô, tách nền nếu ChatGPT trả nền trắng, căn khung.</li><li>Xem lưới 17 ảnh. Ô nào lệch thì bấm − + ← → ↑ ↓; ô nào vẽ hỏng thì gõ trong ChatGPT <code>SUA ô 3: ...</code> rồi bấm 📁 ở ô đó để thay bằng ảnh mới.</li><li>Đặt tên, giá, bấm <b>Tải lên Kho nhân vật</b>. Bật ngay là web và app đổi ngay.</li></ol></div>'+
+    '<div class="gkstep"><h4>Mẹo để ChatGPT vẽ đều</h4><ul class="small"><li>Luôn đính kèm ảnh tham chiếu (trang chỉ rõ ở từng bước). Trang phục: đính kèm <b>bảng tham chiếu</b> của linh thú, ChatGPT vẽ lại đúng tư thế nên ảnh mặc đồ khớp khung, đồ cầm tay không bị lệch.</li><li>Một bảng 6 ô cho mỗi lượt vẽ: một linh thú mới tốn 3 lượt, một bộ đồ cho 1 linh thú tốn 3 lượt (thêm 1 lượt nếu vẽ bảng bộ đồ riêng).</li><li>Nếu ChatGPT trả nền trắng hoặc ca rô giả, trang vẫn tự xóa nền được miễn nền là một màu trơn.</li><li>Đổi phong cách cả bộ: chỉ cần sửa ô Phong cách chung, mọi lệnh sau đó đổi theo.</li></ul></div>';}
+
   function charB64(f){return new Promise(function(res){var r=new FileReader();r.onload=function(){res(String(r.result));};r.readAsDataURL(f);});}
   /* ===== 5.107: Trang phục theo bộ — 6 ảnh bộ đồ (6 góc) + 17 ảnh mặc thử cho mỗi linh thú, nạp một lần cả bộ ===== */
   var OF_SHEET=[['front','Trước'],['back','Sau'],['q34l','3/4 trái'],['q34r','3/4 phải'],['sidel','Ngang trái'],['sider','Ngang phải']];
