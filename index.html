@@ -9069,6 +9069,64 @@ details.htall>.txbar{margin:6px 0}
 .htstage.narrow .htdots{margin-left:0;order:9;width:100%;justify-content:center}.htstage.narrow .htn{margin-left:auto}
 @media (prefers-reduced-motion:reduce){.htp.talk,.htp.talk .arR,.htbub{animation:none!important}.htp.talk .mo{animation:none!important;opacity:1}.htp.talk .mc{animation:none!important;opacity:0}}
 /* ux217: không có giao diện */
+/* ux218: thanh điều khiển sân khấu mới */
+.u218pp{position:absolute;z-index:3;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;
+  background:rgba(255,255,255,.9);color:#0d7a63;box-shadow:0 8px 24px rgba(13,122,99,.28),0 0 0 6px rgba(255,255,255,.35);transition:opacity .25s,transform .2s}
+.u218pp svg{width:30px;height:30px;fill:currentColor}
+.u218pp:hover{transform:scale(1.06)}
+.htstage.u218on .u218pp{opacity:0}
+@media (hover:hover){.htstage.u218on .htsc:hover .u218pp{opacity:.45}}
+.u218pp:focus-visible{outline:3px solid #ffd54a;opacity:1!important}
+.htstage.u218 .htbar[hidden]{display:none!important}
+.u218bar{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;justify-content:space-between;padding:10px 12px;background:var(--card,#fff);border-top:1px solid var(--line,#ece3cf)}
+.u218nav{display:flex;align-items:center;gap:8px;flex:1 1 260px;min-width:0}
+.u218ib{width:34px;height:34px;flex:none;border-radius:50%;border:1.5px solid var(--line,#d8e7e1);background:var(--jade-soft,#f4faf7);color:var(--jade,#0d7a63);display:grid;place-items:center;cursor:pointer;transition:transform .15s,background .15s;padding:0}
+.u218ib svg{width:18px;height:18px}.u218ib:hover:not(:disabled){transform:translateY(-2px);background:var(--jade-soft,#e6f4ef);filter:brightness(.97)}.u218ib:disabled{opacity:.35;cursor:default}
+.u218prog{flex:1;min-width:0;display:flex;align-items:center;gap:10px}
+.u218prog .htdots{flex:1;display:flex;gap:4px;margin:0;width:auto;order:0}
+.u218prog .htdots i{flex:1;height:6px;width:auto;border-radius:3px;background:var(--line,#e4ddcd);transform:none!important}
+.u218prog .htdots i.done{background:#9cc9bb}.u218prog .htdots i.on{background:var(--jade,#0d7a63)}
+.u218prog .htn{flex:none;min-width:0;margin:0;font-size:12.5px;font-weight:700;color:var(--muted,#6b6458)}
+.u218opt{display:flex;align-items:center;gap:6px;flex:none;margin-left:auto}
+.u218chip{height:30px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line,#d8e7e1);background:var(--card,#fff);color:var(--muted,#6b6458);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.u218chip[aria-pressed="true"]{background:var(--jade,#0d7a63);border-color:var(--jade,#0d7a63);color:var(--card,#fff)}
+.u218sw{position:relative;display:flex;align-items:center;gap:7px;margin-left:6px;padding-left:12px;border-left:1px solid var(--line,#ece3cf);font-size:12.5px;font-weight:700;color:var(--ink,#3d3a33);cursor:pointer;user-select:none}
+.u218sw input{position:absolute;opacity:0;width:1px;height:1px}
+.u218sw i{position:relative;width:36px;height:20px;border-radius:10px;background:var(--line,#d9d2c2);transition:background .2s}
+.u218sw i::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.u218sw input:checked+i{background:var(--jade,#0d7a63)}.u218sw input:checked+i::after{transform:translateX(16px)}
+.u218sw input:focus-visible+i{outline:3px solid #ffd54a;outline-offset:2px}
+/* khối lời thoại đầy đủ: nút gọn kiểu chip */
+.htall .txbar .btn,.htall .cbar .btn{height:30px;padding:0 12px;border-radius:999px;font-size:12.5px;font-weight:700;border:1.5px solid var(--line,#d8e7e1);background:var(--card,#fff);color:var(--ink,#3d3a33);box-shadow:none}
+.htall .txbar .btn.pri,.htall .cbar .btn.pri{background:var(--jade,#0d7a63);border-color:var(--jade,#0d7a63);color:var(--card,#fff)}
+.htall .txbar #tb{display:none!important}
+@media (max-width:560px){.u218bar{padding:8px 10px}.u218nav{flex-basis:100%}.u218opt{margin-left:0;width:100%}.u218sw{margin-left:auto}.u218pp{width:56px;height:56px;margin:-28px 0 0 -28px}.u218pp svg{width:24px;height:24px}}
+@media (prefers-reduced-motion:reduce){.u218pp,.u218ib,.u218sw i,.u218sw i::after{transition:none}}
+.htstage.narrow .u218prog .htdots{order:0;width:auto;justify-content:flex-start}.htstage.narrow .u218prog .htn{order:1;margin-left:0}
+/* ux219: không có giao diện */
+/* ux220: sửa đè hình */
+/* 1. dải thoại Tiểu Long Hổ nằm trong trang */
+.u220say{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:8px 8px 8px 10px;border-radius:16px;background:var(--card,#fff);border:1.5px solid var(--amber,#f2b51c);color:var(--ink,#2a2a2a);font-size:14px;font-weight:600;line-height:1.4;
+  box-shadow:0 8px 20px -14px rgba(0,0,0,.4);max-height:0;opacity:0;overflow:hidden;transform:translateY(-4px);transition:max-height .3s,opacity .25s,transform .25s,margin .3s,padding .3s}
+.u220say.on{max-height:120px;opacity:1;transform:none}
+.u220say:not(.on){margin:0;padding-top:0;padding-bottom:0;border-width:0}
+.u220say img{flex:none;object-fit:contain}
+.u220say span{flex:1;min-width:0}
+.u220say button{flex:none;width:28px;height:28px;border-radius:50%;border:0;background:transparent;color:var(--muted,#777);font-size:14px;cursor:pointer}
+/* 2. thông báo nhỏ dưới đầu trang trong bài học / trò chơi */
+.gtoast.u220top{top:var(--u220t,72px)!important;bottom:auto!important;transform:translate(-50%,-12px)}
+.gtoast.u220top.on{transform:translate(-50%,0)}
+/* 3. nút ⛶ trong hàng Câu x/10 */
+html.u220q:not(.msopen) #viewtools{display:none!important}
+.qbar{align-items:center}
+.u220fs{width:30px;height:30px;flex:none;margin-left:auto;margin-right:10px;border-radius:9px;border:1.5px solid var(--line,#e2dccd);background:var(--card,#fff);color:var(--jade,#0d7a63);display:grid;place-items:center;padding:0;cursor:pointer}
+.u220fs svg{width:16px;height:16px}
+.u220fs:focus-visible{outline:3px solid #ffd54a}
+/* 4. nút Menu nổi (máy tính) */
+html:not(.tabbar):not(.fs) #viewtools.u187{transition:opacity .2s,translate .2s}
+html.u220hide:not(.tabbar):not(.fs) #viewtools.u187:not(.open){opacity:0!important;translate:0 16px;pointer-events:none}
+html:not(.tabbar):not(.fs) main#app.wrap{padding-bottom:96px!important}
+@media (prefers-reduced-motion:reduce){.u220say,html:not(.tabbar):not(.fs) #viewtools.u187{transition:none}}
 </style>
 </head><body>
 
@@ -9094,12 +9152,12 @@ details.htall>.txbar{margin:6px 0}
 
 <script>
 window.HSK_SITE=1;window.HSK_READY={"1": 1, "2": 1, "3": 1, "4": 1};
-(function(){var L=2;try{var q=new URLSearchParams(location.search).get('lv');if(q){if(window.HSK_READY[+q])localStorage.setItem('hsk-level',q);history.replaceState(null,'',location.pathname+location.hash);}}catch(e){}try{L=+localStorage.getItem('hsk-level')||2}catch(e){}if(!window.HSK_READY[L])L=2;window.HSK_LEVEL=L;window.HSK_READY30={"1": 1, "2": 1, "3": 1};var LIVE30=Date.now()>=1796058000000;try{if(localStorage.getItem('hsk-pre30')==='1')LIVE30=true;}catch(e){}window.HSK_LIVE30=LIVE30;var CU='';try{CU=localStorage.getItem('hsk-cur')||'';if(!CU&&LIVE30){var fresh=!localStorage.getItem('hsk-onb');for(var i=1;i<=6&&fresh;i++)if(localStorage.getItem('hsk'+i+'-progress-v1'))fresh=false;if(fresh){CU='30';localStorage.setItem('hsk-cur','30');if(!localStorage.getItem('hsk-level')&&window.HSK_READY30[1]){L=1;window.HSK_LEVEL=1;localStorage.setItem('hsk-level','1');}}}}catch(e){}window.HSK_CUR=(LIVE30&&CU==='30'&&window.HSK_READY30[L])?'30':'';var P=(window.HSK_CUR?'n':'hsk')+L;try{var sw=JSON.parse(sessionStorage.getItem('hsk-sw')||'null');if(sw&&Date.now()-sw.t<20000){document.write('<div id="u150ov" class="u150ov" role="status"><div class="u150in"><div class="u150lv">HSK<b>'+L+'</b></div><div class="u150dots" aria-hidden="true"><i></i><i></i><i></i></div><p>Đang chuyển khóa học…</p><small>Nguyên bảo, chuỗi ngày, năng lượng và đồ của bạn được giữ nguyên</small></div></div>');setTimeout(function(){var o=document.getElementById('u150ov');if(o)o.remove();},12000);}}catch(e){}window.HSK_PACK_VER='5e9975e7';
-document.write('<script src="packs/'+P+'.js?v=5e9975e7"><\/script>');
+(function(){var L=2;try{var q=new URLSearchParams(location.search).get('lv');if(q){if(window.HSK_READY[+q])localStorage.setItem('hsk-level',q);history.replaceState(null,'',location.pathname+location.hash);}}catch(e){}try{L=+localStorage.getItem('hsk-level')||2}catch(e){}if(!window.HSK_READY[L])L=2;window.HSK_LEVEL=L;window.HSK_READY30={"1": 1, "2": 1, "3": 1};var LIVE30=Date.now()>=1796058000000;try{if(localStorage.getItem('hsk-pre30')==='1')LIVE30=true;}catch(e){}window.HSK_LIVE30=LIVE30;var CU='';try{CU=localStorage.getItem('hsk-cur')||'';if(!CU&&LIVE30){var fresh=!localStorage.getItem('hsk-onb');for(var i=1;i<=6&&fresh;i++)if(localStorage.getItem('hsk'+i+'-progress-v1'))fresh=false;if(fresh){CU='30';localStorage.setItem('hsk-cur','30');if(!localStorage.getItem('hsk-level')&&window.HSK_READY30[1]){L=1;window.HSK_LEVEL=1;localStorage.setItem('hsk-level','1');}}}}catch(e){}window.HSK_CUR=(LIVE30&&CU==='30'&&window.HSK_READY30[L])?'30':'';var P=(window.HSK_CUR?'n':'hsk')+L;try{var sw=JSON.parse(sessionStorage.getItem('hsk-sw')||'null');if(sw&&Date.now()-sw.t<20000){document.write('<div id="u150ov" class="u150ov" role="status"><div class="u150in"><div class="u150lv">HSK<b>'+L+'</b></div><div class="u150dots" aria-hidden="true"><i></i><i></i><i></i></div><p>Đang chuyển khóa học…</p><small>Nguyên bảo, chuỗi ngày, năng lượng và đồ của bạn được giữ nguyên</small></div></div>');setTimeout(function(){var o=document.getElementById('u150ov');if(o)o.remove();},12000);}}catch(e){}window.HSK_PACK_VER='13d28cc4';
+document.write('<script src="packs/'+P+'.js?v=13d28cc4"><\/script>');
 window.STROKES={};window.HSK_PACKS={};
 var A=function(src,name){var s=document.createElement('script');s.src=src;s.async=true;s.onload=function(){window.HSK_PACKS[name]=1;window.dispatchEvent(new CustomEvent('hsk-pack',{detail:name}));};document.head.appendChild(s);};
 var F=document.createElement('link');F.rel='stylesheet';F.href='https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;700&display=swap';
-document.addEventListener('DOMContentLoaded',function(){document.head.appendChild(F);setTimeout(function(){A('lib/pinyin-pro.js','pinyin');A('packs/'+P+'-strokes.js?v=5e9975e7','strokes-file');A('packs/dict.js?v=5e9975e7','dict');},0);});
+document.addEventListener('DOMContentLoaded',function(){document.head.appendChild(F);setTimeout(function(){A('lib/pinyin-pro.js','pinyin');A('packs/'+P+'-strokes.js?v=13d28cc4','strokes-file');A('packs/dict.js?v=13d28cc4','dict');},0);});
 if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});})();
 </script>
 <script>
@@ -31547,6 +31605,7 @@ if(window.__T)window.__u200={fwxDress,fwxRad,fwxSheet,fwxSkinDlg,fwxSkinGet,FWX_
 const U201_VER='5.155';
 /* nhật ký cập nhật lớn — mục mới nhất ở đầu */
 const U201_UPD=[
+  ['5.161','01/12/2026','Hội thoại tự phát, pinyin chuẩn hơn',['Mở bài khóa là tự đọc cả đoạn; nút phát/tạm dừng ở giữa tranh, công tắc Tự phát để tắt nếu muốn.','Thanh điều khiển hội thoại gọn hơn: tiến độ từng câu, nút Pinyin và Nghĩa.','Pinyin trong câu đúng hơn: thanh nhẹ (谢谢 xiè xie), chữ nhiều âm (还是, 重要), trợ từ 得/地, âm cuốn lưỡi (哪儿 nǎr).','Nút toàn màn hình nằm gọn trong hàng "Câu 1/10", không che đáp án; lời nhắc của Tiểu Long Hổ và thông báo không còn đè lên nội dung.']],
   ['5.160','01/12/2026','Hội thoại sân khấu, 4 bài khóa mỗi bài',['Giáo trình chuẩn HSK 3.0: bài khóa thành sân khấu có tranh vẽ riêng từng đoạn, nhân vật cử động khi nói, bóng thoại có chữ Hán, pinyin và nghĩa (bật tắt được), thẻ Từ mới ngay trong tranh.','HSK1, HSK2, HSK3 (chuẩn 3.0): mỗi bài có đủ 4 bài khóa, giọng đọc thu sẵn cho từng nhân vật.','Sửa lỗi học không tăng XP trên Kim Bảng sau khi đổi máy hoặc cài lại app.']],
   ['5.159','30/11/2026','Trang Đăng nhập mới',['Bấm "Đăng nhập" ở bất kỳ đâu sẽ mở thẳng trang Đăng nhập, không còn phải tìm trong Cài đặt. Đăng nhập xong tự quay lại đúng chỗ đang xem.','Chọn mua Gói Pro khi chưa đăng nhập: app dẫn tới trang "Đăng nhập để mua Gói Pro", đăng nhập xong mở ngay bước thanh toán.','iPhone: mục Gói Pro trong tab Tôi luôn hiện.']],
   ['5.158','30/11/2026','Gợi ý trong bài học',['Nút bóng đèn Gợi ý ở Luyện tập và Ngữ pháp: loại bớt đáp án sai và cho thêm manh mối. Mỗi ngày 3 lượt (10, 20, 40 Nguyên bảo); Gói Pro 6 lượt, 3 lượt đầu miễn phí.','Điểm sang trọng đổi tên thành Điểm sành điệu.']],
@@ -33509,6 +33568,125 @@ if(typeof syShop==='function'){const base=syShop;syShop=function(sv,lv){const r=
 if(typeof rankSync==='function'){rankSync=async function(force){if(!gOnline())return;if(!force&&Date.now()-RK.syncAt<90000)return;RK.syncAt=Date.now();
   try{const r=await frApi('POST','/v1/rank/sync',{xp:PXP(),ls:lessonsTotal()});if(r&&r.xp)u217Adopt(r.xp);}catch(e){}};}
 if(window.__T)window.__u217={adopt:u217Adopt,syShop:(a,b)=>syShop(a,b)};
+
+/* ===== 5.161 (chủ app duyệt 01/12) Sân khấu hội thoại: tự phát khi mở, nút play/pause giữa tranh, thanh điều khiển mới =====
+   Bọc htStageUI (ux216): giữ nút cũ (ẩn) làm bộ máy, giao diện mới bấm hộ nút cũ.
+   - Nút tròn giữa tranh: dừng → hiện rõ; đang phát → ẩn (chạm vào giữa tranh vẫn tạm dừng được, rê chuột hiện mờ).
+   - Công tắc "Tự phát" (lưu hsk-htopt.auto, mặc định bật): mở bài khóa / đổi tab bài khóa là tự đọc cả đoạn.
+   - Thanh: [‹] tiến độ từng câu [›]  ·  chip Pinyin, Nghĩa  ·  công tắc Tự phát ở góc phải. */
+const U218_T={auto:'Tự phát',play:'Phát hội thoại',pause:'Tạm dừng',prev:'Câu trước',next:'Câu sau',again:'Nghe lại từ đầu'};
+const U218_I={play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>',
+  pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.4"/><rect x="13.5" y="5" width="4" height="14" rx="1.4"/></svg>',
+  prev:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  next:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  again:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.1-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M5 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+if(typeof htStageUI==='function'){const base=htStageUI;htStageUI=function(host,cfg){const r=base.apply(this,arguments);try{u218Wrap(r,cfg);}catch(e){}return r;};}
+function u218Wrap(r,cfg){const st=r.el,sc=st.querySelector('.htsc'),bar=st.querySelector('.htbar');if(!sc||!bar)return;st.classList.add('u218');
+  const old=k=>st.querySelector('[data-ha="'+k+'"]'),oAuto=old('auto'),oPrev=old('prev'),oNext=old('next');
+  const isPlay=()=>!!oAuto&&oAuto.textContent===HT_UI.pause;
+  /* nút giữa tranh */
+  const pp=document.createElement('button');pp.type='button';pp.className='u218pp';sc.appendChild(pp);
+  pp.onclick=e=>{e.stopPropagation();oAuto.click();};
+  /* thanh mới */
+  const opt=htOpt();if(opt.auto==null)opt.auto=1;
+  const nb=document.createElement('div');nb.className='u218bar';
+  nb.innerHTML=`<div class="u218nav"><button type="button" class="u218ib" data-u="prev" aria-label="${U218_T.prev}">${U218_I.prev}</button><div class="u218prog"></div><button type="button" class="u218ib" data-u="next" aria-label="${U218_T.next}">${U218_I.next}</button></div>`+
+    `<div class="u218opt"><button type="button" class="u218chip" data-u="py">Pinyin</button><button type="button" class="u218chip" data-u="vi">Nghĩa</button>`+
+    `<label class="u218sw"><span>${U218_T.auto}</span><input type="checkbox" ${opt.auto?'checked':''}><i aria-hidden="true"></i></label></div>`;
+  bar.after(nb);bar.hidden=true;
+  const prog=nb.querySelector('.u218prog'),dots=bar.querySelector('.htdots'),num=bar.querySelector('.htn');if(dots)prog.appendChild(dots);if(num)prog.appendChild(num);
+  nb.querySelector('[data-u=prev]').onclick=()=>oPrev.click();nb.querySelector('[data-u=next]').onclick=()=>oNext.click();
+  nb.querySelectorAll('.u218chip').forEach(b=>{const cb=bar.querySelector('[data-o="'+b.dataset.u+'"]');const s=()=>b.setAttribute('aria-pressed',cb&&cb.checked?'true':'false');s();
+    b.onclick=()=>{if(!cb)return;cb.checked=!cb.checked;cb.dispatchEvent(new Event('change'));s();};});
+  const sw=nb.querySelector('.u218sw input');sw.onchange=()=>{const o=htOpt();o.auto=sw.checked?1:0;htOptSet(o);};
+  /* đồng bộ trạng thái */
+  const sync=()=>{const p=isPlay();st.classList.toggle('u218on',p);pp.innerHTML=p?U218_I.pause:U218_I.play;pp.setAttribute('aria-label',p?U218_T.pause:U218_T.play);
+    const nx=nb.querySelector('[data-u=next]'),end=oNext.textContent===HT_UI.again;nx.innerHTML=end?U218_I.again:U218_I.next;nx.setAttribute('aria-label',end?U218_T.again:U218_T.next);
+    nb.querySelector('[data-u=prev]').disabled=oPrev.disabled;};
+  const mo=new MutationObserver(sync);mo.observe(oAuto,{childList:true,characterData:true,subtree:true});mo.observe(oNext,{childList:true,characterData:true,subtree:true});mo.observe(oPrev,{attributes:true});sync();
+  /* tự phát khi mở */
+  if(opt.auto)setTimeout(()=>{if(st.isConnected&&!isPlay()&&htOpt().auto!==0)oAuto.click();},450);}
+if(window.__T)window.__u218={wrap:u218Wrap};
+/* nút "Che/Hiện vai B" (chủ app bỏ 01/12) hiện lại khi khung lời thoại vẽ lại mà sân khấu không đổi (htStage thoát sớm) → gỡ mỗi lần; CSS ẩn thêm cho lúc chỉ thanh nút vẽ lại */
+if(typeof htStage==='function'){const b2=htStage;htStage=function(el,l){const r=b2.apply(this,arguments);try{const tb=el.querySelector('.htall #tb, .txpanel #tb');if(tb&&el.querySelector('.htstage'))tb.remove();}catch(e){}return r;};}
+
+/* ===== 5.161 Sửa pinyin hiển thị (sentPy) — soát 01/12 =====
+   pinyin-pro đọc sai một số chữ đa âm và thanh nhẹ trong câu: 还是 "huán shì", 重要 "chóng yào", 谢谢 "xiè xiè", 饺子 "jiǎo zǐ",
+   trợ từ 得/地 thành "dé/dì", 儿化 tách "nǎ ér". Sửa:
+   1) customPinyin với từ điển của app (mọi từ ≥2 chữ trong các gói bài, tạo bằng tools/hsk30/mk_pydict.js → tools/ux219_dict.json);
+   2) quy tắc 得 (de / dé / děi), 地 (de sau trạng ngữ), 儿化 ghép "r";
+   3) một số chữ lẻ hay sai: 教 (dạy) jiāo, 更 gèng. */
+const U219_D={"你们":"nǐ men","对不起":"duì bu qǐ","没关系":"méi guān xi","谢谢":"xiè xie","不客气":"bú kè qi","再见":"zài jiàn","什么":"shén me","名字":"míng zi","老师":"lǎo shī","学生":"xué sheng","中国":"zhōng guó","美国":"měi guó","汉语":"hàn yǔ","同学":"tóng xué","朋友":"péng you","今年":"jīn nián","妈妈":"mā ma","好吃":"hǎo chī","汉字":"hàn zì","怎么":"zěn me","今天":"jīn tiān","星期":"xīng qī","昨天":"zuó tiān","明天":"míng tiān","学校":"xué xiào","米饭":"mǐ fàn","下午":"xià wǔ","商店":"shāng diàn","杯子":"bēi zi","多少":"duō shao","椅子":"yǐ zi","下面":"xià miàn","工作":"gōng zuò","儿子":"ér zi","医院":"yī yuàn","医生":"yī shēng","爸爸":"bà ba","桌子":"zhuō zi","电脑":"diàn nǎo","前面":"qián miàn","后面":"hòu miàn","没有":"méi yǒu","现在":"xiàn zài","中午":"zhōng wǔ","吃饭":"chī fàn","时候":"shí hou","我们":"wǒ men","电影":"diàn yǐng","北京":"běi jīng","天气":"tiān qì","怎么样":"zěn me yàng","下雨":"xià yǔ","小姐":"xiǎo jiě","身体":"shēn tǐ","水果":"shuǐ guǒ","学习":"xué xí","上午":"shàng wǔ","睡觉":"shuì jiào","电视":"diàn shì","喜欢":"xǐ huan","打电话":"dǎ diàn huà","东西":"dōng xi","苹果":"píng guǒ","看见":"kàn jiàn","先生":"xiān sheng","回来":"huí lai","分钟":"fēn zhōng","衣服":"yī fu","漂亮":"piào liang","不少":"bù shǎo","这些":"zhè xiē","认识":"rèn shi","大学":"dà xué","饭店":"fàn diàn","出租车":"chū zū chē","一起":"yì qǐ","高兴":"gāo xìng","飞机":"fēi jī","旅游":"lǚ yóu","觉得":"jué de","为什么":"wèi shén me","运动":"yùn dòng","踢足球":"tī zú qiú","眼睛":"yǎn jing","生病":"shēng bìng","早上":"zǎo shang","跑步":"pǎo bù","起床":"qǐ chuáng","出院":"chū yuàn","知道":"zhī dào","休息":"xiū xi","时间":"shí jiān","手表":"shǒu biǎo","报纸":"bào zhǐ","一下":"yí xià","牛奶":"niú nǎi","房间":"fáng jiān","丈夫":"zhàng fu","旁边":"páng biān","粉色":"fěn sè","颜色":"yán sè","左边":"zuǒ bian","红色":"hóng sè","生日":"shēng rì","快乐":"kuài lè","晚上":"wǎn shang","非常":"fēi cháng","开始":"kāi shǐ","已经":"yǐ jīng","介绍":"jiè shào","外面":"wài mian","准备":"zhǔn bèi","可以":"kě yǐ","不错":"bú cuò","考试":"kǎo shì","咖啡":"kā fēi","以后":"yǐ hòu","自行车":"zì xíng chē","羊肉":"yáng ròu","面条":"miàn tiáo","打篮球":"dǎ lán qiú","因为":"yīn wèi","所以":"suǒ yǐ","游泳":"yóu yǒng","经常":"jīng cháng","公斤":"gōng jīn","姐姐":"jiě jie","教室":"jiào shì","机场":"jī chǎng","公司":"gōng sī","公共汽车":"gōng gòng qì chē","小时":"xiǎo shí","告诉":"gào su","事情":"shì qing","服务员":"fú wù yuán","跳舞":"tiào wǔ","第一":"dì yī","希望":"xī wàng","问题":"wèn tí","欢迎":"huān yíng","上班":"shàng bān","帮助":"bāng zhù","哥哥":"gē ge","鸡蛋":"jī dàn","西瓜":"xī guā","正在":"zhèng zài","手机":"shǒu jī","唱歌":"chàng gē","孩子":"hái zi","右边":"yòu bian","便宜":"pián yi","说话":"shuō huà","可能":"kě néng","去年":"qù nián","妻子":"qī zi","弟弟":"dì di","铅笔":"qiān bǐ","宾馆":"bīn guǎn","一直":"yì zhí","路口":"lù kǒu","意思":"yì si","但是":"dàn shì","虽然":"suī rán","新年":"xīn nián","火车站":"huǒ chē zhàn","大家":"dà jiā","妹妹":"mèi mei","你好":"nǐ hǎo","没事":"méi shì","请问":"qǐng wèn","法国":"fǎ guó","女朋友":"nǚ péng you","泰国":"tài guó","中文":"zhōng wén","做饭":"zuò fàn","饺子":"jiǎo zi","好看":"hǎo kàn","星期天":"xīng qī tiān","下班":"xià bān","星期日":"xīng qī rì","一些":"yì xiē","超市":"chāo shì","包子":"bāo zi","电话":"diàn huà","那边":"nà biān","晚饭":"wǎn fàn","电影院":"diàn yǐng yuàn","上课":"shàng kè","下课":"xià kè","病人":"bìng rén","书店":"shū diàn","午饭":"wǔ fàn","那个":"nà ge","好听":"hǎo tīng","外边":"wài bian","前边":"qián bian","白天":"bái tiān","读书":"dú shū","那些":"nà xiē","售货员":"shòu huò yuán","这边":"zhè biān","大学生":"dà xué shēng","哪里":"nǎ lǐ","开车":"kāi chē","那里":"nà lǐ","小朋友":"xiǎo péng yǒu","看病":"kàn bìng","这里":"zhè lǐ","女士":"nǚ shì","面包":"miàn bāo","这个":"zhè ge","一半":"yí bàn","早饭":"zǎo fàn","不要":"bú yào","听见":"tīng jiàn","火车":"huǒ chē","明年":"míng nián","哪些":"nǎ xiē","上学":"shàng xué","他们":"tā men","它们":"tā men","她们":"tā men","小学":"xiǎo xué","小学生":"xiǎo xué shēng","有的":"yǒu de","有些":"yǒu xiē","中学":"zhōng xué","中学生":"zhōng xué shēng","家人":"jiā rén","哪个":"nǎ ge","男朋友":"nán péng you","不好意思":"bù hǎo yì si","北京烤鸭":"běi jīng kǎo yā","帮忙":"bāng máng","有时":"yǒu shí","北京大学":"běi jīng dà xué","公交车":"gōng jiāo chē","还是":"hái shi","打车":"dǎ chē","过来":"guò lái","外国":"wài guó","车站":"chē zhàn","网上":"wǎng shang","出去":"chū qù","回去":"huí qù","这么":"zhè me","自己":"zì jǐ","裤子":"kù zi","进去":"jìn qù","绿色":"lǜ sè","商场":"shāng chǎng","书包":"shū bāo","黑色":"hēi sè","过去":"guò qù","进来":"jìn lái","爷爷":"yé ye","奶奶":"nǎi nai","礼物":"lǐ wù","下来":"xià lái","上去":"shàng qù","奶茶":"nǎi chá","下去":"xià qù","酒店":"jiǔ diàn","上来":"shàng lái","画笔":"huà bǐ","蛋糕":"dàn gāo","打开":"dǎ kāi","舒服":"shū fu","篮球":"lán qiú","足球":"zú qiú","记得":"jì de","饭馆":"fàn guǎn","有意思":"yǒu yì si","走路":"zǒu lù","门口":"mén kǒu","那么":"nà me","个子":"gè zi","这样":"zhè yàng","快要":"kuài yào","本子":"běn zi","开学":"kāi xué","路上":"lù shang","药店":"yào diàn","小时候":"xiǎo shí hou","从小":"cóng xiǎo","地铁":"dì tiě","洗手间":"xǐ shǒu jiān","里面":"lǐ miàn","上面":"shàng miàn","上网":"shàng wǎng","那样":"nà yàng","过年":"guò nián","没意思":"méi yì si","房子":"fáng zi","颐和园":"yí hé yuán","门票":"mén piào","好像":"hǎo xiàng","机票":"jī piào","出门":"chū mén","高中":"gāo zhōng","出国":"chū guó","姓名":"xìng míng","中间":"zhōng jiān","头发":"tóu fa","年轻":"nián qīng","身高":"shēn gāo","以为":"yǐ wéi","照片":"zhào piàn","着急":"zháo jí","行李":"xíng li","不见":"bú jiàn","箱子":"xiāng zi","护照":"hù zhào","号码":"hào mǎ","重要":"zhòng yào","发现":"fā xiàn","服务台":"fú wù tái","应该":"yīng gāi","菜单":"cài dān","客气":"kè qi","饮料":"yǐn liào","服务":"fú wù","好久":"hǎo jiǔ","方便":"fāng biàn","方便面":"fāng biàn miàn","外卖":"wài mài","简单":"jiǎn dān","筷子":"kuài zi","勺子":"sháo zi","马上":"mǎ shàng","不用":"bú yòng","热情":"rè qíng","小区":"xiǎo qū","环境":"huán jìng","冰箱":"bīng xiāng","空调":"kōng tiáo","洗衣机":"xǐ yī jī","听说":"tīng shuō","银行":"yín háng","信用卡":"xìn yòng kǎ","咱们":"zán men","卫生间":"wèi shēng jiān","打扫":"dǎ sǎo","搬家":"bān jiā","初中":"chū zhōng","花园":"huā yuán","需要":"xū yào","晚点":"wǎn diǎn","草原":"cǎo yuán","特别":"tè bié","司机":"sī jī","别的":"bié de","一样":"yí yàng","月亮":"yuè liang","假期":"jià qī","一定":"yí dìng","除了":"chú le","以外":"yǐ wài","相机":"xiàng jī","满意":"mǎn yì","干净":"gān jìng","起飞":"qǐ fēi","主意":"zhǔ yi","终于":"zhōng yú","太阳":"tài yáng","拍照":"pāi zhào","哈哈":"hā hā","水平":"shuǐ píng","感兴趣":"gǎn xìng qù","兴趣":"xìng qù","音乐":"yīn yuè","总是":"zǒng shì","照相":"zhào xiàng","锻炼":"duàn liàn","邮件":"yóu jiàn","比较":"bǐ jiào","大衣":"dà yī","结束":"jié shù","难过":"nán guò","难看":"nán kàn","收到":"shōu dào","北京南站":"běi jīng nán zhàn","红绿灯":"hóng lǜ dēng","如果":"rú guǒ","迟到":"chí dào","充电宝":"chōng diàn bǎo","耳机":"ěr jī","高铁":"gāo tiě","安静":"ān jìng","以前":"yǐ qián","小心":"xiǎo xīn","必须":"bì xū","常用":"cháng yòng","打算":"dǎ suàn","电梯":"diàn tī","放假":"fàng jià","分开":"fēn kāi","后来":"hòu lái","检查":"jiǎn chá","检票":"jiǎn piào","沙发":"shā fā","选择":"xuǎn zé","短裤":"duǎn kù","大小":"dà xiǎo","合适":"hé shì","黄色":"huáng sè","裙子":"qún zi","不但":"bú dàn","而且":"ér qiě","决定":"jué dìng","一共":"yí gòng","新鲜":"xīn xiān","香蕉":"xiāng jiāo","结婚":"jié hūn","开机":"kāi jī","住院":"zhù yuàn","突然":"tū rán","发烧":"fā shāo","耳朵":"ěr duo","感冒":"gǎn mào","关心":"guān xīn","最近":"zuì jìn","担心":"dān xīn","健康":"jiàn kāng","羽毛球":"yǔ máo qiú","差不多":"chà bu duō","方法":"fāng fǎ","习惯":"xí guàn","开心":"kāi xīn","其他":"qí tā","体育馆":"tǐ yù guǎn","心里":"xīn lǐ","注意":"zhù yì","运动会":"yùn dòng huì","参加":"cān jiā","网球":"wǎng qiú","比赛":"bǐ sài","为了":"wèi le","球场":"qiú chǎng","练习":"liàn xí","紧张":"jǐn zhāng","主要":"zhǔ yào","得分":"dé fēn","奥运会":"ào yùn huì","运动员":"yùn dòng yuán","成绩":"chéng jì","几乎":"jī hū","刘长春":"liú cháng chūn","受到":"shòu dào","影响":"yǐng xiǎng","体育":"tǐ yù","世界":"shì jiè","得到":"dé dào","好多":"hǎo duō","男生":"nán shēng","啤酒":"pí jiǔ","校园":"xiào yuán","只是":"zhǐ shì","历史":"lì shǐ","当然":"dāng rán","明白":"míng bai","数学":"shù xué","作业":"zuò yè","黑板":"hēi bǎn","句子":"jù zi","笔记":"bǐ jì","对话":"duì huà","复习":"fù xí","认真":"rèn zhēn","外语":"wài yǔ","提高":"tí gāo","努力":"nǔ lì","办公室":"bàn gōng shì","后年":"hòu nián","年级":"nián jí","清楚":"qīng chu","要求":"yāo qiú","一般":"yì bān","遇到":"yù dào","会议":"huì yì","地点":"dì diǎn","或者":"huò zhě","同事":"tóng shì","看来":"kàn lái","办法":"bàn fǎ","解决":"jiě jué","机会":"jī huì","经理":"jīng lǐ","后天":"hòu tiān","城市":"chéng shì","老张":"lǎo zhāng","愿意":"yuàn yì","开会":"kāi huì","声音":"shēng yīn","休假":"xiū jià","邮箱":"yóu xiāng","笔记本":"bǐ jì běn","别人":"bié rén","离开":"lí kāi","请假":"qǐng jià","生活":"shēng huó","只能":"zhǐ néng","刚才":"gāng cái","季节":"jì jié","新闻":"xīn wén","雨衣":"yǔ yī","关注":"guān zhù","公园":"gōng yuán","四季":"sì jì","变化":"biàn huà","秋天":"qiū tiān","凉快":"liáng kuai","叶子":"yè zi","变成":"biàn chéng","春天":"chūn tiān","夏天":"xià tiān","冬天":"dōng tiān","工作日":"gōng zuò rì","常常":"cháng cháng","地方":"dì fang","开花":"kāi huā","邻居":"lín jū","来自":"lái zì","英国":"yīng guó","画家":"huà jiā","夫妻":"fū qī","的话":"de huà","做客":"zuò kè","北方":"běi fāng","南方":"nán fāng","请客":"qǐng kè","放心":"fàng xīn","一边":"yì biān","做法":"zuò fǎ","盘子":"pán zi","感到":"gǎn dào","东方":"dōng fāng","文化":"wén huà","不同":"bù tóng","地图":"dì tú","客人":"kè rén","晚会":"wǎn huì","直到":"zhí dào","故事":"gù shi","电子书":"diàn zǐ shū","然后":"rán hòu","网站":"wǎng zhàn","图书馆":"tú shū guǎn","视频":"shì pín","节目":"jié mù","校长":"xiào zhǎng","面前":"miàn qián","表演":"biǎo yǎn","女生":"nǚ shēng","最好":"zuì hǎo","相信":"xiāng xìn","班级":"bān jí","词典":"cí diǎn","留学生":"liú xué shēng","名人":"míng rén","忘记":"wàng jì","怎么办":"zěn me bàn","最后":"zuì hòu","根据":"gēn jù","附近":"fù jìn","有名":"yǒu míng","景点":"jǐng diǎn","游戏":"yóu xì","南京":"nán jīng","以上":"yǐ shàng","游客":"yóu kè","平时":"píng shí","外地":"wài dì","了解":"liǎo jiě","黄河":"huáng hé","关系":"guān xì","经过":"jīng guò","草地":"cǎo dì","放学":"fàng xué","可是":"kě shì","老人":"lǎo rén","马路":"mǎ lù","西北":"xī běi","遇见":"yù jiàn","大熊猫":"dà xióng māo","竹子":"zhú zi","可爱":"kě ài","关于":"guān yú","其实":"qí shí","野生":"yě shēng","国宝":"guó bǎo","喜爱":"xǐ ài","奇怪":"qí guài","照顾":"zhào gù","周末":"zhōu mò","动物":"dòng wù","动物园":"dòng wù yuán","半天":"bàn tiān","大人":"dà ren","认得":"rèn de","身边":"shēn biān","难题":"nán tí","聪明":"cōng míng","认为":"rèn wéi","只有":"zhǐ yǒu","继续":"jì xù","生气":"shēng qì","国家":"guó jiā","留学":"liú xué","害怕":"hài pà","有用":"yǒu yòng","容易":"róng yì","同意":"tóng yì","真正":"zhēn zhèng","比如":"bǐ rú","常见":"cháng jiàn","到处":"dào chù","方向":"fāng xiàng","关机":"guān jī","回答":"huí dá","楼梯":"lóu tī","前天":"qián tiān","屋子":"wū zi","有关":"yǒu guān","阿姨":"ā yí","只要":"zhǐ yào","大概":"dà gài","春节":"chūn jié","节日":"jié rì","过节":"guò jié","见面":"jiàn miàn","刚刚":"gāng gāng","叔叔":"shū shu","出发":"chū fā","出生":"chū shēng","学期":"xué qī","毕业":"bì yè","目标":"mù biāo","坚持":"jiān chí","懂得":"dǒng de","不久":"bù jiǔ","发生":"fā shēng","发展":"fā zhǎn","矿泉水":"kuàng quán shuǐ","联欢":"lián huān","完成":"wán chéng","怎样":"zěn yàng"};
+const U219_ER_NOT='女婴幼孤健男胎宠';const U219_ER_NEXT='子童科歌女孙媳';
+const U219_DI_ADJ=['高兴','认真','努力','快乐','安静','热情','仔细','大声','小声','开心','轻轻','慢慢','好好','简单','清楚','积极','主动','生气','着急','满意','不停','慢','快','静静','高高兴兴','快快乐乐','开开心心','认认真真','一','偷偷','悄悄','渐渐','慢慢儿','好好儿'];
+const U219_DI_NOT='方点上址下铁图球区面毯震板位';
+let U219_OK=false;
+function u219Init(){if(U219_OK)return true;try{if(window.pinyinPro&&pinyinPro.customPinyin){pinyinPro.customPinyin(U219_D);U219_OK=true;}}catch(e){}return U219_OK;}
+function u219Py(text){const t=String(text||'').replace(/\s+/g,'');if(!t)return '';u219Init();
+  const arr=pinyinPro.pinyin(t,{type:'array'}),ch=[...t];if(arr.length!==ch.length)return null;
+  const zh=c=>/[一-鿿]/.test(c);
+  for(let i=0;i<ch.length;i++){const c=ch[i],p=ch[i-1]||'',p2=ch[i-2]||'',p3=ch[i-3]||'',n=ch[i+1]||'',n2=ch[i+2]||'';
+    if(c==='得'){if(/^(觉|记|懂|获|值|舍|显|晓)$/.test(p))continue;
+      if('到分奖'.includes(n)||(n==='了'&&n2==='第'))arr[i]='dé';
+      else if(/[你我他她它们就还也都必]/.test(p)&&zh(n)&&!'很太真非多好不挺特更最越'.includes(n))arr[i]='děi';
+      else arr[i]='de';}
+    else if(c==='地'){const before=t.slice(0,i),redup=(zh(p)&&p===p2)||(p==='儿'&&p2===p3)||(p2==='一'&&p===p3);
+      if(redup||(!U219_DI_NOT.includes(n)&&U219_DI_ADJ.some(a=>a.length>1&&before.endsWith(a))))arr[i]='de';}
+    else if(c==='教'&&arr[i]==='jiào'&&!'室学授练'.includes(n)&&!(p==='请'))arr[i]='jiāo';
+    else if(c==='更'&&arr[i]==='gēng'&&!'新换改'.includes(n))arr[i]='gèng';}
+  /* ghép token: chữ Hán cách nhau dấu cách, ký tự khác dính liền; 儿化 ghép r vào âm trước */
+  const tok=[];for(let i=0;i<ch.length;i++){const c=ch[i];
+    if(c==='儿'&&i>0&&zh(ch[i-1])&&!U219_ER_NOT.includes(ch[i-1])&&!U219_ER_NEXT.includes(ch[i+1]||'')&&tok.length&&tok[tok.length-1].z){tok[tok.length-1].s+='r';continue;}
+    if(zh(c))tok.push({s:arr[i],z:1});else if(tok.length&&!tok[tok.length-1].z)tok[tok.length-1].s+=c;else tok.push({s:c,z:0});}
+  return tok.map(x=>x.s).join(' ').replace(/\s([，。！？、；：,.!?;:）)」”])/g,'$1').replace(/([（(「“])\s/g,'$1');}
+if(typeof sentPy==='function'){const base=sentPy;sentPy=function(text){try{if(window.pinyinPro){const r=u219Py(text);if(r!=null)return r;}}catch(e){}return base.apply(this,arguments);};}
+if(window.__T)window.__u219={py:u219Py};
+
+/* ===== 5.161 Sửa 4 chỗ đè hình (soát toàn app 01/12, chủ app duyệt "Sửa cả 4") =====
+   1. Bóng nói Tiểu Long Hổ (petSay): trước đây nổi tuyệt đối dưới logo, đè nút bên dưới (chọn HSK, Góc tập trung…).
+      Nay: hiện thành dải thoại nằm trong trang, đầu #app (đẩy nội dung xuống, không đè); trang đã cuộn xuống thì không hiện.
+   2. Thông báo nhỏ (gardenToast #gtoast, vd "Chưa đồng bộ được tiến độ…") trong màn câu hỏi/bài học/trò chơi:
+      chuyển lên ngay dưới đầu trang, không đè đáp án ở nửa dưới.
+   3. Nút ⛶ Toàn màn nổi ở góc phải dưới (điện thoại) che đáp án: màn câu hỏi có hàng "Câu x/10" thì ẩn nút nổi,
+      gắn nút ⛶ nhỏ vào hàng đó (bấm hộ nút cũ).
+   4. Nút Menu nổi (máy tính, góc trái dưới) đè chữ: ẩn khi đang cuộn xuống, hiện lại khi cuộn lên / dừng;
+      chừa khoảng trống cuối trang để nội dung cuối cùng không nằm dưới nút. */
+const U220_T={fs:'Toàn màn hình',fsx:'Thoát toàn màn hình',close:'Ẩn'};
+/* ---------- 1. bóng nói ---------- */
+if(typeof petSay==='function'){petSay=function(text,ms){try{if(scrollY>80)return;const app=document.getElementById('app');if(!app)return;
+  let bb=document.getElementById('u220say');if(bb)bb.remove();
+  bb=document.createElement('div');bb.id='u220say';bb.className='u220say';bb.setAttribute('role','status');
+  let src='';try{src=petSrc();}catch(e){}
+  bb.innerHTML=`${src?`<img src="${src}" alt="" width="34" height="40">`:''}<span></span><button type="button" aria-label="${U220_T.close}">✕</button>`;
+  bb.querySelector('span').textContent=text;app.prepend(bb);
+  const off=()=>{bb.classList.remove('on');setTimeout(()=>bb.remove(),320);};
+  bb.querySelector('button').onclick=off;requestAnimationFrame(()=>bb.classList.add('on'));
+  clearTimeout(petSay.t);petSay.t=setTimeout(off,ms||4200);}catch(e){}};}
+/* ---------- 2. thông báo nhỏ lên trên trong bài học / trò chơi ---------- */
+const U220_TOP=/^#(l\d|review|exam|x\d|story-|d=|focus|deck|games|race|runner|fish|defense|blocks|memory|travel|duel|chat|dau-truong|speak|listen|tone|pron)/;
+function u220HeadBottom(){let b=0;document.querySelectorAll('header, .topbar, #topbar, nav').forEach(e=>{const cs=getComputedStyle(e);if((cs.position==='fixed'||cs.position==='sticky')&&e.offsetHeight&&e.offsetHeight<220){const r=e.getBoundingClientRect();if(r.top<=4)b=Math.max(b,r.bottom);}});return b;}
+/* đang làm câu hỏi (có hàng "Câu x/10"): giữ thông báo lại, hết lượt câu hỏi mới hiện (u220Qbar gọi u220ToastFlush) */
+let u220Pend=[];const u220InQ=()=>[...document.querySelectorAll('main .qbar')].some(b=>b.offsetParent);
+function u220ToastFlush(){if(!u220Pend.length||u220InQ())return;const a=u220Pend.shift();try{gardenToast.apply(null,a);}catch(e){}if(u220Pend.length)setTimeout(u220ToastFlush,4500);}
+if(typeof gardenToast==='function'){const base=gardenToast;gardenToast=function(){if(u220InQ()){if(u220Pend.length<3)u220Pend.push([...arguments]);return;}
+  const r=base.apply(this,arguments);try{const el=document.getElementById('gtoast');if(el){
+  if(U220_TOP.test(location.hash||'')){el.classList.add('u220top');el.style.setProperty('--u220t',(u220HeadBottom()+8)+'px');}else{el.classList.remove('u220top');}}}catch(e){}return r;};}
+/* ---------- 3. nút ⛶ trong hàng "Câu x/10" ---------- */
+function u220Qbar(){const fs=document.querySelector('#viewtools [data-vt="fs"]');const bars=[...document.querySelectorAll('main .qbar')].filter(b=>b.offsetParent);
+  document.documentElement.classList.toggle('u220q',!!bars.length&&!!fs);if(!bars.length)setTimeout(u220ToastFlush,600);if(!fs)return;
+  const on=document.documentElement.classList.contains('fs');
+  bars.forEach(b=>{let x=b.querySelector('.u220fs');if(!x){x=document.createElement('button');x.type='button';x.className='u220fs';x.onclick=e=>{e.stopPropagation();const f=document.querySelector('#viewtools [data-vt="fs"]');if(f)f.click();setTimeout(u220Qbar,60);};
+      const sc=b.querySelector('.score-now');if(sc)sc.before(x);else b.appendChild(x);}
+    x.innerHTML=on?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    x.setAttribute('aria-label',on?U220_T.fsx:U220_T.fs);x.title=x.getAttribute('aria-label');});}
+{let qt=0;const mo=new MutationObserver(()=>{clearTimeout(qt);qt=setTimeout(u220Qbar,80);});
+  const go=()=>{const a=document.getElementById('app');if(a)mo.observe(a,{childList:true,subtree:true});mo.observe(document.documentElement,{attributes:true,attributeFilter:['class']});u220Qbar();};
+  if(document.readyState==='loading')addEventListener('DOMContentLoaded',go);else go();addEventListener('hashchange',()=>setTimeout(u220Qbar,200));}
+/* ---------- 4. nút Menu nổi: ẩn khi cuộn xuống ---------- */
+{let lastY=scrollY,tm=0;addEventListener('scroll',()=>{const y=scrollY,h=document.documentElement;if(h.classList.contains('tabbar'))return;
+  if(y>lastY+6&&y>120)h.classList.add('u220hide');else if(y<lastY-6)h.classList.remove('u220hide');lastY=y;
+  clearTimeout(tm);tm=setTimeout(()=>h.classList.remove('u220hide'),900);},{passive:true});}
+if(window.__T)window.__u220={qbar:u220Qbar,head:u220HeadBottom,toast:t=>gardenToast(t),say:(t,ms)=>petSay(t,ms)};
 
 function route(){
   stopGames();
