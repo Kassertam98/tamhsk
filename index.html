@@ -8995,6 +8995,20 @@ html:not(.u211dlr) header.top .u201dm{display:inline-flex!important}
 .u213nt{display:flex;align-items:flex-start;gap:6px;justify-content:center;margin:8px 0 0;text-align:left}
 @media (max-width:380px){.qprompt.u213pr{padding-left:52px;padding-right:52px}.u213ask{gap:8px;padding-left:12px}.u213ask button{padding:0 11px}}
 @media (prefers-reduced-motion:reduce){.u213h,.u213bulb{transition:none}}
+/* 5.159 trang Đăng nhập (#dang-nhap) */
+.u215hero .addicon{color:#0d7a63}
+.u215hero.pro{background:linear-gradient(135deg,#fff8dc,#fff3c4);border:1px solid #f0d36b}
+.u215hero.pro .addicon{color:#b8860b}
+.u215hero.pro .label{color:#b8860b}
+:root[data-theme="dark"] .u215hero.pro{background:linear-gradient(135deg,#3a3216,#2c2610);border-color:#6b5a1e}
+.u215box #u215msg:empty{display:none}
+.u215back{align-self:flex-start}
+
+/* 5.159 iOS: lối vào Gói Pro trong tab Tôi và menu ảnh đại diện luôn hiện (ux183 ẩn mọi a[href="#premium"] khi App Store chưa trả gói).
+   Bấm vào khi chưa có gói → trang "Đang kết nối App Store…" / "Gói Pro sắp mở" có nút Kiểm tra lại. */
+html.u215.ios-nopro a.msrow.mspro[href="#premium"],
+html.u215.ios-nopro a.msrow.msprem[href="#premium"],
+html.u215.ios-nopro #u211menu a.u211pro[href="#premium"]{display:flex!important}
 </style>
 </head><body>
 
@@ -9020,12 +9034,12 @@ html:not(.u211dlr) header.top .u201dm{display:inline-flex!important}
 
 <script>
 window.HSK_SITE=1;window.HSK_READY={"1": 1, "2": 1, "3": 1, "4": 1};
-(function(){var L=2;try{var q=new URLSearchParams(location.search).get('lv');if(q){if(window.HSK_READY[+q])localStorage.setItem('hsk-level',q);history.replaceState(null,'',location.pathname+location.hash);}}catch(e){}try{L=+localStorage.getItem('hsk-level')||2}catch(e){}if(!window.HSK_READY[L])L=2;window.HSK_LEVEL=L;window.HSK_READY30={"1": 1, "2": 1, "3": 1};var LIVE30=Date.now()>=1796058000000;try{if(localStorage.getItem('hsk-pre30')==='1')LIVE30=true;}catch(e){}window.HSK_LIVE30=LIVE30;var CU='';try{CU=localStorage.getItem('hsk-cur')||'';if(!CU&&LIVE30){var fresh=!localStorage.getItem('hsk-onb');for(var i=1;i<=6&&fresh;i++)if(localStorage.getItem('hsk'+i+'-progress-v1'))fresh=false;if(fresh){CU='30';localStorage.setItem('hsk-cur','30');if(!localStorage.getItem('hsk-level')&&window.HSK_READY30[1]){L=1;window.HSK_LEVEL=1;localStorage.setItem('hsk-level','1');}}}}catch(e){}window.HSK_CUR=(LIVE30&&CU==='30'&&window.HSK_READY30[L])?'30':'';var P=(window.HSK_CUR?'n':'hsk')+L;try{var sw=JSON.parse(sessionStorage.getItem('hsk-sw')||'null');if(sw&&Date.now()-sw.t<20000){document.write('<div id="u150ov" class="u150ov" role="status"><div class="u150in"><div class="u150lv">HSK<b>'+L+'</b></div><div class="u150dots" aria-hidden="true"><i></i><i></i><i></i></div><p>Đang chuyển khóa học…</p><small>Nguyên bảo, chuỗi ngày, năng lượng và đồ của bạn được giữ nguyên</small></div></div>');setTimeout(function(){var o=document.getElementById('u150ov');if(o)o.remove();},12000);}}catch(e){}window.HSK_PACK_VER='c1b7383a';
-document.write('<script src="packs/'+P+'.js?v=c1b7383a"><\/script>');
+(function(){var L=2;try{var q=new URLSearchParams(location.search).get('lv');if(q){if(window.HSK_READY[+q])localStorage.setItem('hsk-level',q);history.replaceState(null,'',location.pathname+location.hash);}}catch(e){}try{L=+localStorage.getItem('hsk-level')||2}catch(e){}if(!window.HSK_READY[L])L=2;window.HSK_LEVEL=L;window.HSK_READY30={"1": 1, "2": 1, "3": 1};var LIVE30=Date.now()>=1796058000000;try{if(localStorage.getItem('hsk-pre30')==='1')LIVE30=true;}catch(e){}window.HSK_LIVE30=LIVE30;var CU='';try{CU=localStorage.getItem('hsk-cur')||'';if(!CU&&LIVE30){var fresh=!localStorage.getItem('hsk-onb');for(var i=1;i<=6&&fresh;i++)if(localStorage.getItem('hsk'+i+'-progress-v1'))fresh=false;if(fresh){CU='30';localStorage.setItem('hsk-cur','30');if(!localStorage.getItem('hsk-level')&&window.HSK_READY30[1]){L=1;window.HSK_LEVEL=1;localStorage.setItem('hsk-level','1');}}}}catch(e){}window.HSK_CUR=(LIVE30&&CU==='30'&&window.HSK_READY30[L])?'30':'';var P=(window.HSK_CUR?'n':'hsk')+L;try{var sw=JSON.parse(sessionStorage.getItem('hsk-sw')||'null');if(sw&&Date.now()-sw.t<20000){document.write('<div id="u150ov" class="u150ov" role="status"><div class="u150in"><div class="u150lv">HSK<b>'+L+'</b></div><div class="u150dots" aria-hidden="true"><i></i><i></i><i></i></div><p>Đang chuyển khóa học…</p><small>Nguyên bảo, chuỗi ngày, năng lượng và đồ của bạn được giữ nguyên</small></div></div>');setTimeout(function(){var o=document.getElementById('u150ov');if(o)o.remove();},12000);}}catch(e){}window.HSK_PACK_VER='0fdb230e';
+document.write('<script src="packs/'+P+'.js?v=0fdb230e"><\/script>');
 window.STROKES={};window.HSK_PACKS={};
 var A=function(src,name){var s=document.createElement('script');s.src=src;s.async=true;s.onload=function(){window.HSK_PACKS[name]=1;window.dispatchEvent(new CustomEvent('hsk-pack',{detail:name}));};document.head.appendChild(s);};
 var F=document.createElement('link');F.rel='stylesheet';F.href='https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;700&display=swap';
-document.addEventListener('DOMContentLoaded',function(){document.head.appendChild(F);setTimeout(function(){A('lib/pinyin-pro.js','pinyin');A('packs/'+P+'-strokes.js?v=c1b7383a','strokes-file');A('packs/dict.js?v=c1b7383a','dict');},0);});
+document.addEventListener('DOMContentLoaded',function(){document.head.appendChild(F);setTimeout(function(){A('lib/pinyin-pro.js','pinyin');A('packs/'+P+'-strokes.js?v=0fdb230e','strokes-file');A('packs/dict.js?v=0fdb230e','dict');},0);});
 if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});})();
 </script>
 <script>
@@ -31473,6 +31487,7 @@ if(window.__T)window.__u200={fwxDress,fwxRad,fwxSheet,fwxSkinDlg,fwxSkinGet,FWX_
 const U201_VER='5.155';
 /* nhật ký cập nhật lớn — mục mới nhất ở đầu */
 const U201_UPD=[
+  ['5.159','30/11/2026','Trang Đăng nhập mới',['Bấm "Đăng nhập" ở bất kỳ đâu sẽ mở thẳng trang Đăng nhập, không còn phải tìm trong Cài đặt. Đăng nhập xong tự quay lại đúng chỗ đang xem.','Chọn mua Gói Pro khi chưa đăng nhập: app dẫn tới trang "Đăng nhập để mua Gói Pro", đăng nhập xong mở ngay bước thanh toán.','iPhone: mục Gói Pro trong tab Tôi luôn hiện.']],
   ['5.158','30/11/2026','Gợi ý trong bài học',['Nút bóng đèn Gợi ý ở Luyện tập và Ngữ pháp: loại bớt đáp án sai và cho thêm manh mối. Mỗi ngày 3 lượt (10, 20, 40 Nguyên bảo); Gói Pro 6 lượt, 3 lượt đầu miễn phí.','Điểm sang trọng đổi tên thành Điểm sành điệu.']],
   ['5.157','30/11/2026','Quà Kim Bảng mới',['Quà Kim Bảng mới: bảng tuần áp dụng từ tuần 30/11, bảng tháng từ tháng 12. Top 3 nhận Kim Cương, hạng nhất kèm Gói Pro; hạng nhất đã có Gói Pro thì đổi thành Kim Cương (1 ngày Pro = 1 Kim Cương).']],
   ['5.156','29/11/2026','Vườn Cổ Hán Tự, từ điển mới và đầu trang gọn',['Khu vườn đổi tên thành Vườn Cổ Hán Tự: rê chuột hoặc giữ ngón tay lên ngôi nhà để mở menu (về nhà, thăm nhà bạn, tường nhà, điểm sành điệu, bảng tin); thăm vườn bạn bè; điện thoại xoay ngang được.','Từ điển bố cục mới, gọn và dễ tra hơn.','Đầu trang gọn: Năng lượng, Nguyên bảo, Kim Cương và chuỗi ngày chung một khối; băng chuỗi xem khi bấm vào chuỗi; hàng tab con có mũi tên.','Chân trang mới, thêm 3 kiểu chân trang bán trong Cửa hàng.','Giọng đọc mới tự cập nhật, không còn dính giọng cũ.']],
@@ -32237,6 +32252,89 @@ function u213After(el,ctx,prevP,gsnap){const note=`<p class="small muted u213nt"
     const res=el.querySelector('.result')||document.querySelector('.gpanel .result');if(!res)return;const b=res.querySelector('b');if(b&&b.textContent==='Xuất sắc!'){b.textContent='Tốt lắm!';const gs=res.querySelector('.gbigstars');if(gs)gs.innerHTML=starsHTML(2);}
     res.insertAdjacentHTML('beforeend',note);}}
 if(window.__T)window.__u213={U213,u213Load,u213Apply,u213Clue,run:(...a)=>runQuiz(...a),xpTop:(...a)=>lessonXpTop(...a),lv:n=>L(n)};
+
+/* 5.159 Trang Đăng nhập riêng (#dang-nhap) + mua Gói Pro khi chưa đăng nhập
+   1) Mọi nút "Đăng nhập" (trước trỏ #settings) và các chỗ tự chuyển #settings khi chưa đăng nhập (trmJoin, trwGo, trxExamOpen_)
+      → mở trang #dang-nhap. Đăng nhập xong quay lại đúng trang đang xem.
+   2) Trong app (Android / iOS) chưa đăng nhập mà bấm một gói Pro → trang #dang-nhap ghi rõ "Đăng nhập để mua Gói Pro";
+      đăng nhập xong quay về #premium và tự bấm lại đúng gói → mở bảng mua của App Store / Google Play.
+      Web giữ hộp mua cũ (đã có ô đăng nhập ngay trong hộp).
+   3) iOS: dòng "Gói Pro / Plus" trong tab Tôi và menu ảnh đại diện luôn hiện (ux215.css); App Store chưa trả gói
+      → hỏi lại khi đổi trang, mở tab Tôi, app quay lại từ nền (tối đa 1 lần mỗi 15 giây). */
+const U215_T={
+  label:'Tài khoản',
+  title:'Đăng nhập',
+  sub:'Đăng nhập để lưu tiến độ lên máy chủ, học tiếp trên máy khác, kết bạn và nhận quà.',
+  proLabel:'Gói Pro',
+  proTitle:'Đăng nhập để mua Gói Pro',
+  proSub:'Gói Pro gắn với tài khoản Tâm HSK của bạn: đổi máy hay học trên máy tính vẫn giữ nguyên gói. Đăng nhập xong sẽ mở ngay bước thanh toán.',
+  back:'‹ Quay lại',
+  done:'Đã đăng nhập, đang quay lại…',
+  doneBuy:'Đã đăng nhập, đang mở bước thanh toán…'
+};
+const U215_KEY='hsk-u215';/* sessionStorage {back:'#…', buy:'life'|''} */
+const U215_PRO=['month','half','year','life'];
+function u215Signed(){try{return typeof accCloud==='function'&&accCloud();}catch(e){return false;}}
+function u215InApp(){try{return !!(isApp()&&window.AndroidBilling&&AndroidBilling.available());}catch(e){return false;}}
+function u215HasPro(){try{return U215_PRO.some(k=>GPB.items[GPB_IDS[k]]);}catch(e){return false;}}
+function u215Get(){try{return JSON.parse(sessionStorage.getItem(U215_KEY)||'{}')||{};}catch(e){return {};}}
+function u215Set(o){try{sessionStorage.setItem(U215_KEY,JSON.stringify(o||{}));}catch(e){}}
+/* mở trang Đăng nhập; back = trang quay lại sau khi đăng nhập */
+function u215GoLogin(o){o=o||{};let back=o.back||location.hash||'#home';if(/^#(dang-nhap|settings)/.test(back))back='#home';
+  u215Set({back,buy:o.buy||''});if(location.hash==='#dang-nhap')u215View();else location.hash='#dang-nhap';}
+/* ---------- trang #dang-nhap ---------- */
+function u215View(){const st=u215Get(),buy=st.buy||'',back=st.back||'#home';
+  if(u215Signed()){u215After();return;}
+  const T=buy?{l:U215_T.proLabel,t:U215_T.proTitle,s:U215_T.proSub}:{l:U215_T.label,t:U215_T.title,s:U215_T.sub};
+  app.innerHTML=`<div class="stack u215"><section class="addhero u215hero${buy?' pro':''}"><div class="addicon" aria-hidden="true">${buy?U215_I.star:U215_I.key}</div><div style="min-width:0"><div class="label">${esc(T.l)}</div><h1>${esc(T.t)}</h1><p>${esc(T.s)}</p></div></section>
+    <section class="panel u215box"><div id="u215acc"></div><div class="small" id="u215msg" role="status"></div></section>
+    <a class="btn ghost u215back" href="${esc(back)}">${esc(U215_T.back)}</a></div>`;
+  try{accUI(app.querySelector('#u215acc'),{guest:false,done:()=>u215After()});}catch(e){console.warn(e);}}
+let U215_GOING=false;
+function u215After(){if(U215_GOING||!u215Signed())return;U215_GOING=true;const st=u215Get(),buy=st.buy||'';let back=st.back||'#home';
+  if(buy)back='#premium';
+  const m=document.getElementById('u215msg');if(m)m.textContent=buy?U215_T.doneBuy:U215_T.done;
+  try{pendClaim();}catch(e){}
+  Promise.resolve().then(()=>meFetch()).catch(()=>{}).then(()=>{U215_GOING=false;u215Set(buy?{buy}:{});
+    if(location.hash!=='#dang-nhap')return;location.replace(back);});}
+/* đăng nhập qua Apple/Google xong (sự kiện hsk-acc) mà đang ở trang đăng nhập → quay lại */
+window.addEventListener('hsk-acc',e=>{if(e.detail==='error'||e.detail==='linked')return;if(location.hash==='#dang-nhap')setTimeout(u215After,60);});
+/* về #premium sau khi đăng nhập để mua → tự bấm lại đúng gói */
+function u215Resume(){const st=u215Get();if(!st.buy||location.hash.indexOf('#premium')!==0||!u215Signed())return;
+  const k=st.buy;let n=0;const t=setInterval(()=>{n++;if(location.hash.indexOf('#premium')!==0){clearInterval(t);return;}
+    const b=app.querySelector(`[data-pvbuy="${k}"]`);
+    if(b&&(!u215InApp()||GPB.items[GPB_IDS[k]])){clearInterval(t);u215Set({});b.scrollIntoView({block:'center'});b.click();}
+    else if(n>60){clearInterval(t);u215Set({});}},200);}
+(function(){if(typeof route!=='function')return;const base=route;route=function(){const h=(location.hash||'').slice(1);
+  if(h==='dang-nhap'){try{stopGames();}catch(e){}try{window.scrollTo(0,0);}catch(e){}u215View();try{navUpdate('settings');renderStat();}catch(e){}return;}
+  const r=base.apply(this,arguments);if(h.indexOf('premium')===0)setTimeout(u215Resume,50);return r;};})();
+/* ---------- 1. nút "Đăng nhập" trỏ #settings → trang đăng nhập ---------- */
+window.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="#settings"]');if(!a||e.button||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  if(u215Signed())return;
+  if(!/đăng nhập/i.test(a.textContent||'')&&!a.matches('.u141lock,.wflogin'))return;
+  e.preventDefault();e.stopPropagation();u215GoLogin();},true);
+/* các hàm tự chuyển #settings khi chưa đăng nhập */
+function u215Gate(f){return function(){if(!SOC.auth){u215GoLogin();return Promise.resolve();}return f.apply(this,arguments);};}
+try{if(typeof trmJoin==='function')trmJoin=u215Gate(trmJoin);}catch(e){}
+try{if(typeof trwGo==='function')trwGo=u215Gate(trwGo);}catch(e){}
+try{if(typeof trxExamOpen_==='function')trxExamOpen_=u215Gate(trxExamOpen_);}catch(e){}
+/* ---------- 2. app: chưa đăng nhập mà bấm gói → trang đăng nhập để mua ---------- */
+window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pvbuy]');
+  if(!b||location.hash.indexOf('#premium')!==0||u215Signed()||!u215InApp())return;
+  e.preventDefault();e.stopPropagation();u215GoLogin({back:'#premium',buy:b.dataset.pvbuy});},true);
+/* ---------- 3. iOS: hỏi lại App Store khi chưa có gói ---------- */
+let U215_Q=0;
+function u215Requery(){if(!window.__TAMHSK_IOS||u215HasPro())return;const n=Date.now();if(n-U215_Q<15000)return;U215_Q=n;try{gpbQuery();}catch(e){}}
+if(window.__TAMHSK_IOS){
+  document.documentElement.classList.add('u215');
+  addEventListener('hashchange',()=>setTimeout(u215Requery,60));
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')u215Requery();});
+  window.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('a[href="#me"],#pchip'))setTimeout(u215Requery,30);},true);
+  setTimeout(u215Requery,4000);
+}
+const U215_I={key:'<svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="8" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12h9M18 12v3M21 12v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  star:'<svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>'};
+if(window.__T)window.__u215={u215GoLogin,u215View,u215Requery,u215HasPro,U215_T};
 
 function route(){
   stopGames();
