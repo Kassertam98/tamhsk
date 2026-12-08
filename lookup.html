@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tâm HSK · Tra từ</title>
+<!-- 5.171 Tra từ ở mọi app: trang chạy trong khung nổi của app (Android LookupActivity, iOS phần mở rộng Chia sẻ).
+     Dùng từ điển có sẵn trong gói app (packs/dict.js), không cần mạng. Không dùng trên web. -->
+<link rel="stylesheet" href="lookup.css">
+</head>
+<body>
+<div class="dim" id="dim"></div>
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="zh">
+  <div class="hd"><img src="icons/lookup-pet.webp" alt="" onerror="this.style.display='none'">Tâm HSK · Tra từ
+    <button type="button" class="x" id="x" aria-label="Đóng"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div id="body"><p class="muted">Đang mở từ điển…</p></div>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script src="packs/dict.js"></script>
+<script src="lookup.js"></script>
+</body>
+</html>
