@@ -12073,6 +12073,15 @@ html.u295less *,html.u295less *::before,html.u295less *::after{animation-duratio
 .u295leg{display:flex;gap:6px 14px;flex-wrap:wrap}.u295leg b{color:var(--ink)}
 .u295ok{color:var(--jade);font-weight:700;min-height:1em}
 .u295row>.btn{align-self:center}
+/* ux296: Phòng Tự Học — khối nút trống khi chưa vào phòng thì ẩn; dòng Phòng riêng gọn cuối cột trái */
+#trmbarw:empty{display:none}
+.u296pv{display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card,#fff);color:inherit;text-align:left;cursor:pointer;font:inherit}
+.u296pv:hover{border-color:#0d7a63}
+.u296pv .u296i{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:9px;background:#fff6e0;font-size:15px}
+.u296pv .u296t{display:flex;flex-direction:column;min-width:0;flex:1}
+.u296pv .u296t b{font-size:14px}
+.u296pv .u296t small{font-size:12px;color:var(--muted,#6b7a75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.u296pv>i{font-style:normal;color:#0d7a63;font-size:18px}
 </style>
 </head><body>
 
@@ -12098,12 +12107,12 @@ html.u295less *,html.u295less *::before,html.u295less *::after{animation-duratio
 
 <script>
 window.HSK_SITE=1;window.HSK_READY={"1": 1, "2": 1, "3": 1, "4": 1};
-(function(){var L=2;try{var q=new URLSearchParams(location.search).get('lv');if(q){if(window.HSK_READY[+q])localStorage.setItem('hsk-level',q);history.replaceState(null,'',location.pathname+location.hash);}}catch(e){}try{L=+localStorage.getItem('hsk-level')||2}catch(e){}if(!window.HSK_READY[L])L=2;window.HSK_LEVEL=L;window.HSK_READY30={"1": 1, "2": 1, "3": 1};var LIVE30=Date.now()>=1796058000000;try{if(localStorage.getItem('hsk-pre30')==='1')LIVE30=true;}catch(e){}window.HSK_LIVE30=LIVE30;var CU='';try{CU=localStorage.getItem('hsk-cur')||'';if(!CU&&LIVE30){var fresh=!localStorage.getItem('hsk-onb');for(var i=1;i<=6&&fresh;i++)if(localStorage.getItem('hsk'+i+'-progress-v1'))fresh=false;if(fresh){CU='30';localStorage.setItem('hsk-cur','30');if(!localStorage.getItem('hsk-level')&&window.HSK_READY30[1]){L=1;window.HSK_LEVEL=1;localStorage.setItem('hsk-level','1');}}}}catch(e){}window.HSK_CUR=(LIVE30&&CU==='30'&&window.HSK_READY30[L])?'30':'';var P=(window.HSK_CUR?'n':'hsk')+L;try{var sw=JSON.parse(sessionStorage.getItem('hsk-sw')||'null');if(sw&&Date.now()-sw.t<20000){document.write('<div id="u150ov" class="u150ov" role="status"><div class="u150in"><div class="u150lv">HSK<b>'+L+'</b></div><div class="u150dots" aria-hidden="true"><i></i><i></i><i></i></div><p>Đang chuyển khóa học…</p><small>Nguyên bảo, chuỗi ngày, năng lượng và đồ của bạn được giữ nguyên</small></div></div>');setTimeout(function(){var o=document.getElementById('u150ov');if(o)o.remove();},12000);}}catch(e){}try{var rs=+sessionStorage.getItem('hsk-rs')||0;if(rs)sessionStorage.removeItem('hsk-rs');if(rs&&Date.now()-rs<20000&&!document.getElementById('u150ov')){document.write('<div id="u150ov" class="u150ov" role="status"><div class="u150in"><div class="u150dots" aria-hidden="true"><i></i><i></i><i></i></div><p>Đang tải dữ liệu tài khoản…</p><small>Tiến độ học, Nguyên bảo và đồ của bạn đang được đưa về máy này</small></div></div>');setTimeout(function(){var o=document.getElementById('u150ov');if(o)o.remove();},15000);}}catch(e){}window.HSK_PACK_VER='241df766';
-document.write('<script src="packs/'+P+'.js?v=241df766"><\/script>');
+(function(){var L=2;try{var q=new URLSearchParams(location.search).get('lv');if(q){if(window.HSK_READY[+q])localStorage.setItem('hsk-level',q);history.replaceState(null,'',location.pathname+location.hash);}}catch(e){}try{L=+localStorage.getItem('hsk-level')||2}catch(e){}if(!window.HSK_READY[L])L=2;window.HSK_LEVEL=L;window.HSK_READY30={"1": 1, "2": 1, "3": 1};var LIVE30=Date.now()>=1796058000000;try{if(localStorage.getItem('hsk-pre30')==='1')LIVE30=true;}catch(e){}window.HSK_LIVE30=LIVE30;var CU='';try{CU=localStorage.getItem('hsk-cur')||'';if(!CU&&LIVE30){var fresh=!localStorage.getItem('hsk-onb');for(var i=1;i<=6&&fresh;i++)if(localStorage.getItem('hsk'+i+'-progress-v1'))fresh=false;if(fresh){CU='30';localStorage.setItem('hsk-cur','30');if(!localStorage.getItem('hsk-level')&&window.HSK_READY30[1]){L=1;window.HSK_LEVEL=1;localStorage.setItem('hsk-level','1');}}}}catch(e){}window.HSK_CUR=(LIVE30&&CU==='30'&&window.HSK_READY30[L])?'30':'';var P=(window.HSK_CUR?'n':'hsk')+L;try{var sw=JSON.parse(sessionStorage.getItem('hsk-sw')||'null');if(sw&&Date.now()-sw.t<20000){document.write('<div id="u150ov" class="u150ov" role="status"><div class="u150in"><div class="u150lv">HSK<b>'+L+'</b></div><div class="u150dots" aria-hidden="true"><i></i><i></i><i></i></div><p>Đang chuyển khóa học…</p><small>Nguyên bảo, chuỗi ngày, năng lượng và đồ của bạn được giữ nguyên</small></div></div>');setTimeout(function(){var o=document.getElementById('u150ov');if(o)o.remove();},12000);}}catch(e){}try{var rs=+sessionStorage.getItem('hsk-rs')||0;if(rs)sessionStorage.removeItem('hsk-rs');if(rs&&Date.now()-rs<20000&&!document.getElementById('u150ov')){document.write('<div id="u150ov" class="u150ov" role="status"><div class="u150in"><div class="u150dots" aria-hidden="true"><i></i><i></i><i></i></div><p>Đang tải dữ liệu tài khoản…</p><small>Tiến độ học, Nguyên bảo và đồ của bạn đang được đưa về máy này</small></div></div>');setTimeout(function(){var o=document.getElementById('u150ov');if(o)o.remove();},15000);}}catch(e){}window.HSK_PACK_VER='f9a4963e';
+document.write('<script src="packs/'+P+'.js?v=f9a4963e"><\/script>');
 window.STROKES={};window.HSK_PACKS={};
 var A=function(src,name){var s=document.createElement('script');s.src=src;s.async=true;s.onload=function(){window.HSK_PACKS[name]=1;window.dispatchEvent(new CustomEvent('hsk-pack',{detail:name}));};document.head.appendChild(s);};
 var F=document.createElement('link');F.rel='stylesheet';F.href='https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;700&display=swap';
-document.addEventListener('DOMContentLoaded',function(){document.head.appendChild(F);setTimeout(function(){A('lib/pinyin-pro.js','pinyin');A('packs/'+P+'-strokes.js?v=241df766','strokes-file');A('packs/dict.js?v=241df766','dict');},0);});
+document.addEventListener('DOMContentLoaded',function(){document.head.appendChild(F);setTimeout(function(){A('lib/pinyin-pro.js','pinyin');A('packs/'+P+'-strokes.js?v=f9a4963e','strokes-file');A('packs/dict.js?v=f9a4963e','dict');},0);});
 if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});})();
 </script>
 <script>
@@ -43076,6 +43085,18 @@ if(typeof viewSettings==='function'){const base=viewSettings;viewSettings=functi
     const bk=h3('Sao lưu tiến độ'),bp=bk&&bk.closest('.panel');if(bp&&!app.querySelector('#u295st')){bp.insertAdjacentHTML('afterend','<div class="panel stack u295st" id="u295st"></div>');u295StoreDraw(app.querySelector('#u295st'));}}catch(e){}
   try{u295Apply();}catch(e){}return r;};}
 if(window.__T)window.__u295={u295Mode,u295Apply,u295CacheSize};
+
+/* ===== ux296 (5.175): Phòng Tự Học — chủ app yêu cầu 11/12:
+   - Bỏ 2 khối thừa lúc chưa vào phòng: khối "Phòng Tự Học chung · Vào phòng" và khối "Phòng riêng" to (vào phòng bằng cách bấm số phòng ở lưới bên dưới).
+   - Phòng riêng thu gọn thành 1 dòng ở cuối cột trái, bấm mở bảng Phòng riêng có sẵn (data-trpriv).
+   Chưa đăng nhập thì vẫn giữ khối mời đăng nhập. Lỗi vào phòng vẫn hiện ở khối đầu phòng (TRM.err). ===== */
+(function(){const base=trmLobbyHTML;trmLobbyHTML=function(){if(!SOC.auth)return base.apply(this,arguments);return '';};})();
+function u296Priv(){const L=document.getElementById('trmleft');if(!L)return;let b=L.querySelector('.u296pv');
+  if(!SOC.auth){if(b)b.remove();return;}
+  if(!b){L.insertAdjacentHTML('beforeend','<button type="button" class="u296pv" data-trpriv><span class="u296i" aria-hidden="true">🔒</span><span class="u296t"><b>Phòng riêng</b><small>Nhập mã hoặc tạo phòng bạn bè</small></span><i aria-hidden="true">›</i></button>');return;}
+  if(L.lastElementChild!==b)L.appendChild(b);}
+(function(){const base=trmRender;trmRender=function(){const r=base.apply(this,arguments);try{u296Priv();}catch(e){}return r;};})();
+(function(){if(typeof trwLayout!=='function')return;const base=trwLayout;trwLayout=function(){const r=base.apply(this,arguments);try{u296Priv();}catch(e){}return r;};})();
 
 function route(){
   stopGames();
