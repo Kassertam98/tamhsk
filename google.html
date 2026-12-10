@@ -15,28 +15,28 @@ h1{font-size:22px;margin:0}p{margin:0;color:var(--muted)}#gbtn{min-height:44px}
 <script>
 (function(){
   var API='https://tamhsk-api.nguyenminhtam19081998.workers.dev',msg=document.getElementById('msg'),box=document.getElementById('gbtn');
+  /* 10/12: n = mã bí mật app tạo; gửi kèm để app tự lấy mã qua máy chủ khi người dùng tự quay về app (trình duyệt không chuyển được) */
+  var HAND='';try{HAND=new URLSearchParams(location.search).get('n')||'';if(!/^[0-9a-f]{32}$/.test(HAND))HAND='';}catch(e){}
   function say(t,err){msg.textContent=t;msg.className=err?'err':'';}
   function done(code){
     var url='tamhsk://auth?code='+encodeURIComponent(code);
     box.innerHTML='<a class="back" href="'+url+'">Quay lại app Tâm HSK</a>';
-    say('Đã xác nhận tài khoản. Bấm nút bên dưới để quay lại app (mã có hiệu lực 5 phút).');
+    say(HAND?'Đã xác nhận tài khoản. Bấm nút bên dưới hoặc tự mở lại app Tâm HSK, app sẽ tự đăng nhập.':'Đã xác nhận tài khoản. Bấm nút bên dưới để quay lại app (mã có hiệu lực 5 phút).');
     try{location.href=url;}catch(e){}
   }
+  var gsi=new Promise(function(res,rej){var s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=res;s.onerror=rej;document.head.appendChild(s);});
   fetch(API+'/v1/config').then(function(r){return r.json();}).then(function(c){
     if(!c.googleClientId){say('Máy chủ chưa bật đăng nhập Google.',true);return;}
-    var s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;
-    s.onerror=function(){say('Không tải được dịch vụ Google. Kiểm tra mạng rồi tải lại trang.',true);};
-    s.onload=function(){
+    gsi.then(function(){
       google.accounts.id.initialize({client_id:c.googleClientId,ux_mode:'popup',callback:function(r){
         say('Đang xác nhận…');box.innerHTML='';
-        fetch(API+'/v1/accounts:googleCode',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({credential:r.credential})})
+        fetch(API+'/v1/accounts:googleCode',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({credential:r.credential,hand:HAND||undefined})})
           .then(function(x){return x.json().then(function(j){if(!x.ok)throw new Error((j.error&&j.error.message)||'Lỗi máy chủ');return j;});})
           .then(function(j){done(j.code);})
           .catch(function(e){say('Chưa đăng nhập được: '+e.message+'. Tải lại trang để thử lại.',true);});
       }});
       google.accounts.id.renderButton(box,{type:'standard',theme:'outline',size:'large',text:'continue_with',shape:'pill',locale:'vi'});
-    };
-    document.head.appendChild(s);
+    },function(){say('Không tải được dịch vụ Google. Kiểm tra mạng rồi tải lại trang.',true);});
   }).catch(function(){say('Không kết nối được máy chủ. Kiểm tra mạng rồi tải lại trang.',true);});
 })();
 </script></body></html>

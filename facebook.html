@@ -31,14 +31,14 @@ h1{font-size:22px;margin:0}p{margin:0;color:var(--muted)}
     setTimeout(function(){try{window.close();}catch(e){}},400);
     setTimeout(function(){say('Đăng nhập xong. Quay lại tab Tâm HSK để học tiếp.');var a=document.createElement('a');a.className='btn app';a.href=home;a.textContent='Về Tâm HSK';box.appendChild(a);},1500);}
   function exchange(code,redirect){say('Đang xác nhận tài khoản…');
-    fetch(API+'/v1/accounts:facebookCode',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:code,redirect:redirect})})
+    fetch(API+'/v1/accounts:facebookCode',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:code,redirect:redirect,hand:ss('fbhand')||undefined})})
       .then(function(x){return x.json().then(function(j){if(!x.ok)throw new Error((j.error&&j.error.message)||'Lỗi máy chủ');return j;});})
       .then(function(j){done(j.code);})
       .catch(function(e){var m=e.message||'';fail(/NOT_CONFIGURED/.test(m)?'Máy chủ chưa bật đăng nhập Facebook (thiếu FB_APP_ID hoặc FB_APP_SECRET).':/REDIRECT_MISMATCH/.test(m)?'Địa chỉ '+here+' chưa có trong mục “Valid OAuth Redirect URIs” của app Facebook.':/SECRET_INVALID/.test(m)?'FB_APP_SECRET trên máy chủ chưa đúng.':/APP_ID_INVALID/.test(m)?'FB_APP_ID trên máy chủ chưa đúng.':/Not Found|NOT_FOUND|404/i.test(m)?'Máy chủ chưa cập nhật bản mới (cần dán lại worker.js).':'Chưa đăng nhập được ('+m+').');});}
   if(q.get('fbtest')){ss('fbmode',q.get('app')?'app':'web');exchange('test:'+q.get('fbtest'),here);return;}
   if(q.get('error')){fail(q.get('error_reason')==='user_denied'?'Bạn đã hủy đăng nhập Facebook.':'Facebook báo lỗi: '+(q.get('error_description')||q.get('error')));return;}
   if(q.get('code')){if(!q.get('state')||q.get('state')!==ss('fbst')){fail('Phiên đăng nhập không khớp, hãy thử lại.');return;}exchange(q.get('code'),here);return;}
-  ss('fbmode',q.get('app')?'app':'web');
+  ss('fbmode',q.get('app')?'app':'web');if(/^[0-9a-f]{32}$/.test(q.get('n')||''))ss('fbhand',q.get('n'));
   fetch(API+'/v1/config').then(function(r){return r.json();}).then(function(c){
     if(!c.facebookAppId){fail('Máy chủ chưa bật đăng nhập Facebook.');return;}
     var a=new Uint8Array(16);crypto.getRandomValues(a);var st=Array.prototype.map.call(a,function(x){return ('0'+x.toString(16)).slice(-2);}).join('');ss('fbst',st);
