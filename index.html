@@ -12057,6 +12057,11 @@ html.khub [data-trask],html.khub [data-trunask],html.khub [data-traskgo],html.kh
 .khcardtag{display:flex;align-items:center;gap:6px;margin:2px 0}
 .khcardtag small{opacity:.7;font-size:12px}
 .khacc{margin-bottom:6px}
+
+/* 2.41b: cờ tự vẽ, dòng "Học tiếng Trung" dưới ghế người app khác */
+.khflag{display:inline-block;width:15px;height:10px;border-radius:2px;overflow:hidden;vertical-align:-1px;box-shadow:0 0 0 .5px rgba(0,0,0,.25);flex:none}
+.khflag svg{display:block;width:100%;height:100%}
+.trmdesk .khlearn{display:block;max-width:100%;margin-top:1px;font-style:normal;font-size:9.5px;font-weight:700;line-height:1.15;color:#ffe08a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* 5.174: Chuyển động · Bộ nhớ của app */
 html.u295less *,html.u295less *::before,html.u295less *::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
 .u295row{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
@@ -12093,12 +12098,12 @@ html.u295less *,html.u295less *::before,html.u295less *::after{animation-duratio
 
 <script>
 window.HSK_SITE=1;window.HSK_READY={"1": 1, "2": 1, "3": 1, "4": 1};
-(function(){var L=2;try{var q=new URLSearchParams(location.search).get('lv');if(q){if(window.HSK_READY[+q])localStorage.setItem('hsk-level',q);history.replaceState(null,'',location.pathname+location.hash);}}catch(e){}try{L=+localStorage.getItem('hsk-level')||2}catch(e){}if(!window.HSK_READY[L])L=2;window.HSK_LEVEL=L;window.HSK_READY30={"1": 1, "2": 1, "3": 1};var LIVE30=Date.now()>=1796058000000;try{if(localStorage.getItem('hsk-pre30')==='1')LIVE30=true;}catch(e){}window.HSK_LIVE30=LIVE30;var CU='';try{CU=localStorage.getItem('hsk-cur')||'';if(!CU&&LIVE30){var fresh=!localStorage.getItem('hsk-onb');for(var i=1;i<=6&&fresh;i++)if(localStorage.getItem('hsk'+i+'-progress-v1'))fresh=false;if(fresh){CU='30';localStorage.setItem('hsk-cur','30');if(!localStorage.getItem('hsk-level')&&window.HSK_READY30[1]){L=1;window.HSK_LEVEL=1;localStorage.setItem('hsk-level','1');}}}}catch(e){}window.HSK_CUR=(LIVE30&&CU==='30'&&window.HSK_READY30[L])?'30':'';var P=(window.HSK_CUR?'n':'hsk')+L;try{var sw=JSON.parse(sessionStorage.getItem('hsk-sw')||'null');if(sw&&Date.now()-sw.t<20000){document.write('<div id="u150ov" class="u150ov" role="status"><div class="u150in"><div class="u150lv">HSK<b>'+L+'</b></div><div class="u150dots" aria-hidden="true"><i></i><i></i><i></i></div><p>Đang chuyển khóa học…</p><small>Nguyên bảo, chuỗi ngày, năng lượng và đồ của bạn được giữ nguyên</small></div></div>');setTimeout(function(){var o=document.getElementById('u150ov');if(o)o.remove();},12000);}}catch(e){}try{var rs=+sessionStorage.getItem('hsk-rs')||0;if(rs)sessionStorage.removeItem('hsk-rs');if(rs&&Date.now()-rs<20000&&!document.getElementById('u150ov')){document.write('<div id="u150ov" class="u150ov" role="status"><div class="u150in"><div class="u150dots" aria-hidden="true"><i></i><i></i><i></i></div><p>Đang tải dữ liệu tài khoản…</p><small>Tiến độ học, Nguyên bảo và đồ của bạn đang được đưa về máy này</small></div></div>');setTimeout(function(){var o=document.getElementById('u150ov');if(o)o.remove();},15000);}}catch(e){}window.HSK_PACK_VER='000e3a95';
-document.write('<script src="packs/'+P+'.js?v=000e3a95"><\/script>');
+(function(){var L=2;try{var q=new URLSearchParams(location.search).get('lv');if(q){if(window.HSK_READY[+q])localStorage.setItem('hsk-level',q);history.replaceState(null,'',location.pathname+location.hash);}}catch(e){}try{L=+localStorage.getItem('hsk-level')||2}catch(e){}if(!window.HSK_READY[L])L=2;window.HSK_LEVEL=L;window.HSK_READY30={"1": 1, "2": 1, "3": 1};var LIVE30=Date.now()>=1796058000000;try{if(localStorage.getItem('hsk-pre30')==='1')LIVE30=true;}catch(e){}window.HSK_LIVE30=LIVE30;var CU='';try{CU=localStorage.getItem('hsk-cur')||'';if(!CU&&LIVE30){var fresh=!localStorage.getItem('hsk-onb');for(var i=1;i<=6&&fresh;i++)if(localStorage.getItem('hsk'+i+'-progress-v1'))fresh=false;if(fresh){CU='30';localStorage.setItem('hsk-cur','30');if(!localStorage.getItem('hsk-level')&&window.HSK_READY30[1]){L=1;window.HSK_LEVEL=1;localStorage.setItem('hsk-level','1');}}}}catch(e){}window.HSK_CUR=(LIVE30&&CU==='30'&&window.HSK_READY30[L])?'30':'';var P=(window.HSK_CUR?'n':'hsk')+L;try{var sw=JSON.parse(sessionStorage.getItem('hsk-sw')||'null');if(sw&&Date.now()-sw.t<20000){document.write('<div id="u150ov" class="u150ov" role="status"><div class="u150in"><div class="u150lv">HSK<b>'+L+'</b></div><div class="u150dots" aria-hidden="true"><i></i><i></i><i></i></div><p>Đang chuyển khóa học…</p><small>Nguyên bảo, chuỗi ngày, năng lượng và đồ của bạn được giữ nguyên</small></div></div>');setTimeout(function(){var o=document.getElementById('u150ov');if(o)o.remove();},12000);}}catch(e){}try{var rs=+sessionStorage.getItem('hsk-rs')||0;if(rs)sessionStorage.removeItem('hsk-rs');if(rs&&Date.now()-rs<20000&&!document.getElementById('u150ov')){document.write('<div id="u150ov" class="u150ov" role="status"><div class="u150in"><div class="u150dots" aria-hidden="true"><i></i><i></i><i></i></div><p>Đang tải dữ liệu tài khoản…</p><small>Tiến độ học, Nguyên bảo và đồ của bạn đang được đưa về máy này</small></div></div>');setTimeout(function(){var o=document.getElementById('u150ov');if(o)o.remove();},15000);}}catch(e){}window.HSK_PACK_VER='d8d34b61';
+document.write('<script src="packs/'+P+'.js?v=d8d34b61"><\/script>');
 window.STROKES={};window.HSK_PACKS={};
 var A=function(src,name){var s=document.createElement('script');s.src=src;s.async=true;s.onload=function(){window.HSK_PACKS[name]=1;window.dispatchEvent(new CustomEvent('hsk-pack',{detail:name}));};document.head.appendChild(s);};
 var F=document.createElement('link');F.rel='stylesheet';F.href='https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;700&display=swap';
-document.addEventListener('DOMContentLoaded',function(){document.head.appendChild(F);setTimeout(function(){A('lib/pinyin-pro.js','pinyin');A('packs/'+P+'-strokes.js?v=000e3a95','strokes-file');A('packs/dict.js?v=000e3a95','dict');},0);});
+document.addEventListener('DOMContentLoaded',function(){document.head.appendChild(F);setTimeout(function(){A('lib/pinyin-pro.js','pinyin');A('packs/'+P+'-strokes.js?v=d8d34b61','strokes-file');A('packs/dict.js?v=d8d34b61','dict');},0);});
 if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});})();
 </script>
 <script>
@@ -34709,6 +34714,7 @@ if(window.__T)window.__u200={fwxDress,fwxRad,fwxSheet,fwxSkinDlg,fwxSkinGet,FWX_
 const U201_VER='5.155';
 /* nhật ký cập nhật lớn — mục mới nhất ở đầu */
 const U201_UPD=[
+  ['5.175','11/12/2026','Phòng Tự Học chung mượt hơn, có cô giáo, giọng Việt mới',['🏫 Phòng Tự Học chung hết bị nhảy giao diện khi vào phòng.','👩‍🏫 Cô giáo đi lại và hỏi bài trong cả phòng chung mới.','🖼️ Ghế người học Kasser English hiện đúng ảnh đại diện, kèm dòng "Học tiếng Anh".','🎧 Nghe bài khóa: nghĩa tiếng Việt đọc bằng giọng nữ tự nhiên, giống nhau trên mọi máy (kể cả khi tắt màn hình).']],
   ['5.174','10/12/2026','Một ID KasserGroup cho mọi app, tài khoản an toàn hơn',['🔑 Một ID KasserGroup và một mật khẩu đăng nhập được cả Tâm HSK lẫn Kasser English; đổi mật khẩu ở app nào cũng áp cho mọi app.','🌏 Phòng Tự Học chung: học cùng người học tiếng Anh của Kasser English, ghế có cờ và cấp độ.','💻 Mỗi tài khoản đăng nhập tối đa 2 máy (Gói Pro 3 máy), xem và đăng xuất máy khác trong Cài đặt › Tài khoản.','🛡️ Chặn và báo cáo người dùng; đổi mật khẩu cần mật khẩu hiện tại.','⚙️ Cài đặt mới: Giới thiệu, chọn mức chuyển động, xem bộ nhớ của app.','☁️ Sửa lỗi đồng bộ tiến độ HSK 3.0 khi đăng nhập và khi dùng chung máy.','🎧 Nghe bài khóa nhẹ máy hơn: hiệu ứng nền chỉ chạy khi đang phát.']],
   ['5.173','10/12/2026','Màn hình khóa đẹp hơn, vườn tiện hơn, hiệu ứng XP mới',['📱 Rời app vẫn thấy tiến độ: bài đang làm (thanh chia theo từng câu, Tiểu Long Hổ đổi nét mặt), Thi thử, chuỗi sắp mất. iPhone có nút Phát âm ngay trên màn hình khóa; Android 16 hiện ở thanh trạng thái / Now Bar.','🎧 Nghe khi tắt màn hình: ảnh bìa hiện câu đang phát; có nút mở bài khóa và hoạt ảnh nhân vật; Gói Pro nghe được mọi bài mọi cấp.','iPhone có thêm widget Học tiếp, Trò chơi, Tra từ; widget Trò chơi Android dùng hình vẽ mới.','Vườn: gieo hàng loạt nhờ Bồ Câu, thu hoạch hết nhờ Mèo ngay trong bảng chậu; bảng Hạt & Chậu chia tab rõ ràng; nhận nhiệm vụ vườn mượt hơn.','Hiệu ứng mới khi nhận XP, Nguyên bảo, lên cấp; thông báo giống nhau (cây chín…) gộp thành một dòng.','Kim Bảng gọn hơn trên điện thoại; bảng Người tốt hiện Kẻ trộm vườn theo tuần, tháng, mọi thời đại.','Đăng nhập Google/Facebook trong app quay về nhanh hơn; mở lại app tải nhanh hơn.']],
   ['5.172','09/12/2026','Nghe khi tắt màn hình dễ mở hơn, trang chủ gọn hơn',['🎧 Nghe tiếng Trung khi tắt màn hình: có ô riêng ở Khám phá (cạnh Mời bạn có thưởng) và đầu mục Luyện kỹ năng.','Thi thử HSK có thẻ lớn ngay trong Khám phá.','Trang chủ trên điện thoại: thông báo lớn (Đăng Nguyệt, nhiệm vụ tuần…) và Phòng Tự Học gộp thành một dải, lướt trái/phải để xem.']],
@@ -39111,28 +39117,36 @@ function u242State(){if(U242.nat){const j=u242NatState();if(!j.on&&U242.on){U242
 function u242Start(src,n,o){const items=u242Items(src,n);if(!items.length){try{gardenToast(U242_T.empty);}catch(e){}return;}
   u242Stop();const T=u242Title(src,n);Object.assign(U242,{on:1,playing:1,i:0,n:items.length,items,opt:o,title:T.t,sub:T.s,ln:n,src,nat:u242Nat()});
   const rate=Math.max(.5,Math.min(2,((S.set&&S.set.rate)||1)*(o.rate||1)));
-  if(U242.nat){try{AndroidApp.listenStart(JSON.stringify({title:T.t,sub:T.s,lv:LEVEL,n,items:items.map(x=>({zh:x.zh,py:x.py,vi:x.vi,urls:x.urls,g:x.g})),
+  if(U242.nat){try{AndroidApp.listenStart(JSON.stringify({title:T.t,sub:T.s,lv:LEVEL,n,items:items.map(x=>({zh:x.zh,py:x.py,vi:x.vi,viu:x.vi?u242ViUrl(x.vi):"",urls:x.urls,g:x.g})),
     opt:{vi:!!o.vi,loop:!!o.loop,sleep:o.sleep?15:0,rate}}));}catch(e){U242.nat=false;}}
   if(!U242.nat){U242.end=o.sleep?Date.now()+15*60000:0;u242WebStep(0);u242Media();}
   u242Poll();u242Strips();}
 function u242Cmd(c){if(!U242.on)return;
   if(U242.nat){try{AndroidApp.listenCmd(c);}catch(e){}if(c==='stop'){U242.on=0;U242.playing=0;}else if(c==='pause')U242.playing=0;else if(c==='play')U242.playing=1;u242Strips();return;}
   if(c==='stop')return u242Stop();
-  if(c==='pause'){U242.playing=0;U242.q++;try{voStop();}catch(e){}try{speechSynthesis.cancel();}catch(e){}}
+  if(c==='pause'){U242.playing=0;U242.q++;try{voStop();}catch(e){}u242ViStop();try{speechSynthesis.cancel();}catch(e){}}
   else if(c==='play'){U242.playing=1;u242WebStep(U242.i);}
   else if(c==='next'){U242.playing=1;u242WebStep(Math.min(U242.n-1,U242.i+1));}
   else if(c==='prev'){U242.playing=1;u242WebStep(Math.max(0,U242.i-1));}
   u242Strips();u242Media();}
-function u242Stop(){if(!U242.on)return;if(U242.nat){try{AndroidApp.listenCmd('stop');}catch(e){}}else{U242.q++;try{voStop();}catch(e){}try{speechSynthesis.cancel();}catch(e){}}
+function u242Stop(){if(!U242.on)return;if(U242.nat){try{AndroidApp.listenCmd('stop');}catch(e){}}else{U242.q++;try{voStop();}catch(e){}u242ViStop();try{speechSynthesis.cancel();}catch(e){}}
   U242.on=0;U242.playing=0;clearInterval(U242.poll);try{if(navigator.mediaSession)navigator.mediaSession.playbackState='none';}catch(e){}u242Strips();}
 /* web: câu tiếng Trung (giọng thu sẵn hoặc giọng máy) → tiếng Việt (giọng vi của trình duyệt nếu có) → nghỉ → câu sau */
+/* 11/12: nghĩa tiếng Việt đọc bằng giọng Azure Hoài My (máy chủ /v1/ttsvi, chủ app chọn); mất mạng / lỗi thì dùng giọng tiếng Việt của máy như cũ */
+function u242ViUrl(t){try{return API_BASE+'/v1/ttsvi?t='+encodeURIComponent(t);}catch(e){return '';}}
+let U242VA=null;
+function u242ViStop(){try{if(U242VA){U242VA.onended=U242VA.onerror=null;U242VA.pause();}}catch(e){}}
+function u242SayVi(text,after,alive){let fin=0;const f=()=>{if(!fin){fin=1;after();}};
+  const dev=()=>{if(fin||!alive())return;const v=u242ViVoice();if(!v)return f();try{const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=1;u.onend=f;u.onerror=f;setTimeout(f,3000+text.length*250);speechSynthesis.speak(u);}catch(e){f();}};
+  const url=u242ViUrl(text);if(!url||typeof Audio!=='function')return dev();
+  try{const a=U242VA||(U242VA=new Audio());let tm=0;a.onended=()=>{clearTimeout(tm);f();};a.onerror=()=>{clearTimeout(tm);dev();};a.src=url;
+    const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{clearTimeout(tm);dev();});tm=setTimeout(f,7000+text.length*350);}catch(e){dev();}}
 function u242ViVoice(){try{return speechSynthesis.getVoices().find(v=>/^vi/i.test(v.lang))||null;}catch(e){return null;}}
 function u242WebStep(i){const q=++U242.q;if(U242.end&&Date.now()>U242.end)return u242Stop();
   if(i>=U242.n){if(U242.opt&&U242.opt.loop)i=0;else return u242Stop();}
   U242.i=i;U242.playing=1;u242Strips();u242Media();const it=U242.items[i],rate=((U242.opt&&U242.opt.rate)||1)*.85;
   const after=()=>{if(q!==U242.q)return;setTimeout(()=>{if(q===U242.q)u242WebStep(i+1);},650);};
-  const vi=()=>{if(q!==U242.q)return;const v=U242.opt&&U242.opt.vi&&it.vi?u242ViVoice():null;if(!v)return after();
-    try{const u=new SpeechSynthesisUtterance(it.vi);u.voice=v;u.lang=v.lang;u.rate=1;let fin=0;const f=()=>{if(!fin){fin=1;after();}};u.onend=f;u.onerror=f;setTimeout(f,3000+it.vi.length*250);speechSynthesis.speak(u);}catch(e){after();}};
+  const vi=()=>{if(q!==U242.q)return;if(!(U242.opt&&U242.opt.vi&&it.vi))return after();u242SayVi(it.vi,after,()=>q===U242.q);};
   try{playOne(it.zh,rate,it.role,()=>{if(q===U242.q)setTimeout(vi,250);});}catch(e){vi();}}
 function u242Media(){try{const ms=navigator.mediaSession;if(!ms||U242.nat)return;const it=U242.items[U242.i]||{};
   ms.metadata=new MediaMetadata({title:it.zh||U242.title,artist:'Tâm HSK · '+U242.title,album:(U242.i+1)+'/'+U242.n});ms.playbackState=U242.playing?'playing':'paused';
@@ -40225,7 +40239,7 @@ function u259Gifts(uid){const g=(TRM.s&&TRM.s.gifts)||[];const mine=g.filter(a=>
   if(g.mine.length){const a=g.mine[0];h=h.replace('<span class="trmbub">',`<span class="trmbub"><span class="u259gb">${u259Esc(a.fname||'')} mời</span>`);}
 }catch(e){}return h;};})();
 /* ---------- cô giáo đi lại ---------- */
-function u259Teacher(){const fl=document.querySelector('#trmsc .trmfloor');if(!fl||!trmIn())return;const pub=TRM.s&&/^h\d-/.test(TRM.s.room||'');
+function u259Teacher(){const fl=document.querySelector('#trmsc .trmfloor');if(!fl||!trmIn())return;const pub=TRM.s&&/^(h\d|k1)-/.test(TRM.s.room||''); /* 11/12: phòng chung Kasser Hub (k1-*) cũng có cô giáo */
   let t=fl.querySelector('.u259tc');if(!pub){if(t)t.remove();return;}
   if(!t){t=document.createElement('div');t.className='u259tc';t.setAttribute('aria-hidden','true');t.innerHTML=`<span class="u259tw">${u259Use_('teacher','','0 0 120 150')}</span>`;fl.appendChild(t);}
   const ask=U259.ask&&U259.ask.until>Date.now()?U259.ask:null;
@@ -40383,7 +40397,8 @@ const U260={busy:false,raf:0};
 const u260Desk=()=>matchMedia('(min-width:821px)').matches&&document.documentElement.classList.contains('trwide');
 const u260Phone=()=>matchMedia('(max-width:820px)').matches;
 function u260Min(){try{return localStorage.getItem('hsk-u260min')==='1';}catch(e){return false;}}
-function u260Mv(el,parent,before){if(!el||!parent)return;if(el.parentNode===parent&&(before?el.nextSibling===before:!before&&el===parent.lastElementChild))return;parent.insertBefore(el,before||null);}
+/* 11/12: before===el (thanh 5 ô đã nằm ngay sau .trmwrap) → insertBefore(el,el) gỡ ra gắn lại → MutationObserver gọi lại → vẽ lại liên tục (phòng nhảy loạn) */
+function u260Mv(el,parent,before){if(!el||!parent)return;if(el.parentNode===parent&&(before===el||(before?el.nextSibling===before:!before&&el===parent.lastElementChild)))return;parent.insertBefore(el,before||null);}
 function u260Place(){const root=document.getElementById('trmroot');if(!root||!/^#tuhoc/.test(location.hash||''))return;if(U260.busy)return;U260.busy=true;
   try{const hd=document.getElementById('trmhd'),bar=document.getElementById('trmbarw'),strip=document.getElementById('trxstrip'),dock=document.getElementById('trwdock'),wrap=root.querySelector('.trmwrap'),
       left=document.getElementById('trmleft'),right=document.getElementById('trmright'),tabs=document.getElementById('trwtabs');
@@ -42031,7 +42046,7 @@ if(typeof u242Start==='function'){const base=u242Start;u242Start=function(src,n,
   const items=u242Items(src,n);if(!items.length)return;u242Stop();const T=u242Title(src,n);
   Object.assign(U242,{on:1,playing:1,i:0,n:items.length,items,opt:o,title:T.t,sub:T.s,ln:n,src,nat:u242Nat()});
   const rate=Math.max(.5,Math.min(2,((S.set&&S.set.rate)||1)*(o.rate||1))),sl=+o.sleepMin||0;
-  if(U242.nat){try{AndroidApp.listenStart(JSON.stringify({title:T.t,sub:T.s,lv:LEVEL,n,items:items.map(x=>({zh:x.zh,py:x.py,vi:x.vi,urls:x.urls,g:x.g})),opt:{vi:!!o.vi,loop:!!o.loop,sleep:sl,rate,gap:o.gap?1:0}}));}catch(e){U242.nat=false;}}
+  if(U242.nat){try{AndroidApp.listenStart(JSON.stringify({title:T.t,sub:T.s,lv:LEVEL,n,items:items.map(x=>({zh:x.zh,py:x.py,vi:x.vi,viu:x.vi?u242ViUrl(x.vi):"",urls:x.urls,g:x.g})),opt:{vi:!!o.vi,loop:!!o.loop,sleep:sl,rate,gap:o.gap?1:0}}));}catch(e){U242.nat=false;}}
   if(!U242.nat){U242.end=sl?Date.now()+sl*60000:0;u242WebStep(0);u242Media();}
   u242Poll();u242Strips();};}
 function u279Flat(lv,list){const out=[];(list||[]).forEach(l=>l.s.forEach((s,i)=>{let py='';try{py=sentPy(s.zh);}catch(e){}let urls=[];try{urls=u242Urls(s.zh,s.role);}catch(e){}
@@ -42048,8 +42063,7 @@ if(typeof u242WebStep==='function'){const base=u242WebStep;u242WebStep=function(
   if(i>=U242.n){if(U242.opt.loop)i=0;else return u242Stop();}
   U242.i=i;U242.playing=1;u242Strips();u242Media();const it=U242.items[i],rate=(U242.opt.rate||1)*.85,gap=Math.max(1800,it.zh.length*420);
   const after=()=>{if(q!==U242.q)return;setTimeout(()=>{if(q===U242.q)u242WebStep(i+1);},650);};
-  const vi=()=>{if(q!==U242.q)return;const v=U242.opt.vi&&it.vi?u242ViVoice():null;if(!v)return after();
-    try{const u=new SpeechSynthesisUtterance(it.vi);u.voice=v;u.lang=v.lang;u.rate=1;let fin=0;const f=()=>{if(!fin){fin=1;after();}};u.onend=f;u.onerror=f;setTimeout(f,3000+it.vi.length*250);speechSynthesis.speak(u);}catch(e){after();}};
+  const vi=()=>{if(q!==U242.q)return;if(!(U242.opt.vi&&it.vi))return after();u242SayVi(it.vi,after,()=>q===U242.q);};
   try{playOne(it.zh,rate,it.role,()=>{if(q===U242.q)setTimeout(vi,gap);});}catch(e){vi();}};}
 /* đếm phút nghe + hẹn giờ 30/60 phút + lưu chỗ đang nghe */
 function u279Loop(){clearInterval(U279.tick);U279.tick=setInterval(()=>{if(!u279On()){clearInterval(U279.tick);u279Mini();u279NpPaint();return;}
@@ -42906,20 +42920,23 @@ if(window.__T)window.__u294={blkHas,blkLoad,BLK,u294Ver};
 
 
 /* ===== ux295 (5.174): Kasser Hub 1.1 phía app Tâm HSK — chép từ kasser-hub/app-glue/hub_client.js (bản gốc dùng chung, sửa ở kasser-hub rồi chép lại), KH_APP='hsk'. Máy chủ chưa gắn HUB thì tự ẩn. ===== */
-/* ===== Kasser Hub 1.0 (phía app, dùng chung): KASSER HUB — tài khoản chung KasserGroup + Phòng Tự Học chung (mọi cấp, mọi app) =====
+/* ===== Kasser Hub 1.2b (phía app, dùng chung): KASSER HUB — tài khoản chung KasserGroup + Phòng Tự Học chung (mọi cấp, mọi app) =====
    Hub 1.1: Phòng Tự Học chung cho MỌI cấp độ và mọi app (tiếng Anh, tiếng Trung): 20 phòng k1-1 … k1-20, chỉ khác số phòng.
    Hub bật thì danh sách phòng theo cấp được thay bằng 20 phòng chung, vào Phòng Tự Học là tự vào phòng chung.
    Máy chủ chưa nối Hub (hoặc Hub tắt) thì khu này tự ẩn, phòng theo cấp chạy như cũ. */
 const KH_APP='hsk'; /* 'hsk' ở Tâm HSK, 'en' ở Kasser English */
-const KH_INFO={hsk:{name:'Tâm HSK',flag:'🇨🇳',lv:n=>'HSK'+n},en:{name:'Kasser English',flag:'🇬🇧',lv:n=>['','A1','A2','TOEIC 400+','TOEIC 600+','IELTS 5','IELTS 6+'][n]||''},
+const KH_INFO={hsk:{name:'Tâm HSK',flag:'🇨🇳',learn:'Học tiếng Trung',lv:n=>'HSK'+n},en:{name:'Kasser English',flag:'🇬🇧',learn:'Học tiếng Anh',lv:n=>['','A1','A2','TOEIC 400+','TOEIC 600+','IELTS 5','IELTS 6+'][n]||''},
   ja:{name:'Kasser Japan',flag:'🇯🇵',lv:n=>'N'+(6-n)},ko:{name:'Kasser Korea',flag:'🇰🇷',lv:n=>'TOPIK '+n}};
 const KH_PEER=KH_APP==='en'?'hsk':'en';const KH_ME=()=>KH_INFO[KH_APP].name,KH_PN=()=>KH_INFO[KH_PEER].name;
+const KH_SVG={hsk:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#de2910"/><path fill="#ffde00" d="M5 2.2l1 3.1h3.2l-2.6 1.9 1 3.1L5 8.4 2.4 10.3l1-3.1L.8 5.3H4z"/><circle cx="10.5" cy="2.5" r=".9" fill="#ffde00"/><circle cx="12.3" cy="4.6" r=".9" fill="#ffde00"/><circle cx="12.3" cy="7.4" r=".9" fill="#ffde00"/><circle cx="10.5" cy="9.4" r=".9" fill="#ffde00"/></svg>',
+  en:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#012169"/><path d="M0 0l30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0l30 20M30 0L0 20" stroke="#c8102e" stroke-width="1.6"/><path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="6"/><path d="M15 0v20M0 10h30" stroke="#c8102e" stroke-width="3.4"/></svg>'};
+function khFlag(app){const v=KH_SVG[app];return v?`<i class="khflag" aria-hidden="true">${v}</i>`:((KH_INFO[app]||{}).flag||'');}
 const KH={me:null,top:null,topAt:0};
 const KH_ROOMS=20;  /* 1.1: số phòng chung (khớp ROOMS ở hub.js) */
 function khOn(){return !!(TRM.cnt&&TRM.cnt.hub);}
 function khIn(){return !!(TRM.s&&TRM.s.hub);}
-function khTag(app,lvl){const I=KH_INFO[app];if(!I)return '';return `<span class="khtag${app===KH_APP?' own':''}" data-keepzh title="${esc(I.name)}">${I.flag}${lvl?' '+esc(I.lv(lvl)):''}</span>`;}
-function khAppsTxt(o){return Object.entries(o||{}).filter(([a,n])=>n>0&&KH_INFO[a]).map(([a,n])=>`${KH_INFO[a].flag}${n}`).join(' ');}
+function khTag(app,lvl){const I=KH_INFO[app];if(!I)return '';return `<span class="khtag${app===KH_APP?' own':''}" data-keepzh title="${esc(I.name)}">${khFlag(app)}${lvl?' '+esc(I.lv(lvl)):''}</span>`;}
+function khAppsTxt(o){return Object.entries(o||{}).filter(([a,n])=>n>0&&KH_INFO[a]).map(([a,n])=>`${khFlag(a)}${n}`).join(' ');}
 
 /* lớp lọc chữ không đụng nhãn/ghế/tin nhắn của người dùng app khác */
 (function(){if(typeof enScrubSkip!=='function')return;const base=enScrubSkip;
@@ -42928,7 +42945,7 @@ function khAppsTxt(o){return Object.entries(o||{}).filter(([a,n])=>n>0&&KH_INFO[
 /* danh sách phòng: Hub bật thì thay khối "chọn cấp & phòng" bằng 20 phòng chung (phần sau khối đó, nếu có, giữ nguyên) */
 (function(){const base=trwTabsHTML;trwTabsHTML=function(){let h=base.apply(this,arguments);try{
   if(!khOn()||!SOC.auth)return h;const rs=TRM.cnt.hub.rooms||[],cur=TRM.s&&TRM.s.room;
-  let k=`<div class="trwtabh khh">🌏 Phòng Tự Học chung<small>Mọi cấp độ · học cùng người học ${KH_INFO[KH_PEER].flag} ${esc(KH_PN())}</small></div><div class="trwtabl khl">`;
+  let k=`<div class="trwtabh khh">🌏 Phòng Tự Học chung<small>Mọi cấp độ · học cùng người học ${khFlag(KH_PEER)} ${esc(KH_PN())}</small></div><div class="trwtabl khl">`;
   for(let n=1;n<=KH_ROOMS;n++){const id='k1-'+n,r=rs.find(x=>x.room===id)||{};let c=r.n||0;if(cur===id&&TRM.s&&Array.isArray(TRM.s.seats))c=Math.max(c,TRM.s.seats.length);
     k+=`<button type="button" class="trwtab kh${cur===id?' on':''}${c>=16?' full':''}" data-khroom="${n}" aria-pressed="${cur===id}"><b>Phòng ${n}</b><small>${c?c+'/16'+(r.apps?' · '+khAppsTxt(r.apps):''):'trống'}</small></button>`;}
   k+='</div>'+khTopHTML();
@@ -42948,7 +42965,7 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 /* 1.1: trang chờ Phòng Tự Học khi Hub bật: bỏ khối chọn cấp, chỉ còn một nút vào phòng chung (Worker tự xếp phòng đông vui) */
 (function(){const base=trmLobbyHTML;trmLobbyHTML=function(){let h=base.apply(this,arguments);try{if(!khOn()||!SOC.auth)return h;const tot=(TRM.cnt&&TRM.cnt.hub&&TRM.cnt.hub.total)||0;
   h=h.replace(/<h3>[^<]*<\/h3>/,'<h3>🌏 Phòng Tự Học chung</h3>').replace(/<div class="trmlvs">[\s\S]*?<\/div>\s*<button type="button" class="btn pri big" data-trl="\d+">[^<]*<\/button>/,
-    `<p class="muted" style="margin:0">Mọi cấp độ ngồi chung một nơi, cả người học ${KH_INFO[KH_PEER].flag} ${esc(KH_PN())}. ${tot?'<b>'+tot+'</b> người đang học.':'Vào trước, mọi người sẽ tới!'}</p><button type="button" class="btn pri big" data-trl="${LEVEL}">🌏 Vào Phòng Tự Học chung</button>`);}catch(e){}return h;};})();
+    `<p class="muted" style="margin:0">Mọi cấp độ ngồi chung một nơi, cả người học ${khFlag(KH_PEER)} ${esc(KH_PN())}. ${tot?'<b>'+tot+'</b> người đang học.':'Vào trước, mọi người sẽ tới!'}</p><button type="button" class="btn pri big" data-trl="${LEVEL}">🌏 Vào Phòng Tự Học chung</button>`);}catch(e){}return h;};})();
 /* phòng đang ở là phòng chung (Hub): tiêu đề riêng, ghế có cờ + cấp, ẩn phần chỉ có ở phòng riêng (giơ tay hỏi, đấu đôi, bảng đen) */
 (function(){const base=trmHead;trmHead=function(){base.apply(this,arguments);try{if(!khIn())return;const h=document.getElementById('trmhd'),p=h&&h.querySelector('.trmttl p'),s=TRM.s;if(!p)return;
   const by={};s.seats.forEach(x=>{by[x.app]=(by[x.app]||0)+1;});
@@ -42956,16 +42973,23 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
   const t=h.querySelector('h1');if(t)t.textContent='Phòng Tự Học chung';}catch(e){}};})();
 (function(){const base=trmSeatHTML;trmSeatHTML=function(x){let h=base.apply(this,arguments);try{if(!x||!x.app||!khIn())return h;
   h=h.replace('<button type="button" class="trmseat','<button type="button" class="khseat trmseat').replace('<span class="trmdesk">','<span class="trmdesk">'+khTag(x.app,x.lvl));
+  if(x.avu)h=khAvu(h,x.avu,x.frame);
+  if(x.app!==KH_APP&&KH_INFO[x.app]&&KH_INFO[x.app].learn){const i=h.lastIndexOf('</span></button>');if(i>=0)h=h.slice(0,i)+`<em class="khlearn" data-keepzh>${esc(KH_INFO[x.app].learn)}</em>`+h.slice(i);}
   }catch(e){}return h;};})();
 (function(){const base=trmCard;trmCard=function(uid){base.apply(this,arguments);try{const x=TRM.s&&TRM.s.seats.find(a=>a.uid===uid);if(!x||!x.app||!khIn())return;
   const d=document.getElementById('trmdlg');if(!d)return;const ch=d.querySelector('.trmch h3');if(ch){ch.setAttribute('data-keepzh','');if(x.app!==KH_APP)ch.textContent=x.name;ch.insertAdjacentHTML('afterend','<div class="khcardtag">'+khTag(x.app,x.lvl)+' <small>'+esc((KH_INFO[x.app]||{}).name||'')+'</small></div>');}
+  if(x.avu&&khAvuOk(x.avu)){const av=d.querySelector('.avatar');if(av){av.classList.remove('han');av.classList.add('avpic');av.style.background='';av.innerHTML='<img class="avx" alt="" src="'+esc(x.avu)+'">';}}
   if(x.app!==KH_APP){d.querySelectorAll('.trmcrow').forEach(r=>{if(!r.querySelector('[data-trm],[data-trleave]'))r.innerHTML=`<p class="small muted" style="margin:0">Bạn này học ở app ${esc((KH_INFO[x.app]||{}).name||'khác')}. Kết bạn khác app sẽ có ở bản sau.</p>`;});
     d.querySelectorAll('[data-trduo]').forEach(b=>b.remove());}}catch(e){}};})();
+/* thay ảnh mặc định bằng ảnh chụp tải từ Worker app kia (chỉ nhận đường dẫn https tới Worker đã biết) */
+function khAvuOk(u){return typeof u==='string'&&/^https:\/\/(tamhsk-api|kasser-english-api)\.nguyenminhtam19081998\.workers\.dev\/v1\/avatar\/[A-Za-z0-9_-]{1,64}\?t=\d{1,14}$/.test(u);}
+function khAvu(h,u,fr){if(!khAvuOk(u))return h;const a=h.indexOf('<span class="trmav">');if(a<0)return h;const st=a+20,e=h.indexOf('<i class="trm',st);if(e<0)return h;
+  return h.slice(0,st)+`<span class="avatar avpic${fr?' fr-'+esc(fr):''}" style="width:40px;height:40px"><img class="avx" src="${esc(u)}" alt="" loading="lazy" decoding="async"></span>`+h.slice(e);}
 function khMark(){try{document.documentElement.classList.toggle('khub',khIn());}catch(e){}}
 (function(){const base=trmApply;trmApply=function(){const r=base.apply(this,arguments);khMark();return r;};})();
 (function(){const base=trmRender;trmRender=function(){const r=base.apply(this,arguments);khMark();if(trmOn())khTopLoad();return r;};})();
 /* tên người trong tin nhắn/hoạt động: người app khác có cờ */
-(function(){const base=trmName;trmName=function(uid,fb){const n=base.apply(this,arguments);try{const x=khIn()&&TRM.s.seats.find(a=>a.uid===uid);if(x&&x.app&&x.app!==KH_APP)return n+' '+(KH_INFO[x.app]||{}).flag;}catch(e){}return n;};})();
+(function(){const base=trmName;trmName=function(uid,fb){const n=base.apply(this,arguments);try{const x=khIn()&&TRM.s.seats.find(a=>a.uid===uid);if(x&&x.app&&x.app!==KH_APP)return n+' ('+((KH_INFO[x.app]||{}).name||'app khác')+')';}catch(e){}return n;};})();
 
 /* ---------- Cài đặt › Tài khoản: tài khoản chung KasserGroup ---------- */
 function khAccHTML(m){const apps=(m.apps||[]).map(a=>a.app);const other=apps.filter(a=>a!==KH_APP);
