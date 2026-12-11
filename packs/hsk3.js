@@ -68,7 +68,7 @@ Object.assign(WART,{
 '北方':()=>waBg('#eaf4ff','#e6eef7')+`<path d="M118,112 L150,52 L166,78 L178,62 L200,100 L200,112Z" fill="#b9c8dc" ${w3a_S()}/><path d="M142,67 L150,52 L158,67 Q150,62 142,67Z M172,72 L178,62 L184,72Z" fill="#fff" ${w3a_S(1.2)}/>`
   +w3a_comp(62,66,32,'N')+`<g class="wa-poke" style="transform-origin:110px 40px"><path d="M110,58 L110,22 M102,30 L110,20 L118,30" fill="none" stroke="#e5383b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>`
   +[[132,24,0],[160,18,.6],[188,30,1.2],[146,40,1.8]].map(([x,y,d])=>`<g class="wa-float" style="transform-origin:${x}px ${y}px;animation-delay:${d}s"><path d="M${x-5},${y} L${x+5},${y} M${x},${y-5} L${x},${y+5} M${x-3.5},${y-3.5} L${x+3.5},${y+3.5} M${x+3.5},${y-3.5} L${x-3.5},${y+3.5}" stroke="#7fb2e5" stroke-width="1.8" stroke-linecap="round"/></g>`).join(''),
-'打算':()=>waBg('#f4f0ff','#e0d8f7')+waShadow(46)+waP(46,57,{shirt:'#9d6bd1',mood:'n',R:[6,13],headCls:'wa-tilt'})
+'打算':()=>waBg('#f4f0ff','#d8e8f7')+waShadow(46)+waP(46,57,{shirt:'#6ba0d1',mood:'n',R:[6,13],headCls:'wa-tilt'})
   +`<circle cx="70" cy="36" r="3" fill="#fff" ${w3a_S(1.4)}/><circle cx="80" cy="27" r="5" fill="#fff" ${w3a_S(1.4)}/>`
   +`<path d="M96,40 Q86,26 100,16 Q108,4 126,10 Q142,0 160,10 Q182,8 184,26 Q196,40 182,52 Q182,70 160,68 Q146,80 128,70 Q108,78 100,64 Q86,56 96,40Z" fill="#fff" ${w3a_S()}/>`
   +`<rect x="104" y="24" width="32" height="34" rx="3" fill="#fff" ${w3a_S(1.5)}/><rect x="104" y="24" width="32" height="9" rx="2" fill="#e5383b"/>${[0,1,2,3].map(c=>[0,1].map(r=>`<rect x="${108+c*7}" y="${38+r*9}" width="5" height="5" fill="#d6dde8"/>`).join('')).join('')}<circle class="wa-pulse" style="transform-origin:124.5px 49.5px" cx="124.5" cy="49.5" r="6" fill="none" stroke="#e5383b" stroke-width="2"/>`
@@ -159,9 +159,9 @@ Object.assign(WART,{
   +`<g class="wa-float" style="transform-origin:40px 60px"><path d="M26,66 L54,66 L40,40Z" fill="#fbe3c0" ${w3a_S(1.5)}/><path d="M28,62 L52,62" stroke="#ef5b6b" stroke-width="4"/><circle cx="40" cy="38" r="4" fill="#e5383b"/></g>`
   +`<path class="wa-poke" style="transform-origin:76px 82px" d="M64,82 L54,82 M58,77 L53,82 L58,87" fill="none" stroke="#e5383b" stroke-width="2.4" stroke-linecap="round"/>`
 ,
-'其实':()=>waBg('#f4f0ff','#ddd4f2')+`<path d="M120,14 Q150,6 176,26 Q196,46 186,78 L188,100 L176,88 L168,100 L160,86 L150,100 L142,88 L132,100 L128,74 Q104,54 120,14Z" fill="#5d4f7a" opacity=".55"/><circle cx="146" cy="40" r="5" fill="#fff" opacity=".9"/><circle cx="166" cy="40" r="5" fill="#fff" opacity=".9"/>`
+'其实':()=>waBg('#f4f0ff','#d4e4f2')+`<path d="M120,14 Q150,6 176,26 Q196,46 186,78 L188,100 L176,88 L168,100 L160,86 L150,100 L142,88 L132,100 L128,74 Q104,54 120,14Z" fill="#5d4f7a" opacity=".55"/><circle cx="146" cy="40" r="5" fill="#fff" opacity=".9"/><circle cx="166" cy="40" r="5" fill="#fff" opacity=".9"/>`
   +`<g class="wa-bob" style="transform-origin:150px 108px"><path d="M138,108 Q136,92 150,90 Q164,92 162,108Z" fill="#f4a259" ${w3a_S(1.6)}/><path d="M140,90 L142,80 L148,88Z M160,90 L158,80 L152,88Z" fill="#f4a259" ${w3a_S(1.4)}/><circle cx="150" cy="92" r="9" fill="#f4a259" ${w3a_S(1.6)}/><circle cx="146.5" cy="91" r="1.6" fill="${w3a_I}"/><circle cx="153.5" cy="91" r="1.6" fill="${w3a_I}"/><path d="M161,104 Q172,102 170,92" fill="none" stroke="#f4a259" stroke-width="3" stroke-linecap="round"/></g>`
-  +waShadow(56)+waP(56,57,{shirt:'#4f9d8a',mood:'n',mouth:'o',R:{a:-15,c:'wa-poke'}})+waBubble(14,6,60,26,40)+waTxt(48,25,'哦～',14,'#9d6bd1')
+  +waShadow(56)+waP(56,57,{shirt:'#4f9d8a',mood:'n',mouth:'o',R:{a:-15,c:'wa-poke'}})+waBubble(14,6,60,26,40)+waTxt(48,25,'哦～',14,'#6ba0d1')
 +waTxt(150,78,'!',16,'#ffd166','wa-q'),
 '容易':()=>waBg('#effaf4','#d2eedf')+`<rect x="100" y="16" width="88" height="58" rx="4" fill="#fff" ${w3a_S(2)}/><path d="M118,74 L112,112 M170,74 L176,112" stroke="#8a8f99" stroke-width="3"/>`+waTxt(144,52,'1+1=2',18,'#5a8fd6')+w3a_check(178,24,10,.2)
   +waShadow(56)+waP(56,57,{shirt:'#3fb37f',mouth:'open',L:{a:120},R:{a:-55},cls:'wa-hop',front:`<g transform="translate(23 2)"><rect x="-4" y="-2" width="8" height="10" rx="3" fill="${WA_SKIN}" stroke="${w3a_I}" stroke-width="1.3"/><rect x="-2" y="-10" width="4.5" height="10" rx="2.2" fill="${WA_SKIN}" stroke="${w3a_I}" stroke-width="1.3"/></g>`})
@@ -187,7 +187,7 @@ Object.assign(WART,{
   +waP(84,50,{s:1.05,shirt:'#ef8a5b',pants:WA_SKIN,hair:'spiky',L:{a:150},R:{a:30},cls:'wa-bob',behind:`<path d="M-8,40 L-7.5,55 M8,40 L7.5,55" stroke="${w3a_I}" stroke-width="9.5" stroke-linecap="round"/>`,front:`<path d="M-13,38 L13,38 L13,46 L1,46 L0,43 L-1,46 L-13,46Z" fill="#3d6aa8" ${w3a_S(1.5)}/>`})
   +`<g class="wa-poke" style="transform-origin:130px 98px"><path d="M146,98 L116,98 M124,91 L115,98 L124,105" fill="none" stroke="#e5383b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>`+waTxt(166,104,'腿',22,'#e5383b')
   +`<g class="wa-bob" style="transform-origin:160px 60px"><circle cx="160" cy="54" r="13" fill="#fff" ${w3a_S(1.8)}/><path d="M160,47 L166,51 L164,58 L156,58 L154,51Z" fill="${w3a_I}"/></g>`,
-'秘书':()=>waBg('#f6f0ff','#e4daf2')+`<rect x="150" y="18" width="42" height="94" rx="3" fill="#c98b5a" ${w3a_S()}/><rect x="156" y="30" width="30" height="13" rx="2" fill="#fff" ${w3a_S(1.3)}/>`+waTxt(171,41,'经理',10,w3a_I)+`<circle cx="186" cy="70" r="2.5" fill="#ffd166"/>`
+'秘书':()=>waBg('#f6f0ff','#dae6f2')+`<rect x="150" y="18" width="42" height="94" rx="3" fill="#c98b5a" ${w3a_S()}/><rect x="156" y="30" width="30" height="13" rx="2" fill="#fff" ${w3a_S(1.3)}/>`+waTxt(171,41,'经理',10,w3a_I)+`<circle cx="186" cy="70" r="2.5" fill="#ffd166"/>`
   +waShadow(64)+waP(64,57,{shirt:'#e06a87',hair:'bun',hairC:'#3b2a22',glasses:1,L:[-6,30],R:[12,24],front:`<rect x="-16" y="16" width="24" height="30" rx="2" fill="#c98b5a" ${w3a_S(1.4)}/><rect x="-13" y="21" width="18" height="22" fill="#fff"/><path d="M-10,26 L2,26 M-10,31 L2,31 M-10,36 L-2,36" stroke="#9aa5b8" stroke-width="1.4"/><rect x="-7" y="14" width="6" height="4" fill="#8a8f99"/><g class="wa-tap" style="transform-origin:12px 24px"><path d="M12,24 L4,36" stroke="#5a8fd6" stroke-width="2.6" stroke-linecap="round"/></g>`})
   +`<rect x="96" y="84" width="48" height="8" rx="2" fill="#c98b5a" ${w3a_S(1.5)}/><path d="M102,92 L102,112 M138,92 L138,112" stroke="#7a5230" stroke-width="3.5"/>`
   +`<g class="wa-shake" style="transform-origin:120px 76px"><path d="M108,84 L110,74 L130,74 L132,84Z" fill="#e5383b" ${w3a_S(1.4)}/><path d="M106,72 Q120,62 134,72" fill="none" stroke="${w3a_I}" stroke-width="5" stroke-linecap="round"/></g><path d="M112,58 l-4,-6 M120,56 l0,-7 M128,58 l4,-6" stroke="#e5383b" stroke-width="2" stroke-linecap="round"/>`,
@@ -208,7 +208,7 @@ Object.assign(WART,{
   +`<path class="wa-pulse" style="transform-origin:62px 84px" d="M74,84 L56,84 M62,78 L55,84 L62,90" fill="none" stroke="#5a8fd6" stroke-width="3" stroke-linecap="round"/><path class="wa-pulse" style="transform-origin:138px 84px;animation-delay:.6s" d="M126,84 L144,84 M138,78 L145,84 L138,90" fill="none" stroke="#5a8fd6" stroke-width="3" stroke-linecap="round"/>`
   +waBubble(64,4,72,26,96)+waTxt(100,23,'A还是B?',13,'#e5383b'),
 '花':()=>waBg('#fff1f6','#ffd6e4')+`<path d="M76,112 L70,82 L130,82 L124,112Z" fill="#c9673f" ${w3a_S()}/><rect x="66" y="78" width="68" height="8" rx="2" fill="#d9774c" ${w3a_S(1.5)}/>`
-  +[[80,40,'#ef5b6b',0],[100,26,'#ffd166',.3],[120,42,'#9d6bd1',.6]].map(([x,y,c,d])=>`<g class="wa-tilt" style="transform-origin:100px 80px;animation-delay:${d}s"><path d="M100,80 Q${(100+x)/2},${y+30} ${x},${y}" fill="none" stroke="#3fb37f" stroke-width="3"/><path d="M${(100+x)/2},${y+26} q-10,-8 -14,2 q10,4 14,-2Z" fill="#5fa85a" ${w3a_S(1.1)}/>${w3a_flower(x,y,c,8)}</g>`).join('')
+  +[[80,40,'#ef5b6b',0],[100,26,'#ffd166',.3],[120,42,'#6ba0d1',.6]].map(([x,y,c,d])=>`<g class="wa-tilt" style="transform-origin:100px 80px;animation-delay:${d}s"><path d="M100,80 Q${(100+x)/2},${y+30} ${x},${y}" fill="none" stroke="#3fb37f" stroke-width="3"/><path d="M${(100+x)/2},${y+26} q-10,-8 -14,2 q10,4 14,-2Z" fill="#5fa85a" ${w3a_S(1.1)}/>${w3a_flower(x,y,c,8)}</g>`).join('')
   +`<g class="wa-fly" style="transform-origin:160px 40px"><ellipse cx="160" cy="40" rx="8" ry="6" fill="#ffd166" ${w3a_S(1.4)}/><path d="M156,35 L156,45 M160,34 L160,46" stroke="${w3a_I}" stroke-width="2"/><ellipse cx="158" cy="32" rx="5" ry="3.5" fill="#fff" opacity=".85" ${w3a_S(1)}/></g>`+waStar(36,40,5,'#ff9ec7'),
 '或者':()=>waBg('#effaf4','#d2eedf')+waShadow(100,18)+waP(100,57,{shirt:'#4f9d8a',mouth:'open',L:{a:-150},R:{a:-30},cls:'wa-bob'})
   +w3a_apple(40,82,16)+`<g transform="translate(160 82)"><path d="M-14,-2 Q-14,-18 0,-18 Q14,-18 14,-2 Q14,16 0,16 Q-14,16 -14,-2Z" fill="#f29e1f" ${w3a_S()}/><path d="M0,-18 L2,-24" stroke="#7a5230" stroke-width="2"/><circle cx="-5" cy="-6" r="1" fill="#c96f10"/><circle cx="5" cy="2" r="1" fill="#c96f10"/></g>`
@@ -233,7 +233,7 @@ Object.assign(WART,{
   +waP(88,44,{s:.95,shirt:'#f4b63f',L:[-15,-6],R:[15,-6],mood:'happy'})
   +`<rect x="22" y="80" width="138" height="26" rx="8" fill="#ef8aa2" ${w3a_S()}/><rect x="16" y="66" width="18" height="40" rx="8" fill="#e06a87" ${w3a_S()}/><rect x="148" y="66" width="18" height="40" rx="8" fill="#e06a87" ${w3a_S()}/><path d="M30,106 L30,114 M152,106 L152,114" stroke="#7a5230" stroke-width="4"/>`
   +`<ellipse cx="124" cy="78" rx="14" ry="8" fill="#ffd166" ${w3a_S(1.4)}/>`
-  +waTxt(130,40,'~',22,'#9d6bd1','wa-float')+`<g class="wa-float" style="transform-origin:146px 24px;animation-delay:.6s">${waTxt(146,28,'~',16,'#9d6bd1')}</g>`
+  +waTxt(130,40,'~',22,'#6ba0d1','wa-float')+`<g class="wa-float" style="transform-origin:146px 24px;animation-delay:.6s">${waTxt(146,28,'~',16,'#6ba0d1')}</g>`
   +`<circle class="wa-pulse" style="transform-origin:180px 28px" cx="180" cy="28" r="10" fill="#ffd166"/>`+waHeart(48,36,.7,'wa-float'),
 '甜':()=>waBg('#fff1f6','#ffd6e4')+waShadow(60)+waP(60,57,{shirt:'#ef8a5b',hair:'bun',hairC:'#5b3a29',mouth:'open',R:[24,10],L:{a:120}})
   +`<path d="M84,67 L104,34" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M84,67 L104,34" stroke="${w3a_I}" stroke-width="1" fill="none" opacity=".5"/>`
@@ -259,11 +259,11 @@ Object.assign(WART,{
 '元':()=>waBg('#fffbe6','#f2e8c2')+`<g class="wa-bob" style="transform-origin:80px 60px"><rect x="22" y="30" width="110" height="58" rx="5" fill="#f28b82" ${w3a_S(2)}/><rect x="28" y="36" width="98" height="46" rx="3" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="102" cy="59" r="16" fill="#fbe3c0" ${w3a_S(1.4)}/>`+waTxt(102,66,'¥',20,'#c0405f')+waTxt(50,58,'100',16,'#fff')+waTxt(50,76,'元',13,'#fff')+`</g>`
   +[0,1,2,3].map(k=>`<ellipse cx="160" cy="${106-k*7}" rx="18" ry="6" fill="#ffd166" ${w3a_S(1.6)}/>`).join('')
   +`<g class="wa-hop" style="transform-origin:166px 70px"><circle cx="166" cy="58" r="14" fill="#ffd166" ${w3a_S(1.8)}/>`+waTxt(166,64,'1元',11,'#b8860b')+`</g>`+waStar(186,30,6)+waStar(16,100,5,'#ffc93c','wa-tw',.5),
-'只':()=>waBg('#f3f0e8','#e2dac8')+waShadow(54)+waP(54,57,{shirt:'#9d6bd1',mood:'n',mouth:'flat',R:[10,-14],
+'只':()=>waBg('#f3f0e8','#e2dac8')+waShadow(54)+waP(54,57,{shirt:'#6ba0d1',mood:'n',mouth:'flat',R:[10,-14],
     front:`<g class="wa-shake" style="transform-origin:10px -12px"><rect x="7" y="-28" width="6" height="16" rx="3" fill="${WA_SKIN}" stroke="${w3a_I}" stroke-width="1.3"/></g>`})
   +`<ellipse cx="140" cy="102" rx="48" ry="10" fill="#fff" ${w3a_S(2)}/><ellipse cx="140" cy="100" rx="36" ry="6" fill="#f3f0e8"/>`
   +w3a_apple(140,88,13)+`<circle cx="112" cy="100" r="2" fill="#d9a066"/><circle cx="166" cy="101" r="1.6" fill="#d9a066"/>`
-  +waTxt(140,52,'1',40,'#e5383b','wa-pulse')+waTxt(140,22,'只有一个',12,'#9d6bd1'),
+  +waTxt(140,52,'1',40,'#e5383b','wa-pulse')+waTxt(140,22,'只有一个',12,'#6ba0d1'),
 });
 
 /* HSK3 Bài 4–6 */
@@ -295,7 +295,7 @@ Object.assign(WART,{
   +`<rect x="26" y="44" width="80" height="58" fill="#cfe9ff" stroke="${w3b_I}" stroke-width="1.6"/>`+[0,1,2].map(r=>`<path d="M26,${62+r*18} L106,${62+r*18}" stroke="${w3b_I}" stroke-width="1.5"/>`+[0,1,2,3,4,5].map(k=>`<rect x="${30+k*12.5}" y="${50+r*18}" width="9" height="12" rx="2" fill="${['#ef5b6b','#ffd23f','#5a8fd6','#3fb37f','#ff9ec7','#f29e1f'][(k+r)%6]}" stroke="${w3b_I}" stroke-width="1"/>`).join('')).join('')
   +waShadow(150,26)+waP(132,58,{s:.85,shirt:'#ef8a5b',hair:'bun',hairC:'#5b3a29',R:[26,22]})
   +`<g class="wa-bob" style="transform-origin:162px 100px"><path d="M150,78 L154,78 L160,100 L184,100 L188,84 L156,84" fill="none" stroke="${w3b_I}" stroke-width="2.4" stroke-linejoin="round"/><rect x="160" y="76" width="9" height="9" rx="2" fill="#ffd23f" stroke="${w3b_I}" stroke-width="1"/><rect x="171" y="74" width="10" height="11" rx="2" fill="#5a8fd6" stroke="${w3b_I}" stroke-width="1"/><circle cx="163" cy="106" r="3.5" fill="${w3b_I}"/><circle cx="181" cy="106" r="3.5" fill="${w3b_I}"/></g>`,
-'聪明':()=>waBg('#f4f0ff','#e0d8f7')+waShadow(70,20)+waP(70,57,{shirt:'#9d6bd1',glasses:1,R:{a:-70,c:'wa-wave'},L:[-14,32]})
+'聪明':()=>waBg('#f4f0ff','#d8e8f7')+waShadow(70,20)+waP(70,57,{shirt:'#6ba0d1',glasses:1,R:{a:-70,c:'wa-wave'},L:[-14,32]})
   +`<g class="wa-pulse" style="transform-origin:70px 22px"><path d="M58,30 q-8,-6 -3,-14 q2,-9 12,-8 q6,-6 13,0 q9,0 9,9 q5,7 -2,13Z" fill="#ffb8c8" stroke="${w3b_I}" stroke-width="1.6"/><path d="M66,12 q4,6 0,12 M76,10 q-3,8 2,14" fill="none" stroke="${w3b_I}" stroke-width="1.3"/></g>`+waStar(44,20,6)+waStar(98,16,5,'#ffc93c','wa-tw',.5)
   +`<g class="wa-tilt" style="transform-origin:150px 80px"><rect x="118" y="42" width="62" height="72" rx="4" fill="#fff" stroke="${w3b_I}" stroke-width="1.8"/>`+[0,1,2].map(k=>`<path d="M126,${78+k*10} L160,${78+k*10}" stroke="#ccc" stroke-width="3" stroke-linecap="round"/><path d="M164,${74+k*10} l3,4 l6,-8" fill="none" stroke="#3fb37f" stroke-width="2.4" stroke-linecap="round"/>`).join('')+`<ellipse cx="149" cy="60" rx="22" ry="12" fill="none" stroke="#e5383b" stroke-width="2.4"/></g>`+waTxt(149,66,'100',15,'#e5383b'),
 '蛋糕':()=>waBg('#fff1f6','#ffd6e4')+waShadow(100,50)+`<ellipse cx="100" cy="108" rx="48" ry="7" fill="#fff" stroke="${w3b_I}" stroke-width="1.8"/>`+w3b_cake(100,80,1.25)
@@ -316,10 +316,10 @@ Object.assign(WART,{
   +waTxt(116,92,'角',14,'#e5383b')+`<path d="M100,30 L100,110" stroke="#c9b98a" stroke-width="2" stroke-dasharray="4 4"/>`,
 '客人':()=>waBg('#fff1ec','#e9d3c4')+`<rect x="10" y="22" width="56" height="90" rx="3" fill="#c98b5a" stroke="${w3b_I}" stroke-width="1.8"/><rect x="18" y="30" width="40" height="82" fill="#a86b3d" stroke="${w3b_I}" stroke-width="1.6"/><circle cx="52" cy="72" r="3" fill="#ffd23f"/><rect x="74" y="104" width="40" height="8" rx="2" fill="#e5383b"/>`
   +waShadow(84,16)+waShadow(150,16)+waP(84,57,{shirt:'#4f9d8a',mouth:'open',L:-150,R:{a:-40,c:'wa-wave'}})
-  +waP(150,57,{flip:1,shirt:'#9d6bd1',hair:'long',hairC:'#2f2a26',R:[22,28],legs:'walk',cls:'wa-bob',front:`<g transform="translate(14 22)"><rect x="0" y="0" width="22" height="18" rx="2" fill="#ff9ec7" stroke="${w3b_I}" stroke-width="1.5"/><path d="M11,0 L11,18 M0,8 L22,8" stroke="#ffd23f" stroke-width="3"/></g>`})
+  +waP(150,57,{flip:1,shirt:'#6ba0d1',hair:'long',hairC:'#2f2a26',R:[22,28],legs:'walk',cls:'wa-bob',front:`<g transform="translate(14 22)"><rect x="0" y="0" width="22" height="18" rx="2" fill="#ff9ec7" stroke="${w3b_I}" stroke-width="1.5"/><path d="M11,0 L11,18 M0,8 L22,8" stroke="#ffd23f" stroke-width="3"/></g>`})
   +waHeart(118,24,.8,'wa-float'),
-'年级':()=>waBg('#eef3fb','#d6e0ef')+[0,1,2,3].map(k=>`<rect x="${20+k*40}" y="${96-k*20}" width="${180-20-k*40}" height="${16+k*0}" fill="${['#ffd166','#7fd1ae','#7fb4e8','#c7a6ef'][k]}" stroke="${w3b_I}" stroke-width="1.6"/>`).join('')
-  +[0,1,2,3].map(k=>`<rect x="${20+k*40}" y="${96-k*20}" width="40" height="${16+k*20}" fill="${['#ffd166','#7fd1ae','#7fb4e8','#c7a6ef'][k]}" stroke="${w3b_I}" stroke-width="1.6"/>`+waTxt(40+k*40,108-k*20+4,['一','二','三','四'][k],13,w3b_I)).join('')
+'年级':()=>waBg('#eef3fb','#d6e0ef')+[0,1,2,3].map(k=>`<rect x="${20+k*40}" y="${96-k*20}" width="${180-20-k*40}" height="${16+k*0}" fill="${['#ffd166','#7fd1ae','#7fb4e8','#a6ccef'][k]}" stroke="${w3b_I}" stroke-width="1.6"/>`).join('')
+  +[0,1,2,3].map(k=>`<rect x="${20+k*40}" y="${96-k*20}" width="40" height="${16+k*20}" fill="${['#ffd166','#7fd1ae','#7fb4e8','#a6ccef'][k]}" stroke="${w3b_I}" stroke-width="1.6"/>`+waTxt(40+k*40,108-k*20+4,['一','二','三','四'][k],13,w3b_I)).join('')
   +waP(120,24,{s:.72,shirt:'#ef8a5b',hair:'spiky',L:-130,R:-50,mouth:'open',cls:'wa-hop'})+waTxt(170,30,'年级',15,'#2b5d8a')+waStar(84,30,6),
 '年轻':()=>waBg('#effaf4','#d2eedf')+waShadow(60,14)+waShadow(132,20)
   +waP(60,72,{s:.75,hair:'old',beard:1,shirt:'#a3958a',mood:'n',R:[22,44],front:`<path d="M22,36 L24,56" stroke="#7a5230" stroke-width="3.5" stroke-linecap="round"/>`})
@@ -345,7 +345,7 @@ Object.assign(WART,{
   +`<g class="wa-bob" style="transform-origin:42px 70px"><path d="M42,110 L42,30 M32,40 L42,28 L52,40" fill="none" stroke="#3fb37f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>`
   +`<rect x="134" y="80" width="40" height="8" rx="2" fill="#c98b5a" stroke="${w3b_I}" stroke-width="1.6"/><rect x="166" y="46" width="8" height="40" rx="2" fill="#c98b5a" stroke="${w3b_I}" stroke-width="1.6"/><path d="M138,88 L138,112 M170,88 L170,112" stroke="#7a5230" stroke-width="4"/>`
   +`<path class="wa-pop" d="M140,30 L164,54 M164,30 L140,54" stroke="#e5383b" stroke-width="4" stroke-linecap="round"/>`,
-'照片':()=>waBg('#f4f0ff','#e0d8f7')+`<g class="wa-tilt" style="transform-origin:76px 70px"><rect x="22" y="18" width="104" height="100" rx="3" fill="#fff" stroke="${w3b_I}" stroke-width="1.8"/><rect x="30" y="26" width="88" height="70" fill="#cfe9ff" stroke="${w3b_I}" stroke-width="1.4"/><path d="M30,96 L30,80 L56,62 L76,78 L96,64 L118,82 L118,96Z" fill="#7fd1ae"/>`
+'照片':()=>waBg('#f4f0ff','#d8e8f7')+`<g class="wa-tilt" style="transform-origin:76px 70px"><rect x="22" y="18" width="104" height="100" rx="3" fill="#fff" stroke="${w3b_I}" stroke-width="1.8"/><rect x="30" y="26" width="88" height="70" fill="#cfe9ff" stroke="${w3b_I}" stroke-width="1.4"/><path d="M30,96 L30,80 L56,62 L76,78 L96,64 L118,82 L118,96Z" fill="#7fd1ae"/>`
   +waP(60,72,{s:.5,shirt:'#ef8a5b',hair:'bun',R:-50})+waP(88,72,{s:.5,shirt:'#5a8fd6',L:-130})+`<circle cx="106" cy="38" r="6" fill="#ffd23f"/></g>`
   +`<g transform="translate(150 86)"><rect x="-24" y="-16" width="48" height="32" rx="6" fill="#555c6e" stroke="${w3b_I}" stroke-width="1.8"/><rect x="-10" y="-22" width="16" height="7" rx="2" fill="#555c6e" stroke="${w3b_I}" stroke-width="1.5"/><circle cx="0" cy="0" r="11" fill="#9fd0ff" stroke="${w3b_I}" stroke-width="2"/><circle cx="0" cy="0" r="5" fill="#2b5d8a"/></g>`
   +`<g class="wa-pop" style="transform-origin:170px 52px">${waStar(170,52,12,'#fff3a6','wa-tw')}</g>`,
@@ -357,7 +357,7 @@ Object.assign(WART,{
   +w3b_flower(60,82,'#ff8fb1',.3)+w3b_flower(130,86,'#ffd23f',.7)+`<path d="M20,56 q20,-14 40,0" fill="none" stroke="#fff" stroke-width="3"/>`,
 '春':()=>waBg('#fff4f8','#c9ecb4')+w3b_sun(30,26,10)+`<rect x="62" y="64" width="12" height="48" rx="3" fill="#9a6a3f" stroke="${w3b_I}" stroke-width="1.6"/><circle cx="68" cy="50" r="32" fill="#ffc6d9" stroke="${w3b_I}" stroke-width="1.8"/>`
   +[[52,40],[78,34],[64,58],[86,56],[48,62]].map(([x,y],k)=>`<circle class="wa-pulse" style="transform-origin:${x}px ${y}px;animation-delay:${k*.25}s" cx="${x}" cy="${y}" r="4" fill="#ff7aa6"/>`).join('')
-  +w3b_flower(118,94,'#ff8fb1')+w3b_flower(140,96,'#ffd23f',.4)+w3b_flower(162,94,'#c7a6ef',.8)
+  +w3b_flower(118,94,'#ff8fb1')+w3b_flower(140,96,'#ffd23f',.4)+w3b_flower(162,94,'#a6ccef',.8)
   +`<g class="wa-fly" style="transform-origin:150px 44px"><path d="M150,44 q-12,-14 -16,0 q4,10 16,0 q12,-14 16,0 q-4,10 -16,0Z" fill="#ffb02e" stroke="${w3b_I}" stroke-width="1.3"/><path d="M150,36 L150,52" stroke="${w3b_I}" stroke-width="2"/></g>`
   +[0,1].map(k=>`<path class="wa-float" style="animation-delay:${k*.8}s" d="M${100+k*30},${30+k*10} q4,-4 8,0 q-4,4 -8,0Z" fill="#ffc6d9"/>`).join(''),
 '当然':()=>waBg('#eef7ff','#cfe3f5')+waShadow(50)+waShadow(150)+waP(50,57,{shirt:'#ef8a5b',hair:'bun',hairC:'#5b3a29',mood:'n',mouth:'o',R:-20})
@@ -375,7 +375,7 @@ Object.assign(WART,{
   +w3b_flower(76,32,'#ff8fb1')+w3b_sun(124,42,9,'wa-tw')
   +`<path class="wa-swing" style="transform-origin:124px 82px" d="M124,82 q12,0 16,12 q-12,2 -16,-12Z" fill="#e5762e" stroke="${w3b_I}" stroke-width="1.3"/>`
   +`<g class="wa-tilt" style="transform-origin:76px 90px" stroke="#4a8fd6" stroke-width="2.6" stroke-linecap="round"><path d="M76,78 L76,102 M66,84 L86,96 M66,96 L86,84"/></g>`
-  +`<path d="M168,30 A70,70 0 0 1 176,90" fill="none" stroke="#9d6bd1" stroke-width="3" stroke-linecap="round"/><path d="M170,84 L176,92 L182,84" fill="none" stroke="#9d6bd1" stroke-width="3" stroke-linecap="round"/>`
+  +`<path d="M168,30 A70,70 0 0 1 176,90" fill="none" stroke="#6ba0d1" stroke-width="3" stroke-linecap="round"/><path d="M170,84 L176,92 L182,84" fill="none" stroke="#6ba0d1" stroke-width="3" stroke-linecap="round"/>`
   +waTxt(26,30,'春',13,'#3f9a4f')+waTxt(176,22,'夏',13,'#c98b2a')+waTxt(176,124,'秋',13,'#e5762e')+waTxt(26,124,'冬',13,'#4a8fd6'),
 '裙子':()=>waBg('#fff1f6','#ffd6e4')+waShadow(70,26)+waP(70,46,{hair:'long',hairC:'#4a2d22',shirt:'#ff7aa6',L:-150,R:-30,cls:'wa-swing',front:`<path class="wa-swing" style="transform-origin:0px 30px" d="M-12,30 L-28,56 Q0,64 28,56 L12,30Z" fill="#ff7aa6" stroke="${w3b_I}" stroke-width="1.8" stroke-linejoin="round"/><path d="M-20,50 q5,4 10,0 q5,4 10,0 q5,4 10,0 q5,4 10,0" fill="none" stroke="#fff" stroke-width="2"/>`})
   +`<path d="M150,24 L150,14 q0,-6 6,-6" fill="none" stroke="${w3b_I}" stroke-width="2"/><path d="M128,34 L150,24 L172,34" fill="none" stroke="${w3b_I}" stroke-width="2.2"/>`
@@ -395,7 +395,7 @@ Object.assign(WART,{
   +[[30,8],[74,14],[134,24]].map(([x,r],k)=>waShadow(x,r)+`<g class="wa-pop" style="transform-origin:${x}px ${112-r}px;animation-delay:${k*.35}s"><circle cx="${x}" cy="${112-r}" r="${r}" fill="#fff" stroke="${w3b_I}" stroke-width="1.8"/><path d="M${x-r*.4},${112-r*1.3} q${r*.3},${r*.3} ${r*.6},0" fill="none" stroke="#cfe3f5" stroke-width="2"/></g>`).join('')
   +w3b_arrow(42,90,58,'#5a8fd6')+w3b_arrow(92,82,106,'#5a8fd6')
   +`<path d="M20,64 L178,22" stroke="#e5383b" stroke-width="3" stroke-dasharray="6 5"/><path d="M168,18 L180,22 L171,31" fill="none" stroke="#e5383b" stroke-width="3" stroke-linecap="round"/>`+waTxt(60,36,'越来越大',14,'#e5383b','wa-pulse'),
-'照顾':()=>waBg('#fff6e9','#f3e1c5')+w3b_bed(14,104)+`<rect x="24" y="66" width="28" height="14" rx="6" fill="#fff" stroke="${w3b_I}" stroke-width="1.5"/>`+w3b_head(40,62,{sad:1})+w3b_blanket(52,62,'#c7a6ef')
+'照顾':()=>waBg('#fff6e9','#f3e1c5')+w3b_bed(14,104)+`<rect x="24" y="66" width="28" height="14" rx="6" fill="#fff" stroke="${w3b_I}" stroke-width="1.5"/>`+w3b_head(40,62,{sad:1})+w3b_blanket(52,62,'#a6ccef')
   +`<rect x="30" y="50" width="20" height="7" rx="3" fill="#cfe9ff" stroke="${w3b_I}" stroke-width="1.2"/>`
   +waShadow(152,18)+waP(152,57,{flip:1,hair:'long',hairC:'#4a2d22',shirt:'#3fb37f',R:[28,22],L:[18,28],front:`<g transform="translate(28 18)"><path d="M-9,0 L9,0 Q8,10 0,10 Q-8,10 -9,0Z" fill="#fff" stroke="${w3b_I}" stroke-width="1.4"/><path d="M4,-2 L14,-8" stroke="#9a6a3f" stroke-width="2"/></g>`})
   +[0,1].map(k=>`<path class="wa-float" style="animation-delay:${k*.5}s" d="M${118+k*6},70 q-3,-5 0,-10" fill="none" stroke="#c9b9a6" stroke-width="2" stroke-linecap="round"/>`).join('')+waHeart(110,30,.9,'wa-pulse'),
@@ -410,10 +410,10 @@ Object.assign(WART,{
 '锻炼':()=>waBg('#fff1ec','#f6d8cc')+waShadow(100,22)+waP(100,57,{shirt:'#e5383b',hair:'spiky',mood:'n',mouth:'open',L:{a:-110,c:'wa-tap'},R:{a:-70,c:'wa-tap'}})
   +`<g class="wa-bob" style="transform-origin:100px 20px"><path d="M74,22 L126,22" stroke="#555" stroke-width="4"/><rect x="64" y="10" width="10" height="24" rx="2" fill="#3d4a66" stroke="${w3b_I}" stroke-width="1.5"/><rect x="126" y="10" width="10" height="24" rx="2" fill="#3d4a66" stroke="${w3b_I}" stroke-width="1.5"/></g>`
   +w3b_sweat(80,48)+w3b_sweat(122,52,.5)+`<g transform="translate(40 92)"><path d="M-14,0 L14,0" stroke="#555" stroke-width="4"/><rect x="-20" y="-7" width="7" height="14" rx="2" fill="#5a8fd6"/><rect x="13" y="-7" width="7" height="14" rx="2" fill="#5a8fd6"/></g>`+waStar(164,40,6)+waStar(160,84,5,'#ef8a5b','wa-tw',.5),
-'刚才':()=>waBg('#f4f0ff','#e0d8f7')+w3b_clock(52,58,32,-90,-90)+`<path class="wa-pulse" style="transform-origin:52px 58px" d="M52,58 L52,32 A26,26 0 0 0 39,35.5Z" fill="#9d6bd1" opacity=".55"/><path d="M52,58 L39,35.5" stroke="#9d6bd1" stroke-width="2" stroke-dasharray="3 3"/>`
+'刚才':()=>waBg('#f4f0ff','#d8e8f7')+w3b_clock(52,58,32,-90,-90)+`<path class="wa-pulse" style="transform-origin:52px 58px" d="M52,58 L52,32 A26,26 0 0 0 39,35.5Z" fill="#6ba0d1" opacity=".55"/><path d="M52,58 L39,35.5" stroke="#6ba0d1" stroke-width="2" stroke-dasharray="3 3"/>`
   +`<path d="M30,22 A34,34 0 0 1 44,16" fill="none" stroke="#e5383b" stroke-width="2.5"/><path d="M28,16 L30,23 L37,22" fill="none" stroke="#e5383b" stroke-width="2.5" stroke-linecap="round"/>`
   +waShadow(150,16)+waP(150,62,{s:.9,shirt:'#ef8a5b',hair:'bun',hairC:'#5b3a29',flip:1,R:{a:-20,c:'wa-poke'},mouth:'open'})
-  +waBubble(120,8,64,26,150)+waTxt(152,27,'刚才…',13,'#9d6bd1')+waTxt(52,118,'1分钟前',11,'#9d6bd1'),
+  +waBubble(120,8,64,26,150)+waTxt(152,27,'刚才…',13,'#6ba0d1')+waTxt(52,118,'1分钟前',11,'#6ba0d1'),
 '公园':()=>waBg('#eaf7ff','#9fdc8a')+`<path d="M86,140 Q100,120 110,112 L126,112 Q120,124 124,140Z" fill="#f2e2b8"/>`+w3b_tree(28,'#5cb85c',60)+w3b_tree(176,'#3f9a4f',54)+w3b_tree(150,'#7fcf6a',38)+w3b_sun(100,22,10)
   +`<rect x="44" y="94" width="40" height="5" rx="2" fill="#c98b5a" stroke="${w3b_I}" stroke-width="1.4"/><rect x="44" y="84" width="40" height="5" rx="2" fill="#c98b5a" stroke="${w3b_I}" stroke-width="1.4"/><path d="M48,99 L48,112 M80,99 L80,112" stroke="#7a5230" stroke-width="3"/>`
   +`<rect x="108" y="56" width="4" height="56" fill="#7a5230"/><rect x="92" y="40" width="40" height="18" rx="4" fill="#fff" stroke="${w3b_I}" stroke-width="1.6"/>`+waTxt(112,54,'公园',11,'#3f9a4f')
@@ -437,14 +437,14 @@ Object.assign(WART,{
   +waTxt(150,62,'E',36,'#2b5d8a')+`<path d="M130,78 L170,78 M136,90 L164,90" stroke="#2b5d8a" stroke-width="3" stroke-linecap="round"/>`
   +`<path class="wa-pop" d="M34,108 L48,122 M48,108 L34,122" stroke="#e5383b" stroke-width="3.5" stroke-linecap="round"/>`+w3b_check(150,116,9,.4)
   +`<g class="wa-tilt" style="transform-origin:100px 60px">`+w3b_specs(100,60,.6,'#3d4a66')+`</g>`,
-'特别':()=>waBg('#f4f0ff','#e0d8f7')+[[30,40],[66,40],[134,40],[170,40],[30,86],[66,86],[134,86],[170,86]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="13" fill="#c9cdd6" stroke="${w3b_I}" stroke-width="1.5"/><path d="M${x-5},${y-1} l0,1 M${x+5},${y-1} l0,1" stroke="${w3b_I}" stroke-width="2.4" stroke-linecap="round"/>`).join('')
-  +`<circle class="wa-pulse" style="transform-origin:100px 63px" cx="100" cy="63" r="30" fill="#ffe68a" opacity=".7"/>`+waStar(100,63,22,'#ff7aa6','wa-pulse')+waStar(132,20,6,'#ffc93c','wa-tw',.3)+waStar(70,112,5,'#ffc93c','wa-tw',.7)+waTxt(100,130,'特别',12,'#9d6bd1'),
+'特别':()=>waBg('#f4f0ff','#d8e8f7')+[[30,40],[66,40],[134,40],[170,40],[30,86],[66,86],[134,86],[170,86]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="13" fill="#c9cdd6" stroke="${w3b_I}" stroke-width="1.5"/><path d="M${x-5},${y-1} l0,1 M${x+5},${y-1} l0,1" stroke="${w3b_I}" stroke-width="2.4" stroke-linecap="round"/>`).join('')
+  +`<circle class="wa-pulse" style="transform-origin:100px 63px" cx="100" cy="63" r="30" fill="#ffe68a" opacity=".7"/>`+waStar(100,63,22,'#ff7aa6','wa-pulse')+waStar(132,20,6,'#ffc93c','wa-tw',.3)+waStar(70,112,5,'#ffc93c','wa-tw',.7)+waTxt(100,130,'特别',12,'#6ba0d1'),
 '突然':()=>waBg('#eef7ff','#cfe3f5')+waShadow(60,16)+waP(60,57,{shirt:'#5a8fd6',mood:'n',mouth:'o',L:-140,R:-40,cls:'wa-shake',headCls:'wa-tilt'})
   +[0,1,2].map(k=>`<path d="M${30+k*16},${22-k%2*4} L${34+k*16},${12-k%2*4}" stroke="${w3b_I}" stroke-width="2.2" stroke-linecap="round"/>`).join('')
   +`<rect x="120" y="82" width="44" height="30" rx="2" fill="#ef8a5b" stroke="${w3b_I}" stroke-width="1.8"/><path d="M120,82 L108,66 M164,82 L176,66" stroke="${w3b_I}" stroke-width="2"/>`
   +`<g class="wa-pop" style="transform-origin:142px 82px"><path d="M142,82 l-6,-6 l12,-6 l-12,-6 l12,-6 l-6,-6" fill="none" stroke="#999" stroke-width="2"/><circle cx="142" cy="38" r="12" fill="#ffd23f" stroke="${w3b_I}" stroke-width="1.8"/><circle cx="138" cy="36" r="1.8" fill="${w3b_I}"/><circle cx="146" cy="36" r="1.8" fill="${w3b_I}"/><path d="M137,42 q5,4 10,0" fill="none" stroke="${w3b_I}" stroke-width="1.6"/></g>`
   +waTxt(182,40,'!',26,'#e5383b','wa-pop')+[0,1,2].map(k=>`<path d="M${120+k*6},${26-k*4} L${110+k*2},${18-k*6}" stroke="#e5383b" stroke-width="2" stroke-linecap="round"/>`).join(''),
-'音乐':()=>waBg('#f4f0ff','#e0d8f7')+waShadow(80,18)+waP(80,57,{shirt:'#9d6bd1',hair:'spiky',L:[-20,30],R:[20,30],headCls:'wa-tilt',front:`<path d="M-17,0 Q-17,-22 0,-22 Q17,-22 17,0" fill="none" stroke="${w3b_I}" stroke-width="3.5"/><rect x="-21" y="-4" width="8" height="13" rx="3" fill="#e5383b" stroke="${w3b_I}" stroke-width="1.4"/><rect x="13" y="-4" width="8" height="13" rx="3" fill="#e5383b" stroke="${w3b_I}" stroke-width="1.4"/>`})
+'音乐':()=>waBg('#f4f0ff','#d8e8f7')+waShadow(80,18)+waP(80,57,{shirt:'#6ba0d1',hair:'spiky',L:[-20,30],R:[20,30],headCls:'wa-tilt',front:`<path d="M-17,0 Q-17,-22 0,-22 Q17,-22 17,0" fill="none" stroke="${w3b_I}" stroke-width="3.5"/><rect x="-21" y="-4" width="8" height="13" rx="3" fill="#e5383b" stroke="${w3b_I}" stroke-width="1.4"/><rect x="13" y="-4" width="8" height="13" rx="3" fill="#e5383b" stroke="${w3b_I}" stroke-width="1.4"/>`})
   +w3b_note(130,44,'#ff7aa6')+w3b_note(156,70,'#5a8fd6',.5)+w3b_note(170,32,'#3fb37f',1)+w3b_note(30,40,'#ffd23f',.8),
 '睡着':()=>`<rect x="0" y="0" width="200" height="140" rx="18" fill="#22305a"/><path d="M0,112 Q100,100 200,112 L200,122 Q200,140 182,140 L18,140 Q0,140 0,122Z" fill="#1a2444"/>`
   +`<g class="wa-bob"><circle cx="168" cy="28" r="14" fill="#ffe08a"/><circle cx="174" cy="23" r="12" fill="#22305a"/></g>`+waStar(30,22,3,'#fff')+waStar(120,16,3,'#fff','wa-tw',.5)
@@ -480,12 +480,12 @@ Object.assign(WART,{
   +w3c_line(100,30,100,118,'#e5383b',2,' stroke-dasharray="5 4"')+waTxt(40,40,'1/2',18,'#e5383b','wa-pulse')+waTxt(164,40,'一半',16,'#3fa35a')
   +w3c_clock(170,90,18,3,30,w3c_wedge(170,90,15,180,360,'#ffe08a'))+waTxt(170,126,'3:30',10),
 '差':()=>waBg('#eef3fb','#d6e0ef')+w3c_clock(66,66,40,7,55,w3c_wedge(66,66,36,330,360,'#ff8a80','wa-pulse'))
-  +waTxt(148,34,'8:00',20)+waTxt(148,58,'差 5 分',15,'#e5383b')+waShadow(156,12)+waP(156,w3c_y(.6),{s:.6,shirt:'#9d6bd1',hair:'bun',hairC:'#4a2d22',flip:1,R:{a:-30,c:'wa-poke'},mood:'n',mouth:'o'}),
+  +waTxt(148,34,'8:00',20)+waTxt(148,58,'差 5 分',15,'#e5383b')+waShadow(156,12)+waP(156,w3c_y(.6),{s:.6,shirt:'#6ba0d1',hair:'bun',hairC:'#4a2d22',flip:1,R:{a:-30,c:'wa-poke'},mood:'n',mouth:'o'}),
 '迟到':()=>waBg('#fff1ec','#f6d8cc')+`<rect x="138" y="54" width="46" height="58" rx="3" fill="#c98b5a" stroke="${w3c_I}" stroke-width="1.8"/><circle cx="176" cy="86" r="2.5" fill="#ffd166"/>`+waTxt(161,72,'教室',11,'#fff')
   +`<g class="wa-shake" style="transform-origin:161px 28px">`+w3c_clock(161,28,20,8,20)+`</g>`+waTxt(122,24,'8:20',12,'#e5383b')
   +[0,1,2].map(k=>`<path class="wa-poke" style="animation-delay:${k*.15}s" d="M${12+k*4},${62+k*14} L${36-k*2},${62+k*14}" stroke="#f29e1f" stroke-width="4" stroke-linecap="round"/>`).join('')
   +waShadow(78,20)+waP(78,58,{shirt:'#5a8fd6',legs:'walk',mood:'sad',mouth:'open',L:{a:200},R:{a:-20},cls:'wa-hop',behind:`<rect x="-24" y="16" width="14" height="22" rx="4" fill="#e5383b" stroke="${w3c_I}" stroke-width="1.6"/>`})+w3c_drop(98,48)+w3c_drop(60,44,.6),
-'感兴趣':()=>waBg('#f4f0ff','#e0d8f7')+waShadow(64,20)+waShadow(150,26)
+'感兴趣':()=>waBg('#f4f0ff','#d8e8f7')+waShadow(64,20)+waShadow(150,26)
   +waP(64,57,{shirt:'#ef8a5b',hair:'spiky',mouth:'open',L:{a:100},R:{a:-10,c:'wa-poke'},cls:'wa-bob'})+waStar(58,58,4,'#ffc93c','wa-tw')+waStar(70,58,4,'#ffc93c','wa-tw',.3)
   +`<rect x="126" y="96" width="48" height="16" rx="3" fill="#c98b5a" stroke="${w3c_I}" stroke-width="1.6"/><path d="M150,40 Q164,58 160,90 L140,90 Q136,58 150,40Z" fill="#fff" stroke="${w3c_I}" stroke-width="1.8"/><circle cx="150" cy="64" r="6" fill="#5a8fd6" stroke="${w3c_I}" stroke-width="1.5"/><path d="M140,78 L130,94 L141,90Z M160,78 L170,94 L159,90Z" fill="#e5383b" stroke="${w3c_I}" stroke-width="1.5" stroke-linejoin="round"/><path class="wa-tw" style="transform-origin:150px 94px" d="M144,90 Q150,104 156,90Z" fill="#ffb02e"/>`
   +waHeart(104,36,.9,'wa-float')+waTxt(112,66,'!',26,'#e5383b','wa-q')+waStar(182,36,6)+waStar(120,22,5,'#ff9ec7','wa-tw',.5),
@@ -501,7 +501,7 @@ Object.assign(WART,{
   +waTxt(150,54,'1 刻',24,'#2e8b5a')+waTxt(150,82,'= 15 分',15)+waStar(184,26,6)+waStar(124,104,4,'#3fb37f','wa-tw',.5),
 '同事':()=>waBg('#eef2f8','#d4dceb')+`<rect x="70" y="10" width="60" height="18" rx="4" fill="#5a8fd6" stroke="${w3c_I}" stroke-width="1.6"/>`+waTxt(100,24,'公司',11,'#fff')
   +waP(56,62,{s:.85,shirt:'#3d4a66',R:{a:-55,c:'wa-wave'},front:`<rect x="-14" y="22" width="8" height="10" rx="1.5" fill="#fff" stroke="#5a8fd6" stroke-width="1.5"/>`})
-  +waP(146,62,{s:.85,shirt:'#7a4f8a',hair:'bun',hairC:'#4a2d22',flip:1,R:{a:-55,c:'wa-wave'},front:`<rect x="-14" y="22" width="8" height="10" rx="1.5" fill="#fff" stroke="#5a8fd6" stroke-width="1.5"/>`,cls:'wa-bob'})
+  +waP(146,62,{s:.85,shirt:'#4f6e8a',hair:'bun',hairC:'#4a2d22',flip:1,R:{a:-55,c:'wa-wave'},front:`<rect x="-14" y="22" width="8" height="10" rx="1.5" fill="#fff" stroke="#5a8fd6" stroke-width="1.5"/>`,cls:'wa-bob'})
   +[[22,62],[112,152]].map(([a,b])=>`<rect x="${a+6}" y="70" width="30" height="20" rx="2" fill="#2f3a4f" stroke="${w3c_I}" stroke-width="1.5"/><rect x="${a+9}" y="73" width="24" height="14" fill="#8fd0ff"/><path d="M${a+21},90 L${a+21},96" stroke="${w3c_I}" stroke-width="3"/><rect x="${a-6}" y="96" width="${b-a+14}" height="8" rx="2" fill="#c98b5a" stroke="${w3c_I}" stroke-width="1.5"/><path d="M${a},104 L${a},114 M${b},104 L${b},114" stroke="#7a5230" stroke-width="3"/>`).join('')
   +waHeart(100,52,.6,'wa-float'),
 '以前':()=>waBg('#f7f3ea','#e7dcc4')+`<rect x="22" y="18" width="76" height="80" rx="4" fill="#a0703f" stroke="${w3c_I}" stroke-width="2"/><rect x="29" y="25" width="62" height="66" fill="#f1dfbd"/>`
@@ -514,8 +514,8 @@ Object.assign(WART,{
   +[[18,40,0],[182,58,.6],[180,22,1.1]].map(([x,y,d])=>`<g class="wa-bob" style="animation-delay:${d}s"><circle cx="${x}" cy="${y}" r="10" fill="#ffc93c" stroke="${w3c_I}" stroke-width="1.6"/><text x="${x}" y="${y+4.5}" font-size="12" text-anchor="middle" font-weight="700" fill="#a86b00">¥</text></g>`).join(''),
 /* Bài 8 */
 '安静':()=>waBg('#eef3fb','#d6e0ef')+`<rect x="128" y="18" width="62" height="94" fill="#c98b5a" stroke="${w3c_I}" stroke-width="1.8"/>`+[38,68,98].map(y=>`<path d="M128,${y} L190,${y}" stroke="${w3c_I}" stroke-width="2"/>`).join('')
-  +[[132,'#5a8fd6'],[140,'#ef5b6b'],[148,'#3fb37f'],[160,'#f4b63f'],[168,'#9d6bd1']].map(([x,c],k)=>`<rect x="${x}" y="${[22,52,82][k%3]}" width="7" height="16" fill="${c}" stroke="${w3c_I}" stroke-width="1"/>`).join('')
-  +waShadow(68,20)+waP(68,57,{shirt:'#9d6bd1',hair:'long',hairC:'#3b2a22',mood:'n',mouth:'flat',R:[3,9],front:`<rect x="1.5" y="-2" width="3.5" height="11" rx="1.7" fill="${WA_SKIN}" stroke="${w3c_I}" stroke-width="1.2"/>`})
+  +[[132,'#5a8fd6'],[140,'#ef5b6b'],[148,'#3fb37f'],[160,'#f4b63f'],[168,'#6ba0d1']].map(([x,c],k)=>`<rect x="${x}" y="${[22,52,82][k%3]}" width="7" height="16" fill="${c}" stroke="${w3c_I}" stroke-width="1"/>`).join('')
+  +waShadow(68,20)+waP(68,57,{shirt:'#6ba0d1',hair:'long',hairC:'#3b2a22',mood:'n',mouth:'flat',R:[3,9],front:`<rect x="1.5" y="-2" width="3.5" height="11" rx="1.7" fill="${WA_SKIN}" stroke="${w3c_I}" stroke-width="1.2"/>`})
   +waBubble(18,10,48,24,30)+waTxt(46,28,'嘘…',13,'#5a8fd6','wa-pulse')
   +`<g transform="translate(106 40)"><path d="M-8,-5 L-3,-5 L4,-11 L4,11 L-3,5 L-8,5Z" fill="#9aa5b8" stroke="${w3c_I}" stroke-width="1.5" stroke-linejoin="round"/><path d="M8,-6 L16,6 M16,-6 L8,6" stroke="#e5383b" stroke-width="2.6" stroke-linecap="round"/></g>`,
 '变化':()=>waBg('#effaf4','#d2eedf')+`<path d="M14,96 Q40,72 74,92 Q46,108 14,96Z" fill="#7cc46a" stroke="${w3c_I}" stroke-width="1.6"/>`
@@ -533,7 +533,7 @@ Object.assign(WART,{
   +`<path d="M100,10 L100,62" stroke="${w3c_I}" stroke-width="1.5"/><g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 -50;0 -50;0 0" keyTimes="0;.15;.5;.65;1" dur="5s" repeatCount="indefinite"/><path d="M100,0 L100,62" stroke="${w3c_I}" stroke-width="1.5"/><rect x="70" y="62" width="60" height="50" rx="3" fill="#dfe6ef" stroke="${w3c_I}" stroke-width="2"/>`+waP(100,76,{s:.48,shirt:'#ef8a5b'})+`</g>`
   +waTxt(48,30,'3',12,'#5a6b80')+waTxt(48,56,'2',12,'#5a6b80')+waTxt(48,82,'1',12,'#5a6b80')
   +`<rect x="150" y="40" width="24" height="46" rx="5" fill="#e8ecf2" stroke="${w3c_I}" stroke-width="1.6"/><circle cx="162" cy="54" r="7" fill="#fff" stroke="${w3c_I}" stroke-width="1.4"/><path d="M158,57 L162,51 L166,57Z" fill="#3fb37f" class="wa-pulse" style="transform-origin:162px 54px"/><circle cx="162" cy="73" r="7" fill="#fff" stroke="${w3c_I}" stroke-width="1.4"/><path d="M158,71 L162,77 L166,71Z" fill="#9aa5b8"/>`,
-'害怕':()=>waBg('#efeaf7','#d9d0ea')+`<path d="M52,0 L52,46" stroke="#777" stroke-width="1.2"/><g class="wa-swing" style="transform-origin:52px 0px"><path d="M52,0 L52,46" stroke="#777" stroke-width="1.2"/><ellipse cx="52" cy="54" rx="10" ry="9" fill="${w3c_I}"/>`
+'害怕':()=>waBg('#efeaf7','#d0deea')+`<path d="M52,0 L52,46" stroke="#777" stroke-width="1.2"/><g class="wa-swing" style="transform-origin:52px 0px"><path d="M52,0 L52,46" stroke="#777" stroke-width="1.2"/><ellipse cx="52" cy="54" rx="10" ry="9" fill="${w3c_I}"/>`
   +[-1,1].map(d=>[0,1,2].map(k=>`<path d="M${52+d*8},${50+k*4} q${d*8},${-6+k*3} ${d*14},${4+k*3}" fill="none" stroke="${w3c_I}" stroke-width="2"/>`).join('')).join('')+`<circle cx="48" cy="54" r="2.4" fill="#fff"/><circle cx="56" cy="54" r="2.4" fill="#fff"/></g>`
   +waShadow(130,20)+waP(130,57,{shirt:'#5a8fd6',mood:'sad',mouth:'o',L:[-14,4],R:[14,4],headCls:'wa-shake'})+w3c_drop(110,40)+w3c_drop(152,38,.7)
   +waTxt(170,40,'!!',20,'#e5383b','wa-q'),
@@ -567,8 +567,8 @@ Object.assign(WART,{
   +waShadow(100,36)+`<ellipse cx="100" cy="88" rx="32" ry="26" fill="#fff" stroke="${w3c_I}" stroke-width="2"/><ellipse cx="78" cy="106" rx="11" ry="8" fill="${w3c_I}"/><ellipse cx="122" cy="106" rx="11" ry="8" fill="${w3c_I}"/>`
   +`<g class="wa-tilt" style="transform-origin:100px 66px"><circle cx="82" cy="30" r="8" fill="${w3c_I}"/><circle cx="118" cy="30" r="8" fill="${w3c_I}"/><circle cx="100" cy="48" r="24" fill="#fff" stroke="${w3c_I}" stroke-width="2"/><ellipse cx="90" cy="46" rx="6" ry="8" transform="rotate(30 90 46)" fill="${w3c_I}"/><ellipse cx="110" cy="46" rx="6" ry="8" transform="rotate(-30 110 46)" fill="${w3c_I}"/><circle cx="91" cy="45" r="2" fill="#fff"/><circle cx="109" cy="45" r="2" fill="#fff"/><ellipse cx="100" cy="55" rx="3.5" ry="2.5" fill="${w3c_I}"/><path d="M96,60 Q100,63 104,60" fill="none" stroke="${w3c_I}" stroke-width="1.5"/></g>`
   +`<g class="wa-tap" style="transform-origin:120px 90px"><path d="M126,98 L104,58" stroke="#7cc46a" stroke-width="5" stroke-linecap="round"/><path d="M110,68 q-10,-6 -14,-2 q6,6 14,2Z M116,80 q10,-8 14,-4 q-6,8 -14,4Z" fill="#7cc46a" stroke="#3d7f3a" stroke-width="1"/><ellipse cx="122" cy="88" rx="9" ry="12" fill="${w3c_I}"/></g><ellipse cx="76" cy="84" rx="9" ry="13" fill="${w3c_I}"/>`,
-'一会儿':()=>waBg('#f4f0ff','#e0d8f7')+waShadow(58,20)+waP(58,57,{shirt:'#9d6bd1',hair:'bun',hairC:'#3b2a22',R:{a:-80,c:'wa-tap'},front:`<rect x="12" y="-14" width="4" height="10" rx="2" fill="${WA_SKIN}" stroke="${w3c_I}" stroke-width="1.2"/>`})
-  +waBubble(92,12,74,30,100)+waTxt(132,33,'等一下!',14,'#9d6bd1')
+'一会儿':()=>waBg('#f4f0ff','#d8e8f7')+waShadow(58,20)+waP(58,57,{shirt:'#6ba0d1',hair:'bun',hairC:'#3b2a22',R:{a:-80,c:'wa-tap'},front:`<rect x="12" y="-14" width="4" height="10" rx="2" fill="${WA_SKIN}" stroke="${w3c_I}" stroke-width="1.2"/>`})
+  +waBubble(92,12,74,30,100)+waTxt(132,33,'等一下!',14,'#6ba0d1')
   +`<g><animateTransform attributeName="transform" type="rotate" values="0 154 86;0 154 86;180 154 86" keyTimes="0;.8;1" dur="3s" repeatCount="indefinite"/><path d="M138,64 L170,64 L170,68 Q170,80 156,86 Q170,92 170,104 L170,108 L138,108 L138,104 Q138,92 152,86 Q138,80 138,68Z" fill="#e8f6ff" stroke="${w3c_I}" stroke-width="2"/><path d="M143,70 L165,70 Q160,80 154,84Z" fill="#f4b63f"/><path d="M154,90 L144,104 L164,104Z" fill="#f4b63f"/><rect x="134" y="60" width="40" height="5" rx="2" fill="#c98b5a" stroke="${w3c_I}" stroke-width="1.4"/><rect x="134" y="107" width="40" height="5" rx="2" fill="#c98b5a" stroke="${w3c_I}" stroke-width="1.4"/></g>`,
 '重要':()=>waBg('#fff1f1','#f5d5d5')+`<rect x="28" y="16" width="72" height="94" rx="5" fill="#fff" stroke="${w3c_I}" stroke-width="1.8"/>`+[30,42,54,66,78,90].map(y=>`<path d="M38,${y} L${y%24?90:80},${y}" stroke="#ccd" stroke-width="2.5" stroke-linecap="round"/>`).join('')
   +`<g class="wa-pulse" style="transform-origin:72px 74px"><g transform="rotate(-14 72 74)"><circle cx="72" cy="74" r="22" fill="#fff" fill-opacity=".7" stroke="#e5383b" stroke-width="3"/>`+waTxt(72,80,'重要',14,'#e5383b')+`</g></g>`
@@ -584,7 +584,7 @@ Object.assign(WART,{
   +`<circle cx="100" cy="40" r="5" fill="#ffc93c" stroke="${w3c_I}" stroke-width="1.5"/>`+waTxt(100,26,'? ',16,'#5a8fd6','wa-q'),
 '参加':()=>waBg('#fff1f6','#ffd6e4')+`<path d="M60,26 Q120,40 190,24" fill="none" stroke="#888" stroke-width="1.2"/>`+[70,88,106,124,142,160,178].map((x,k)=>`<path d="M${x},${27+Math.sin(k)*2} l6,12 l6,-11Z" fill="${['#e5383b','#f4b63f','#5a8fd6','#3fb37f'][k%4]}"/>`).join('')
   +`<rect x="96" y="48" width="64" height="18" rx="4" fill="#e5383b" stroke="${w3c_I}" stroke-width="1.5"/>`+waTxt(128,61,'晚会',12,'#fff')
-  +waShadow(118,12)+waShadow(150,12)+waP(118,w3c_y(.7),{s:.7,shirt:'#5a8fd6',R:{a:-70,c:'wa-wave'},cls:'wa-bob'})+waP(150,w3c_y(.7),{s:.7,shirt:'#9d6bd1',hair:'long',hairC:'#3b2a22',L:{a:-110,c:'wa-wave'},cls:'wa-bob',delay:.3})
+  +waShadow(118,12)+waShadow(150,12)+waP(118,w3c_y(.7),{s:.7,shirt:'#5a8fd6',R:{a:-70,c:'wa-wave'},cls:'wa-bob'})+waP(150,w3c_y(.7),{s:.7,shirt:'#6ba0d1',hair:'long',hairC:'#3b2a22',L:{a:-110,c:'wa-wave'},cls:'wa-bob',delay:.3})
   +waShadow(46,16)+waP(46,w3c_y(.85),{s:.85,shirt:'#ef8a5b',hair:'spiky',legs:'walk',R:{a:-80,c:'wa-wave'},mouth:'open',cls:'wa-hop'})+waBubble(14,12,36,22,24)+waTxt(32,28,'我!',12,'#e5383b'),
 '担心':()=>waBg('#eceff4','#d5dbe5')+waShadow(70,20)+waP(70,57,{shirt:'#5a8fd6',mood:'sad',mouth:'flat',L:[-10,8],R:[6,30],headCls:'wa-tilt'})+w3c_drop(92,46)
   +`<circle cx="94" cy="40" r="3" fill="#fff" stroke="${w3c_I}" stroke-width="1.3"/><circle cx="104" cy="30" r="5" fill="#fff" stroke="${w3c_I}" stroke-width="1.3"/><path d="M110,30 Q104,10 124,10 Q130,0 146,6 Q162,0 170,12 Q190,12 186,30 Q192,46 172,48 Q160,58 144,50 Q126,56 120,46 Q104,44 110,30Z" fill="#fff" stroke="${w3c_I}" stroke-width="1.6"/>`
@@ -597,7 +597,7 @@ Object.assign(WART,{
   +waShadow(150,24)+`<circle cx="150" cy="66" r="28" fill="#6cc4f0" stroke="${w3c_I}" stroke-width="2"/><path d="M134,50 Q146,46 148,58 Q140,66 132,62Z M152,72 Q168,64 172,78 Q162,92 152,84Z M156,42 Q166,40 168,50 Q160,52 156,42Z" fill="#7cc46a" stroke="${w3c_I}" stroke-width="1.2"/><path d="M150,94 L150,108 M138,110 L162,110" stroke="#7a5230" stroke-width="4" stroke-linecap="round"/>`,
 '先':()=>waBg('#eaf6ff','#cfe6c4')+`<path d="M150,46 L150,112 M186,46 L186,112" stroke="#7a5230" stroke-width="4"/><path d="M150,62 Q160,74 168,66 M186,62 Q178,72 172,66" fill="none" stroke="#e5383b" stroke-width="3"/>`
   +waShadow(150,18)+waP(150,w3c_y(.85),{s:.85,shirt:'#e5383b',L:{a:-130},R:{a:-50},mouth:'open',cls:'wa-hop',front:`<path d="M-6,16 L0,26 L6,16" fill="none" stroke="#5a8fd6" stroke-width="2"/><circle cx="0" cy="30" r="6" fill="#ffc93c" stroke="${w3c_I}" stroke-width="1.4"/>`})
-  +waShadow(70,14)+waP(70,w3c_y(.75),{s:.75,shirt:'#5a8fd6',legs:'walk',L:{a:200},R:{a:-20},cls:'wa-bob'})+waShadow(26,12)+waP(26,w3c_y(.65),{s:.65,shirt:'#9d6bd1',hair:'bun',legs:'walk',L:{a:200},R:{a:-20},cls:'wa-bob',delay:.3})
+  +waShadow(70,14)+waP(70,w3c_y(.75),{s:.75,shirt:'#5a8fd6',legs:'walk',L:{a:200},R:{a:-20},cls:'wa-bob'})+waShadow(26,12)+waP(26,w3c_y(.65),{s:.65,shirt:'#6ba0d1',hair:'bun',legs:'walk',L:{a:200},R:{a:-20},cls:'wa-bob',delay:.3})
   +`<g class="wa-pop"><circle cx="118" cy="24" r="13" fill="#ffc93c" stroke="${w3c_I}" stroke-width="1.8"/>`+waTxt(118,30,'1',16,'#a86b00')+`</g>`+waTxt(66,30,'2',13,'#5a6b80')+waTxt(26,46,'3',12,'#5a6b80'),
 '一定':()=>waBg('#fff6e8','#ffe2b8')+waShadow(62,20)+waP(62,57,{shirt:'#e5383b',hair:'spiky',mouth:'open',R:[2,26],L:{a:-130,c:'wa-tap'},cls:'wa-bob'})
   +waBubble(100,14,82,30,112)+waTxt(141,35,'一定!',16,'#e5383b')
@@ -613,7 +613,7 @@ Object.assign(WART,{
   +[[44,'#5a8fd6',{}],[100,'#e5383b',{hair:'bun',hairC:'#5b3a29',mouth:'open'}],[156,'#3fb37f',{hair:'spiky'}]].map(([x,c,o])=>waShadow(x,16)+waP(x,w3c_y(.8),Object.assign({s:.8,shirt:c},o))).join('')
   +w3c_down(100,30)+waTxt(100,12,'中间',11,'#e5383b'),
 '最后':()=>waBg('#eef2f8','#d4dceb')+`<rect x="4" y="66" width="24" height="46" fill="#c98b5a" stroke="${w3c_I}" stroke-width="1.8"/><rect x="2" y="60" width="28" height="8" rx="2" fill="#5a8fd6" stroke="${w3c_I}" stroke-width="1.5"/>`
-  +[[46,'#ef8a5b'],[80,'#5a8fd6'],[114,'#9d6bd1']].map(([x,c])=>waShadow(x,12)+waP(x,w3c_y(.65),{s:.65,shirt:c,flip:1})).join('')
+  +[[46,'#ef8a5b'],[80,'#5a8fd6'],[114,'#6ba0d1']].map(([x,c])=>waShadow(x,12)+waP(x,w3c_y(.65),{s:.65,shirt:c,flip:1})).join('')
   +`<circle class="wa-pulse" style="transform-origin:160px 88px" cx="160" cy="88" r="26" fill="#ffe68a" opacity=".7"/>`+waShadow(160,12)+waP(160,w3c_y(.65),{s:.65,shirt:'#3fb37f',hair:'spiky',flip:1,mood:'sad',mouth:'flat'})
   +w3c_down(160,46)+waTxt(160,22,'最后',12,'#e5383b'),
 '大山':()=>waBg('#e6f3ff','#d4ead0')+`<path d="M0,112 L48,40 L80,80 L120,24 L176,104 L200,90 L200,112Z" fill="#7cb07a" stroke="${w3c_I}" stroke-width="1.6" stroke-linejoin="round"/><path d="M120,24 L108,42 L116,40 L122,46 L130,38 L134,44Z M48,40 L40,52 L48,50 L54,54Z" fill="#fff" stroke="${w3c_I}" stroke-width="1.2" stroke-linejoin="round"/>`
@@ -644,10 +644,10 @@ Object.assign(WART,{
   +[[96,40,0],[118,30,.6]].map(([x,y,d])=>`<path class="wa-fly" style="animation-delay:${d}s" d="M${x-7},${y} Q${x-3},${y-5} ${x},${y} Q${x+3},${y-5} ${x+7},${y}" fill="none" stroke="${w3c_I}" stroke-width="1.8"/>`).join('')
   +[[96,92,'#ff9ec7'],[110,88,'#ffc93c'],[180,92,'#ff9ec7']].map(([x,y,c])=>`<path d="M${x},${y+8} L${x},${y}" stroke="#3d7f3a" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="3.5" fill="${c}" stroke="${w3c_I}" stroke-width="1"/>`).join('')
   +`<g class="wa-bob"><path d="M40,30 Q56,12 74,24 Q60,40 40,30Z" fill="#7cc46a" stroke="${w3c_I}" stroke-width="1.4"/><path d="M42,30 Q56,26 70,24" fill="none" stroke="#3d7f3a" stroke-width="1.2"/></g>`,
-'换':()=>waBg('#f4f0ff','#e0d8f7')+`<path d="M18,30 L182,30" stroke="#888" stroke-width="2"/>`
+'换':()=>waBg('#f4f0ff','#d8e8f7')+`<path d="M18,30 L182,30" stroke="#888" stroke-width="2"/>`
   +`<path d="M46,30 L46,40" stroke="#888" stroke-width="2"/>`+w3c_tee(46,40,'#e5383b')+`<path d="M154,30 L154,40" stroke="#888" stroke-width="2"/>`+w3c_tee(154,40,'#5a8fd6')
   +`<g>${w3c_spin(100,64,3)}<path d="M80,54 A22,22 0 0 1 120,54" fill="none" stroke="#3fb37f" stroke-width="4" stroke-linecap="round"/><path d="M114,46 L121,55 L110,57" fill="none" stroke="#3fb37f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M120,74 A22,22 0 0 1 80,74" fill="none" stroke="#f29e1f" stroke-width="4" stroke-linecap="round"/><path d="M86,82 L79,73 L90,71" fill="none" stroke="#f29e1f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>`
-  +waShadow(100,12)+waP(100,w3c_y(.5),{s:.5,shirt:'#9d6bd1',hair:'bun',hairC:'#3b2a22'}),
+  +waShadow(100,12)+waP(100,w3c_y(.5),{s:.5,shirt:'#6ba0d1',hair:'bun',hairC:'#3b2a22'}),
 '旧':()=>waBg('#f3efe6','#e2d8c3')+waShadow(100,40)+`<g class="wa-swing" style="transform-origin:100px 110px"><rect x="62" y="28" width="76" height="82" rx="4" fill="#b89a74" stroke="${w3c_I}" stroke-width="2"/><rect x="66" y="30" width="72" height="78" fill="#f1e2bf" opacity=".5"/><rect x="62" y="28" width="10" height="82" fill="#9a7b56" stroke="${w3c_I}" stroke-width="1.6"/>`
   +`<path d="M138,40 L128,48 L138,56 M110,28 L116,40 L108,46" fill="none" stroke="${w3c_I}" stroke-width="1.5"/><rect x="88" y="72" width="26" height="20" fill="#8aa0b8" stroke="${w3c_I}" stroke-width="1.5" transform="rotate(-8 101 82)"/><path d="M88,76 l4,0 M88,82 l4,0 M88,88 l4,0 M110,72 l4,0 M110,78 l4,0" stroke="#fff" stroke-width="1.4" transform="rotate(-8 101 82)"/></g>`
   +`<path d="M62,28 L62,50 M62,28 L84,28 M62,28 L78,44 M62,38 Q68,36 72,28 M62,46 Q76,42 80,28" fill="none" stroke="#999" stroke-width="1"/>`
@@ -728,7 +728,7 @@ Object.assign(WART,{
   +waP(124,57,{shirt:'#5a8fd6',mood:'n',L:{a:200,c:'wa-poke2'},flip:0})
   +`<g opacity=".95">${w3d_bulb(160,22,0)}</g>`+waTxt(55,92,'OFF',13,'#ffd166')+waStar(178,58,3,'#fff','wa-tw')+waStar(22,24,3,'#fff','wa-tw',.6),
 '会议':()=>waBg('#eef2f8','#d4dceb')+`<rect x="62" y="8" width="76" height="44" rx="4" fill="#fff" stroke="${w3d_I}" stroke-width="1.8"/><g class="wa-pulse" style="transform-origin:100px 46px">${[[74,20],[90,30],[106,14],[122,24]].map(([x,h])=>`<rect x="${x}" y="${46-h}" width="10" height="${h}" fill="#5a8fd6" stroke="${w3d_I}" stroke-width="1"/>`).join('')}</g>`
-  +waP(36,64,{s:.75,shirt:'#3d4a66',R:{a:-40,c:'wa-wave'},mouth:'open'})+waP(80,70,{s:.7,shirt:'#ef8a5b',hair:'bun',hairC:'#5b3a29'})+waP(122,70,{s:.7,shirt:'#4f9d8a',glasses:1})+waP(164,64,{s:.75,shirt:'#9d6bd1',hair:'long',hairC:'#2f2a26',flip:1})
+  +waP(36,64,{s:.75,shirt:'#3d4a66',R:{a:-40,c:'wa-wave'},mouth:'open'})+waP(80,70,{s:.7,shirt:'#ef8a5b',hair:'bun',hairC:'#5b3a29'})+waP(122,70,{s:.7,shirt:'#4f9d8a',glasses:1})+waP(164,64,{s:.75,shirt:'#6ba0d1',hair:'long',hairC:'#2f2a26',flip:1})
   +`<rect x="10" y="94" width="180" height="10" rx="4" fill="#c98b5a" stroke="${w3d_I}" stroke-width="1.8"/><path d="M24,104 L24,116 M176,104 L176,116" stroke="#7a5230" stroke-width="4"/>${[60,100,140].map(x=>`<rect x="${x-6}" y="88" width="12" height="6" fill="#fff" stroke="${w3d_I}" stroke-width="1"/>`).join('')}`,
 '结束':()=>waBg('#3a2e40','#6b4a3a')+`<rect x="20" y="10" width="160" height="96" fill="#fff4dc" stroke="${w3d_I}" stroke-width="2"/>`+waTxt(100,58,'THE END',20,'#3a2e2a')+waTxt(100,82,'结束',15,'#e5383b')
   +`<path d="M20,10 L180,10 L180,22 Q100,30 20,22Z" fill="#c0392b" stroke="${w3d_I}" stroke-width="1.6"/>`
@@ -752,17 +752,17 @@ Object.assign(WART,{
 '瓶子':()=>waBg('#eaf6f0','#cfe6db')+w3d_table(20,98,160)
   +w3d_bottle(52,40,'#5fbf8f',54)+`<g class="wa-swing" style="transform-origin:100px 98px">${w3d_bottle(100,30,'#6cc4f0',64)}<rect x="90" y="60" width="20" height="18" rx="2" fill="#fff" stroke="${w3d_I}" stroke-width="1.2"/></g>`
   +`<path d="M134,62 L166,62 L166,92 Q166,97 161,97 L139,97 Q134,97 134,92Z" fill="#f4b63f" fill-opacity=".85" stroke="${w3d_I}" stroke-width="1.6"/><rect x="132" y="54" width="36" height="9" rx="2" fill="#c0392b" stroke="${w3d_I}" stroke-width="1.4"/>`+waStar(122,26,4,'#fff','wa-tw'),
-'双':()=>waBg('#f4f0ff','#e0d8f7')+w3d_shoe(26,104,'#ef5b6b')+w3d_shoe(60,104,'#ef5b6b')
-  +`<path d="M22,70 Q56,58 92,70" fill="none" stroke="#9d6bd1" stroke-width="2.4" stroke-dasharray="4 3"/>`+waTxt(57,60,'×2',14,'#9d6bd1')
+'双':()=>waBg('#f4f0ff','#d8e8f7')+w3d_shoe(26,104,'#ef5b6b')+w3d_shoe(60,104,'#ef5b6b')
+  +`<path d="M22,70 Q56,58 92,70" fill="none" stroke="#6ba0d1" stroke-width="2.4" stroke-dasharray="4 3"/>`+waTxt(57,60,'×2',14,'#6ba0d1')
   +`<g class="wa-swing" style="transform-origin:150px 90px"><path d="M120,108 L176,74" stroke="#c98b5a" stroke-width="4" stroke-linecap="round"/><path d="M128,110 L182,80" stroke="#a8743f" stroke-width="4" stroke-linecap="round"/></g>`
   +`<g class="wa-pop" style="transform-origin:100px 30px"><rect x="66" y="12" width="68" height="28" rx="10" fill="#fff" stroke="${w3d_I}" stroke-width="1.8"/></g>`+waTxt(100,33,'一双',17,'#c0405f'),
 '图书馆':()=>waBg('#f6f0e6','#e6d8c0')+`<path d="M20,34 L100,8 L180,34Z" fill="#c98b5a" stroke="${w3d_I}" stroke-width="2" stroke-linejoin="round"/><rect x="26" y="34" width="148" height="78" fill="#fff4dc" stroke="${w3d_I}" stroke-width="2"/>`+waTxt(100,29,'图书馆',11,'#fff')
-  +[40,64,88].map((y,r)=>`<path d="M32,${y+20} L118,${y+20}" stroke="#7a5230" stroke-width="3"/>`+[0,1,2,3,4,5,6,7].map(k=>`<rect x="${34+k*10.5}" y="${y+(k%3)*2}" width="8" height="${20-(k%3)*2}" rx="1" fill="${['#e5383b','#5a8fd6','#3fb37f','#f4b63f','#9d6bd1'][(k+r)%5]}" stroke="${w3d_I}" stroke-width="1"/>`).join('')).join('')
+  +[40,64,88].map((y,r)=>`<path d="M32,${y+20} L118,${y+20}" stroke="#7a5230" stroke-width="3"/>`+[0,1,2,3,4,5,6,7].map(k=>`<rect x="${34+k*10.5}" y="${y+(k%3)*2}" width="8" height="${20-(k%3)*2}" rx="1" fill="${['#e5383b','#5a8fd6','#3fb37f','#f4b63f','#6ba0d1'][(k+r)%5]}" stroke="${w3d_I}" stroke-width="1"/>`).join('')).join('')
   +waP(150,66,{s:.72,shirt:'#4f9d8a',glasses:1,L:[-2,24],R:[2,24],front:`<g class="wa-bob" style="transform-origin:0 24px"><rect x="-14" y="16" width="28" height="16" rx="1" fill="#fff" stroke="${w3d_I}" stroke-width="1.6"/><path d="M0,16 L0,32" stroke="${w3d_I}" stroke-width="1.4"/></g>`}),
-'忘记':()=>waBg('#f3f0ff','#ddd6f2')+waShadow(70)+waP(70,57,{shirt:'#5a8fd6',mood:'n',mouth:'o',R:[8,-14],headCls:'wa-tilt'})
+'忘记':()=>waBg('#f3f0ff','#d6e5f2')+waShadow(70)+waP(70,57,{shirt:'#5a8fd6',mood:'n',mouth:'o',R:[8,-14],headCls:'wa-tilt'})
   +`<circle cx="104" cy="32" r="3" fill="#fff" stroke="${w3d_I}" stroke-width="1.4"/><circle cx="112" cy="22" r="4.5" fill="#fff" stroke="${w3d_I}" stroke-width="1.4"/><ellipse cx="150" cy="38" rx="38" ry="28" fill="#fff" stroke="${w3d_I}" stroke-width="1.8"/>`
   +`<g opacity=".35"><circle cx="138" cy="38" r="8" fill="none" stroke="#f4b63f" stroke-width="4"/><path d="M146,38 L166,38 M160,38 L160,46 M166,38 L166,44" stroke="#f4b63f" stroke-width="4"/></g>`
-  +`<g class="wa-q" style="transform-origin:152px 40px">${waTxt(152,50,'?',30,'#e5383b')}</g>`+waTxt(100,130,'钥匙呢?',11,'#5a4a8a'),
+  +`<g class="wa-q" style="transform-origin:152px 40px">${waTxt(152,50,'?',30,'#e5383b')}</g>`+waTxt(100,130,'钥匙呢?',11,'#4a6b8a'),
 '习惯':()=>waBg('#eef8ef','#d2ead6')+`<rect x="100" y="14" width="88" height="80" rx="6" fill="#fff" stroke="${w3d_I}" stroke-width="1.8"/><rect x="100" y="14" width="88" height="14" rx="6" fill="#e5383b" stroke="${w3d_I}" stroke-width="1.8"/>`
   +[0,1,2,3,4,5,6,7,8,9,10,11].map(k=>{const x=112+(k%4)*21,y=40+Math.floor(k/4)*18;return k<11?`<path class="wa-pop" style="transform-origin:${x}px ${y}px;animation-delay:${(k*.12).toFixed(2)}s" d="M${x-5},${y} L${x-1},${y+4} L${x+6},${y-5}" fill="none" stroke="#3fb37f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`:`<rect x="${x-6}" y="${y-6}" width="12" height="12" rx="2" fill="none" stroke="#9aa3ad" stroke-width="1.4" stroke-dasharray="2 2"/>`;}).join('')
   +w3d_clock(30,30,15,7,0)+waShadow(56)+waP(56,57,{shirt:'#ef8a5b',hair:'spiky',R:{a:-30,c:'wa-tap'},legs:'walk',cls:'wa-bob'})+waTxt(144,110,'每天',13,'#2f6d3a'),
@@ -784,7 +784,7 @@ Object.assign(WART,{
   +`<g class="wa-pop" style="transform-origin:152px 88px;animation-delay:.5s"><circle cx="152" cy="88" r="15" fill="none" stroke="#e5383b" stroke-width="2.4"/>${waTxt(152,92,'OK',10,'#e5383b')}</g>`,
 '画':()=>waBg('#fff6ec','#f2dcc4')+`<path d="M86,112 L106,20 L126,112 M106,20 L106,112" stroke="#7a5230" stroke-width="4" stroke-linecap="round"/>`
   +`<rect x="70" y="24" width="76" height="60" rx="3" fill="#fff" stroke="${w3d_I}" stroke-width="2"/><path d="M74,80 L96,54 L110,68 L122,56 L142,80Z" fill="#5fa85a" stroke="${w3d_I}" stroke-width="1.4" stroke-linejoin="round"/><circle cx="128" cy="38" r="7" fill="#ffd23f" stroke="${w3d_I}" stroke-width="1.4"/><path d="M80,40 q6,-4 12,0" fill="none" stroke="#5a8fd6" stroke-width="2"/>`
-  +waShadow(40)+waP(40,57,{shirt:'#9d6bd1',hair:'bun',hairC:'#5b3a29',R:{a:-20,c:'wa-tap'},front:``})
+  +waShadow(40)+waP(40,57,{shirt:'#6ba0d1',hair:'bun',hairC:'#5b3a29',R:{a:-20,c:'wa-tap'},front:``})
   +`<g class="wa-tap" style="transform-origin:52px 77px"><path d="M56,72 L76,56" stroke="#c98b5a" stroke-width="3" stroke-linecap="round"/><path d="M76,56 L82,51" stroke="#e5383b" stroke-width="4" stroke-linecap="round"/></g>`
   +`<ellipse cx="166" cy="104" rx="20" ry="9" fill="#fff" stroke="${w3d_I}" stroke-width="1.6"/>${['#e5383b','#5a8fd6','#ffd23f','#3fb37f'].map((c,k)=>`<circle cx="${154+k*8}" cy="103" r="3" fill="${c}"/>`).join('')}`,
 '教':()=>waBg('#f0f5ff','#d8e2f2')+`<rect x="8" y="12" width="88" height="56" rx="4" fill="#2f5d4e" stroke="#7a5230" stroke-width="4"/>`+waTxt(52,38,'2+3=?',14,'#f5f5f0')+waTxt(52,58,'= 5',13,'#ffe68a','wa-pop')
@@ -842,7 +842,7 @@ Object.assign(WART,{
   +waShadow(160,14)+waP(160,76,{s:.72,shirt:'#ef8a5b',mood:'sad',flip:1,L:[-10,-14],R:[10,-14]})+waTxt(160,24,'坏了!',12,'#e5383b'),
 '礼物':()=>waBg('#fff1f6','#ffd6e4')+waShadow(50)+waShadow(150)
   +waP(50,57,{shirt:'#5a8fd6',R:[30,26]})+waP(150,57,{shirt:'#ef8a5b',hair:'long',hairC:'#4a2d22',flip:1,R:[24,24],L:{a:-120},mouth:'open'})
-  +`<g class="wa-bob" style="transform-origin:100px 96px">${w3d_gift(84,74,32,'#9d6bd1')}</g>`
+  +`<g class="wa-bob" style="transform-origin:100px 96px">${w3d_gift(84,74,32,'#6ba0d1')}</g>`
   +waHeart(100,30,.9,'wa-float')+waStar(78,48,5,'#ffc93c','wa-tw')+waStar(124,44,4,'#ff9ec7','wa-tw',.5),
 '奶奶':()=>waBg('#fbf0f6','#ecd6e2')+waShadow(84,20)+`<path d="M130,112 L130,74 Q130,64 140,64 L170,64 Q180,64 180,74 L180,112" fill="#c98b5a" stroke="${w3d_I}" stroke-width="1.8"/>`
   +waP(84,55,{s:1.05,hair:'bun',hairC:'#e8e4dc',glasses:1,shirt:'#c06a9a',L:[-4,30],R:[6,30],front:`<circle cx="0" cy="30" r="7" fill="#ef5b6b" stroke="${w3d_I}" stroke-width="1.4"/><path class="wa-tap" style="transform-origin:-6px 30px" d="M-12,22 L4,36 M-2,22 L10,34" stroke="#c98b5a" stroke-width="2" stroke-linecap="round"/>`})
@@ -878,7 +878,7 @@ Object.assign(WART,{
   +`<g>${w3d_mv('14 0;0 0;0 0;14 0',3)}${waShadow(140)}${waP(140,57,{shirt:'#ef8a5b',hair:'long',hairC:'#2f2a26',flip:1,legs:'walk',mood:'n',mouth:'o',R:{a:-60}})}</g>`
   +`<g class="wa-pop" style="transform-origin:100px 26px">${waTxt(86,32,'!',22,'#e5383b')}${waTxt(114,32,'!',22,'#e5383b')}</g>`+waStar(100,56,7,'#ffc93c','wa-tw')
   +waTxt(100,132,'诶，是你！',11,'#7a5230'),
-'愿意':()=>waBg('#f4f0ff','#e0d8f7')+waShadow(52)+waShadow(148)
+'愿意':()=>waBg('#f4f0ff','#d8e8f7')+waShadow(52)+waShadow(148)
   +waP(52,57,{shirt:'#5a8fd6',mood:'n',L:[-14,30],R:[16,26]})+waBubble(14,2,62,22,30)+waTxt(48,18,'帮我?',11,'#2b5d8a')
   +waP(148,57,{shirt:'#ef8a5b',hair:'bun',hairC:'#5b3a29',flip:1,R:{a:-80,c:'wa-wave'},mouth:'open',headCls:'wa-bow2'})
   +waBubble(118,2,64,22,170)+waTxt(154,18,'我愿意!',11,'#c0405f')+w3d_check(104,56,11)+waHeart(110,90,.7,'wa-float'),
@@ -946,7 +946,7 @@ Object.assign(WART,{
   +`<g class="wa-tap" style="transform-origin:84px 67px"><rect x="78" y="58" width="18" height="14" rx="4" fill="#ffd166" stroke="${w3e_I}" stroke-width="1.5"/></g>`
   +waStar(170,32,8,'#ffc93c')+waStar(108,26,6,'#7cc4f0','wa-tw',.4)+waStar(172,96,6,'#ffc93c','wa-tw',.8)+waStar(126,104,4,'#7cc4f0','wa-tw',1.2)
   +[0,1].map(k=>`<circle class="wa-float" style="transform-origin:${30+k*14}px 30px;animation-delay:${k*.8}s" cx="${30+k*14}" cy="${30-k*6}" r="${5-k}" fill="#fff" stroke="#7cc4f0" stroke-width="1.5"/>`).join(''),
-'故事':()=>waBg('#f4f0ff','#e0d8f7')+waShadow(56,18)+waShadow(150,14)
+'故事':()=>waBg('#f4f0ff','#d8e8f7')+waShadow(56,18)+waShadow(150,14)
   +waP(56,57,{hair:'old',glasses:1,shirt:'#8a6f9e',L:[2,30],R:[18,28]})
   +`<path d="M56,84 L72,80 L72,98 L56,102Z M72,80 L88,84 L88,102 L72,98Z" fill="#fff" stroke="${w3e_I}" stroke-width="1.5" stroke-linejoin="round"/><path d="M60,88 L69,86 M60,93 L69,91 M75,86 L84,88 M75,91 L84,93" stroke="#bbb" stroke-width="1.3"/>`
   +waP(150,70,{s:.75,shirt:'#f4b63f',hair:'bun',hairC:'#5b3a29',mood:'n',mouth:'o',cls:'wa-bob'})
@@ -962,7 +962,7 @@ Object.assign(WART,{
   +`<path d="M24,90 L116,90" stroke="#7a5230" stroke-width="3" opacity=".5"/>`
   +waShadow(156,18)+waP(156,57,{shirt:'#f4b63f',hair:'spiky',mouth:'open',L:{a:-130,c:'wa-wave'}})+w3e_check(184,26,13,.3)+waStar(126,26,5,'#ffc93c','wa-tw',.6),
 '节目':()=>waBg('#fff4e6','#f7dcb8')+w3e_tv(16,14,112,76)
-  +`<path d="M72,22 L46,82 L98,82Z" fill="#ffe68a" opacity=".35"/><rect x="26" y="74" width="92" height="10" fill="#9d6bd1"/>`
+  +`<path d="M72,22 L46,82 L98,82Z" fill="#ffe68a" opacity=".35"/><rect x="26" y="74" width="92" height="10" fill="#6ba0d1"/>`
   +waP(72,42,{s:.48,shirt:'#e06a87',hair:'long',hairC:'#2f2a26',mouth:'open',R:{a:-70},cls:'wa-bob'})
   +w3e_note(36,46,'#ffd166')+w3e_note(104,40,'#7cc4f0',.8)+waStar(32,28,4,'#fff','wa-tw',.3)+waStar(112,64,3,'#fff','wa-tw',.9)
   +`<rect x="134" y="86" width="60" height="22" rx="6" fill="#ef8a5b" stroke="${w3e_I}" stroke-width="1.8"/>`
@@ -1010,7 +1010,7 @@ Object.assign(WART,{
 /* Bài 15 */
 '除了':()=>waBg('#eef7ec','#d4ead0')+`<rect x="12" y="44" width="108" height="66" rx="12" fill="#fff" stroke="#3fb37f" stroke-width="2.4" stroke-dasharray="7 5"/>`
   +w3e_banana(22,70,-10,.8)+`<circle cx="76" cy="80" r="13" fill="#f29e1f" stroke="${w3e_I}" stroke-width="1.6"/><path d="M76,67 l2,-5" stroke="#3fb37f" stroke-width="3"/>`
-  +[[98,74],[106,74],[102,81],[94,81],[110,81],[98,88],[106,88],[102,95]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#9d6bd1" stroke="${w3e_I}" stroke-width="1"/>`).join('')
+  +[[98,74],[106,74],[102,81],[94,81],[110,81],[98,88],[106,88],[102,95]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#6ba0d1" stroke="${w3e_I}" stroke-width="1"/>`).join('')
   +w3e_check(42,98,8,.2)+w3e_check(76,100,8,.4)+w3e_check(112,100,8,.6)
   +`<g class="wa-poke"><path d="M124,76 L144,76 M137,69 L145,76 L137,83" fill="none" stroke="#e5383b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>`
   +`<g class="wa-bob">${w3e_apple(170,78,16)}</g>`+w3e_cross(186,100,8,.8)+waTxt(166,40,'除了',14,'#e5383b'),
@@ -1021,7 +1021,7 @@ Object.assign(WART,{
   +`<rect x="150" y="56" width="28" height="48" rx="5" fill="#2b2f55" stroke="${w3e_I}" stroke-width="1.8"/><rect x="153" y="61" width="22" height="34" rx="2" fill="#fff"/><path d="M156,70 L172,70 L172,82 L156,82Z M156,70 L164,77 L172,70" fill="#ffe68a" stroke="${w3e_I}" stroke-width="1.2" stroke-linejoin="round"/>`
   +`<g class="wa-pop" style="animation-delay:.9s"><circle cx="178" cy="56" r="8" fill="#e5383b" stroke="${w3e_I}" stroke-width="1.3"/></g>`+waTxt(178,60,'1',10,'#fff'),
 '花':()=>waBg('#fff6e8','#ffe2b8')+waShadow(60,18)
-  +waP(60,57,{shirt:'#9d6bd1',mood:'sad',R:[22,22],L:[-6,26],front:`<path d="M10,16 L34,16 L34,32 L10,32Z" fill="#8b4a22" stroke="${w3e_I}" stroke-width="1.6"/><path d="M10,16 L22,6 L34,16" fill="#a6602f" stroke="${w3e_I}" stroke-width="1.5" stroke-linejoin="round"/>`})
+  +waP(60,57,{shirt:'#6ba0d1',mood:'sad',R:[22,22],L:[-6,26],front:`<path d="M10,16 L34,16 L34,32 L10,32Z" fill="#8b4a22" stroke="${w3e_I}" stroke-width="1.6"/><path d="M10,16 L22,6 L34,16" fill="#a6602f" stroke="${w3e_I}" stroke-width="1.5" stroke-linejoin="round"/>`})
   +[0,1,2,3].map(k=>`<g class="wa-float" style="transform-origin:${96+k*14}px 60px;animation-delay:${k*.45}s"><circle cx="${96+k*14}" cy="${60-k*6}" r="7" fill="#ffc93c" stroke="${w3e_I}" stroke-width="1.4"/>${waTxt(96+k*14,64-k*6,'¥',8,'#b8860b')}</g>`).join('')
   +`<g class="wa-fly" style="animation-delay:.6s"><rect x="100" y="80" width="26" height="14" rx="2" fill="#7cc46a" stroke="${w3e_I}" stroke-width="1.4"/><circle cx="113" cy="87" r="3.5" fill="none" stroke="#2f7a3a" stroke-width="1.2"/></g>`
   +`<circle cx="166" cy="34" r="20" fill="#fff" stroke="${w3e_I}" stroke-width="2"/><path d="M166,34 L166,22" stroke="${w3e_I}" stroke-width="2.6" stroke-linecap="round"/><path d="M166,34 L178,34" stroke="#e5383b" stroke-width="2" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" from="0 166 34" to="360 166 34" dur="2s" repeatCount="indefinite"/></path><circle cx="166" cy="34" r="2.5" fill="${w3e_I}"/>`,
@@ -1036,7 +1036,7 @@ Object.assign(WART,{
   +`<rect x="98" y="48" width="44" height="60" fill="#c8e6c0" stroke="${w3e_I}" stroke-width="1.6"/><path d="M96,48 L144,48 L140,58 L100,58Z" fill="#3fb37f" stroke="${w3e_I}" stroke-width="1.4"/><path d="M108,48 L106,58 M120,48 L120,58 M132,48 L134,58" stroke="#fff" stroke-width="3"/><rect x="106" y="66" width="28" height="16" fill="#cfe6f5" stroke="${w3e_I}" stroke-width="1.2"/>`
   +w3e_bldg(148,30,44,78,'#ffc4a8')+`<path d="M0,108 L200,108" stroke="#d0d4da" stroke-width="5"/>`
   +`<g>${w3e_move('-70 0;230 0',5)}<path d="M2,124 L4,114 Q8,106 18,106 L30,106 Q38,106 42,114 L48,116 L48,124Z" fill="#e5383b" stroke="${w3e_I}" stroke-width="1.6" stroke-linejoin="round"/><path d="M12,113 Q14,109 20,109 L24,109 L24,114 L12,114Z" fill="#cfe6f5"/><circle cx="14" cy="125" r="5" fill="${w3e_I}"/><circle cx="38" cy="125" r="5" fill="${w3e_I}"/></g>`,
-'节日':()=>`<rect x="0" y="0" width="200" height="140" rx="18" fill="#2b2350"/><path d="M0,112 Q100,100 200,112 L200,122 Q200,140 182,140 L18,140 Q0,140 0,122Z" fill="#3a2f66"/>`
+'节日':()=>`<rect x="0" y="0" width="200" height="140" rx="18" fill="#2b2350"/><path d="M0,112 Q100,100 200,112 L200,122 Q200,140 182,140 L18,140 Q0,140 0,122Z" fill="#2f4c66"/>`
   +w3e_burst(100,30,22,'#ffc93c')+w3e_burst(62,44,14,'#ff9ec7',.7)+w3e_burst(142,46,15,'#7cc4f0',1.3)
   +w3e_lantern(20,10,'#e5383b')+w3e_lantern(180,10,'#e5383b',.5)
   +waShadow(76,14)+waShadow(124,14)+waP(76,70,{s:.75,shirt:'#e5383b',hair:'bun',hairC:'#2f2a26',mouth:'open',L:-125,R:-55,cls:'wa-hop'})+waP(124,70,{s:.75,shirt:'#f4b63f',hair:'spiky',mouth:'open',L:-125,R:-55,cls:'wa-hop',delay:.3}),
@@ -1054,11 +1054,11 @@ Object.assign(WART,{
   +`<rect x="70" y="80" width="22" height="30" rx="4" fill="#5a8fd6" stroke="${w3e_I}" stroke-width="1.8"/><path d="M76,80 v-6 h10 v6" fill="none" stroke="${w3e_I}" stroke-width="2"/><path d="M74,92 L88,92" stroke="#fff" stroke-width="2"/>`
   +w3e_globe(152,74,30,8)+`<g class="wa-pop"><path d="M160,52 L160,36" stroke="${w3e_I}" stroke-width="2"/><path d="M160,36 L176,40 L160,44Z" fill="#e5383b" stroke="${w3e_I}" stroke-width="1.2"/></g>`
   +`<g>${w3e_move('-30 6;30 -4;-30 6',4)}<g transform="rotate(-10 120 22)"><path d="M100,22 Q100,18 106,18 L136,18 Q144,20 136,26 L106,26 Q100,26 100,22Z" fill="#fff" stroke="${w3e_I}" stroke-width="1.5"/><path d="M116,20 L126,8 L131,8 L126,20Z M116,24 L124,34 L129,34 L125,24Z" fill="#e5383b" stroke="${w3e_I}" stroke-width="1.1"/></g></g>`,
-'其他':()=>waBg('#f4f0ff','#e0d8f7')+waShadow(36,16)+`<rect x="64" y="104" width="128" height="8" rx="2" fill="#c98b5a" stroke="${w3e_I}" stroke-width="1.5"/>`
+'其他':()=>waBg('#f4f0ff','#d8e8f7')+waShadow(36,16)+`<rect x="64" y="104" width="128" height="8" rx="2" fill="#c98b5a" stroke="${w3e_I}" stroke-width="1.5"/>`
   +waP(36,57,{shirt:'#ef8a5b',hair:'long',hairC:'#4a2d22',mood:'n',L:[-16,22],R:{a:-10,c:'wa-poke'},front:''})+w3e_apple(18,80,9)
-  +`<rect class="wa-pulse" style="transform-origin:128px 82px" x="72" y="58" width="114" height="44" rx="10" fill="#ffe68a" opacity=".5" stroke="#9d6bd1" stroke-width="2.4" stroke-dasharray="6 4"/>`
-  +`<circle cx="90" cy="88" r="12" fill="#f29e1f" stroke="${w3e_I}" stroke-width="1.6"/>`+w3e_banana(106,84,0,.8)+[[164,82],[172,82],[168,89],[160,89],[176,89],[168,96]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#9d6bd1" stroke="${w3e_I}" stroke-width="1"/>`).join('')
-  +waTxt(128,48,'其他',16,'#9d6bd1')+waTxt(162,40,'?',20,'#e5383b','wa-q'),
+  +`<rect class="wa-pulse" style="transform-origin:128px 82px" x="72" y="58" width="114" height="44" rx="10" fill="#ffe68a" opacity=".5" stroke="#6ba0d1" stroke-width="2.4" stroke-dasharray="6 4"/>`
+  +`<circle cx="90" cy="88" r="12" fill="#f29e1f" stroke="${w3e_I}" stroke-width="1.6"/>`+w3e_banana(106,84,0,.8)+[[164,82],[172,82],[168,89],[160,89],[176,89],[168,96]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#6ba0d1" stroke="${w3e_I}" stroke-width="1"/>`).join('')
+  +waTxt(128,48,'其他',16,'#6ba0d1')+waTxt(162,40,'?',20,'#e5383b','wa-q'),
 '上网':()=>waBg('#eaf4ff','#cfe3f5')+waShadow(48,16)+waShadow(132,48)
   +`<rect x="90" y="28" width="84" height="58" rx="5" fill="#555b6e" stroke="${w3e_I}" stroke-width="2"/><rect x="95" y="33" width="74" height="48" rx="2" fill="#fff"/><rect x="95" y="33" width="74" height="8" fill="#9fb0cc"/><path d="M99,37 h3 M104,37 h3 M109,37 h3" stroke="#fff" stroke-width="2"/>`
   +w3e_globe(118,62,15,5)+`<path d="M140,52 L162,52 M140,60 L158,60 M140,68 L162,68" stroke="#ccc" stroke-width="3" stroke-linecap="round"/>`
@@ -1066,7 +1066,7 @@ Object.assign(WART,{
   +waP(48,57,{shirt:'#4f9d8a',hair:'spiky',mouth:'open',R:{a:20,c:'wa-tap'}}),
 '世界':()=>waBg('#1d2f5e','#16244a')+waStar(24,24,4,'#fff')+waStar(176,20,3,'#fff','wa-tw',.4)+waStar(30,96,3,'#fff','wa-tw',.8)+waStar(178,100,4,'#fff','wa-tw',1.2)+waStar(160,60,2.5,'#fff','wa-tw',.6)
   +`<circle class="wa-pulse" style="transform-origin:100px 66px" cx="100" cy="66" r="54" fill="#5aa9e6" opacity=".18"/>`+w3e_globe(100,66,44,10)
-  +[0,1,2,3,4,5].map(k=>{const a=k*Math.PI/3-Math.PI/2,x=100+52*Math.cos(a),y=66+52*Math.sin(a);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="${['#ffd166','#ff9ec7','#7cc46a','#ffb02e','#c3a6ff','#fff'][k]}" stroke="${w3e_I}" stroke-width="1.2"/>`;}).join(''),
+  +[0,1,2,3,4,5].map(k=>{const a=k*Math.PI/3-Math.PI/2,x=100+52*Math.cos(a),y=66+52*Math.sin(a);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="${['#ffd166','#ff9ec7','#7cc46a','#ffb02e','#b3d4f2','#fff'][k]}" stroke="${w3e_I}" stroke-width="1.2"/>`;}).join(''),
 '水平':()=>waBg('#eef7f2','#d3ece0')
   +[0,1,2,3,4].map(k=>`<rect x="${26+k*30}" y="${110-16-k*15}" width="24" height="${16+k*15}" rx="3" fill="${['#cfe6f5','#9fd3f0','#5aa9e6','#3d7fc4','#2b5d8a'][k]}" stroke="${w3e_I}" stroke-width="1.6"/>`+waTxt(38+k*30,108,String(k+1),10,k>1?'#fff':w3e_I)).join('')
   +waP(98,40,{s:.5,shirt:'#ef8a5b',hair:'spiky',L:-130,R:-50,cls:'wa-hop'})
@@ -1087,7 +1087,7 @@ Object.assign(WART,{
   +`<g class="wa-swing" style="transform-origin:78px 60px"><rect x="26" y="14" width="104" height="94" rx="3" fill="#fff" stroke="${w3e_I}" stroke-width="2"/><rect x="26" y="14" width="104" height="22" fill="#2b2f55"/>${waTxt(78,31,'新闻',15,'#fff')}`
   +`<path d="M34,44 L122,44" stroke="${w3e_I}" stroke-width="4" stroke-linecap="round"/><rect x="34" y="52" width="42" height="32" fill="#cfe6f5" stroke="${w3e_I}" stroke-width="1.3"/><path d="M38,84 L48,66 L56,76 L62,70 L72,84Z" fill="#7cc46a"/><circle cx="66" cy="60" r="4" fill="#ffd166"/>`
   +[54,62,70,78].map(y=>`<path d="M82,${y} L122,${y}" stroke="#bbb" stroke-width="2.5" stroke-linecap="round"/>`).join('')+[92,100].map(y=>`<path d="M34,${y} L122,${y}" stroke="#bbb" stroke-width="2.5" stroke-linecap="round"/>`).join('')+`</g>`
-  +waP(160,57,{shirt:'#9d6bd1',glasses:1,mood:'n',mouth:'o',L:{a:170}})+waTxt(176,26,'!',22,'#e5383b','wa-q'),
+  +waP(160,57,{shirt:'#6ba0d1',glasses:1,mood:'n',mouth:'o',L:{a:170}})+waTxt(176,26,'!',22,'#e5383b','wa-q'),
 '要求':()=>waBg('#fdeeee','#f5d5d5')+waShadow(42,16)+waShadow(166,14)
   +`<rect x="70" y="18" width="62" height="88" rx="6" fill="#c98b5a" stroke="${w3e_I}" stroke-width="1.8"/><rect x="76" y="26" width="50" height="74" rx="2" fill="#fff" stroke="${w3e_I}" stroke-width="1.2"/><rect x="90" y="14" width="22" height="9" rx="3" fill="#9fb0cc" stroke="${w3e_I}" stroke-width="1.4"/>`
   +[0,1,2].map(k=>waTxt(84,46+k*20,String(k+1),11,'#e5383b')+`<path d="M92,${42+k*20} L120,${42+k*20}" stroke="#bbb" stroke-width="3" stroke-linecap="round"/>`).join('')+waTxt(101,102,'!',12,'#e5383b')
@@ -1098,14 +1098,14 @@ Object.assign(WART,{
   +waP(52,57,{shirt:'#5a8fd6',mood:'n',mouth:'o',L:{a:-150},R:{a:20,c:'wa-poke'},headCls:'wa-tilt'})
   +`<path d="M162,58 L162,112" stroke="#7a7f88" stroke-width="4" stroke-linecap="round"/><g class="wa-pulse" style="transform-origin:162px 40px"><path d="M162,14 L188,60 L136,60Z" fill="#ffd400" stroke="${w3e_I}" stroke-width="2.4" stroke-linejoin="round"/>${waTxt(162,55,'!',26,w3e_I)}</g>`
   +`<path d="M104,110 Q112,98 118,104 Q120,96 126,100 Q132,96 134,108 Q120,114 104,110Z" fill="#ffd93b" stroke="${w3e_I}" stroke-width="1.5" stroke-linejoin="round"/>`+`<path class="wa-tw" style="transform-origin:96px 92px" d="M90,92 L98,92 M94,86 L94,98" stroke="#e5383b" stroke-width="2.4" stroke-linecap="round"/>`,
-'各':()=>waBg('#eef7ec','#d4ead0')+[44,100,156].map((x,k)=>waShadow(x,14)+waP(x,72,{s:.72,shirt:['#ef8a5b','#5a8fd6','#9d6bd1'][k],hair:['bun','spiky','long'][k],hairC:'#4a2d22',L:[-6,30],R:[6,30],cls:'wa-bob',delay:k*.3})
+'各':()=>waBg('#eef7ec','#d4ead0')+[44,100,156].map((x,k)=>waShadow(x,14)+waP(x,72,{s:.72,shirt:['#ef8a5b','#5a8fd6','#6ba0d1'][k],hair:['bun','spiky','long'][k],hairC:'#4a2d22',L:[-6,30],R:[6,30],cls:'wa-bob',delay:k*.3})
   +`<rect x="${x-10}" y="86" width="20" height="16" rx="2" fill="${['#ffd166','#7cc46a','#ff9ec7'][k]}" stroke="${w3e_I}" stroke-width="1.5"/><path d="M${x},86 L${x},102" stroke="#e5383b" stroke-width="2.4"/>`
   +`<g class="wa-pop" style="animation-delay:${k*.4}s"><circle cx="${x+14}" cy="40" r="10" fill="#fff" stroke="${w3e_I}" stroke-width="1.5"/>${waTxt(x+14,45,'1',13,'#e5383b')}</g>`).join(''),
 '举行':()=>waBg('#fff1f6','#ffd6e4')
   +`<path d="M14,10 Q100,17 186,10" fill="none" stroke="${w3e_I}" stroke-width="1.4"/>`+[0,1,2,3,4,5,6,7].map(k=>{const x=24+k*22,y=10+7*Math.sin(Math.PI*(x-14)/172);return `<path d="M${x-7},${y.toFixed(1)} L${x+7},${y.toFixed(1)} L${x},${(y+12).toFixed(1)}Z" fill="${['#e5383b','#ffd166','#3fb37f','#5a8fd6'][k%4]}" stroke="${w3e_I}" stroke-width="1"/>`;}).join('')
   +`<rect x="52" y="27" width="96" height="19" rx="4" fill="#e5383b" stroke="${w3e_I}" stroke-width="1.8"/>`+waTxt(100,42,'比赛',14,'#ffd166')
   +`<rect x="20" y="92" width="160" height="16" rx="3" fill="#c98b5a" stroke="${w3e_I}" stroke-width="1.8"/>`
-  +waP(100,58,{s:.62,shirt:'#9d6bd1',mouth:'open',R:[16,6],L:{a:-140,c:'wa-wave'},front:`<path d="M16,6 L22,-6" stroke="${w3e_I}" stroke-width="2.5"/><circle cx="22" cy="-8" r="4" fill="#555"/>`})
+  +waP(100,58,{s:.62,shirt:'#6ba0d1',mouth:'open',R:[16,6],L:{a:-140,c:'wa-wave'},front:`<path d="M16,6 L22,-6" stroke="${w3e_I}" stroke-width="2.5"/><circle cx="22" cy="-8" r="4" fill="#555"/>`})
   +[30,58,142,170].map((x,k)=>`<circle cx="${x}" cy="124" r="9" fill="${['#3b2a22','#5b3a29','#2f2a26','#6b3f2a'][k]}" stroke="${w3e_I}" stroke-width="1.4"/>`).join('')
   +waStar(30,72,5,'#ffc93c')+waStar(170,70,6,'#ff9ec7','wa-tw',.5)+waStar(150,80,4,'#7cc4f0','wa-tw',.9),
 /* Bài 16 */
@@ -1115,19 +1115,19 @@ Object.assign(WART,{
   +`<g class="wa-pulse" style="transform-origin:84px 82px"><path d="M84,64 Q76,82 76,86 Q78,92 84,92 Q90,92 92,86 Q92,82 84,64Z" fill="#ffb9a0" stroke="${w3e_I}" stroke-width="1.8" stroke-linejoin="round"/><circle cx="80" cy="89" r="1.6" fill="${w3e_I}"/><circle cx="88" cy="89" r="1.6" fill="${w3e_I}"/></g>`
   +`<path d="M166,112 L166,86" stroke="#3fb37f" stroke-width="3"/>${[0,72,144,216,288].map(a=>`<circle cx="${(166+7*Math.cos(a*Math.PI/180)).toFixed(1)}" cy="${(78+7*Math.sin(a*Math.PI/180)).toFixed(1)}" r="6" fill="#ff9ec7" stroke="${w3e_I}" stroke-width="1.2"/>`).join('')}<circle cx="166" cy="78" r="4" fill="#ffd166"/>`
   +[0,1].map(k=>`<path class="wa-float" style="transform-origin:140px 80px;animation-delay:${k*.8}s" d="M156,${66+k*10} q-8,-4 -14,2 q-6,6 -14,2" fill="none" stroke="#c9507a" stroke-width="2.2" stroke-linecap="round"/>`).join(''),
-'别人':()=>waBg('#f6f2ff','#e2daf5')+waShadow(36,16)+[112,142,172].map(x=>waShadow(x,12)).join('')
+'别人':()=>waBg('#f6f2ff','#dae8f5')+waShadow(36,16)+[112,142,172].map(x=>waShadow(x,12)).join('')
   +waP(36,57,{shirt:'#9fb0cc',mood:'n',L:[-4,26],R:{a:-5,c:'wa-poke'}})+waTxt(36,24,'我',13,'#7a7f88')
   +`<ellipse class="wa-pulse" style="transform-origin:142px 82px" cx="142" cy="82" rx="50" ry="40" fill="#ffe68a" opacity=".6"/>`
   +waP(112,74,{s:.7,shirt:'#ef8a5b',hair:'bun',hairC:'#5b3a29',cls:'wa-bob'})+waP(142,74,{s:.7,shirt:'#3fb37f',hair:'spiky',cls:'wa-bob',delay:.2})+waP(172,74,{s:.7,shirt:'#e06a87',hair:'long',hairC:'#2f2a26',cls:'wa-bob',delay:.4})
-  +waTxt(142,34,'别人',15,'#9d6bd1'),
+  +waTxt(142,34,'别人',15,'#6ba0d1'),
 '城市':()=>waBg('#e6f3ff','#b9c4d3')+`<circle class="wa-pulse" style="transform-origin:30px 28px" cx="30" cy="28" r="13" fill="#ffd166"/>`
-  +w3e_bldg(10,64,30,46,'#ffc4a8')+w3e_bldg(42,40,30,70,'#a9bcd9')+`<path d="M94,16 L94,6" stroke="${w3e_I}" stroke-width="2"/>`+w3e_bldg(76,16,36,94,'#7f9cc9')+w3e_bldg(116,48,28,62,'#c8e6c0')+w3e_bldg(148,30,40,80,'#d9c3f0')
+  +w3e_bldg(10,64,30,46,'#ffc4a8')+w3e_bldg(42,40,30,70,'#a9bcd9')+`<path d="M94,16 L94,6" stroke="${w3e_I}" stroke-width="2"/>`+w3e_bldg(76,16,36,94,'#7f9cc9')+w3e_bldg(116,48,28,62,'#c8e6c0')+w3e_bldg(148,30,40,80,'#c3daf0')
   +`<path d="M0,116 L200,116" stroke="#fff" stroke-width="2.5" stroke-dasharray="10 8"/>`
   +`<g>${w3e_move('210 0;-60 0',4.5)}<rect x="0" y="112" width="30" height="12" rx="4" fill="#f4b63f" stroke="${w3e_I}" stroke-width="1.5"/><rect x="5" y="106" width="18" height="8" rx="3" fill="#cfe6f5" stroke="${w3e_I}" stroke-width="1.3"/><circle cx="7" cy="125" r="4" fill="${w3e_I}"/><circle cx="23" cy="125" r="4" fill="${w3e_I}"/></g>`,
 '关系':()=>waBg('#fff1f3','#ffd9df')+waShadow(40,16)+waShadow(160,16)
   +waP(40,57,{shirt:'#5a8fd6',R:[26,24]})+waP(160,57,{shirt:'#e06a87',hair:'long',hairC:'#4a2d22',flip:1,R:[26,24]})
-  +`<path d="M66,81 Q100,96 134,81" fill="none" stroke="#9d6bd1" stroke-width="2.5" stroke-dasharray="5 4"/>`
-  +`<g class="wa-pulse" style="transform-origin:100px 52px"><rect x="78" y="42" width="26" height="18" rx="9" fill="none" stroke="#9d6bd1" stroke-width="5"/><rect x="96" y="44" width="26" height="18" rx="9" fill="none" stroke="#e06a87" stroke-width="5"/></g>`+waHeart(100,22,.8,'wa-float'),
+  +`<path d="M66,81 Q100,96 134,81" fill="none" stroke="#6ba0d1" stroke-width="2.5" stroke-dasharray="5 4"/>`
+  +`<g class="wa-pulse" style="transform-origin:100px 52px"><rect x="78" y="42" width="26" height="18" rx="9" fill="none" stroke="#6ba0d1" stroke-width="5"/><rect x="96" y="44" width="26" height="18" rx="9" fill="none" stroke="#e06a87" stroke-width="5"/></g>`+waHeart(100,22,.8,'wa-float'),
 '检查':()=>waBg('#eaf6ff','#cfe3f5')+waShadow(56,18)+waShadow(146,16)
   +waP(146,62,{s:.9,shirt:'#ef8a5b',hair:'spiky',mood:'n',mouth:'o',flip:1})
   +waP(56,57,{shirt:'#fff',pants:'#5a8fd6',glasses:1,R:[44,26],L:[-4,30],front:`<path d="M-6,16 Q-8,30 4,32 Q16,30 14,16" fill="none" stroke="#555" stroke-width="2"/><path d="M4,32 Q24,40 44,26" fill="none" stroke="#555" stroke-width="2"/><circle cx="46" cy="25" r="4.5" fill="#c0c6d0" stroke="${w3e_I}" stroke-width="1.4"/><path d="M-10,24 L-4,24 M-7,21 L-7,27" stroke="#e5383b" stroke-width="2"/><circle cx="0" cy="-12" r="4" fill="#cfe6f5" stroke="${w3e_I}" stroke-width="1.2"/>`})
@@ -1145,10 +1145,10 @@ Object.assign(WART,{
 '皮鞋':()=>waBg('#f3efe6','#e2d8c3')+waShadow(70,40)+waShadow(124,40)
   +`<g class="wa-bob">${w3e_shoe(30,98,1)}</g><g class="wa-bob" style="animation-delay:.3s">${w3e_shoe(88,104,1.05)}</g>`
   +waStar(76,52,7)+waStar(150,62,6,'#fff','wa-tw',.4)+waStar(118,40,5,'#ffc93c','wa-tw',.8)+waStar(40,58,4,'#fff','wa-tw',1.2),
-'认为':()=>waBg('#f4f0ff','#e0d8f7')+waShadow(50,18)
+'认为':()=>waBg('#f4f0ff','#d8e8f7')+waShadow(50,18)
   +waP(50,57,{shirt:'#4f9d8a',glasses:1,mood:'n',mouth:'open',L:[-2,26],R:{a:-55,c:'wa-poke'}})
   +waBubble(92,12,92,56,96)+`<g class="wa-pop"><circle cx="112" cy="36" r="11" fill="#ffd166" stroke="${w3e_I}" stroke-width="1.6"/><rect x="107" y="46" width="10" height="7" rx="2" fill="#9fb0cc" stroke="${w3e_I}" stroke-width="1.2"/><path d="M108,36 L112,40 L116,36" fill="none" stroke="#e5383b" stroke-width="1.5"/></g>`
-  +waTxt(150,36,'我认为',15,'#9d6bd1')+`<path d="M130,48 L172,48 M130,58 L162,58" stroke="#ccc" stroke-width="3" stroke-linecap="round"/>`+waStar(28,24,4,'#ffc93c','wa-tw',.5),
+  +waTxt(150,36,'我认为',15,'#6ba0d1')+`<path d="M130,48 L172,48 M130,58 L162,58" stroke="#ccc" stroke-width="3" stroke-linecap="round"/>`+waStar(28,24,4,'#ffc93c','wa-tw',.5),
 '如果':()=>waBg('#eaf4ff','#cfe3f5')+waShadow(32,14)
   +waP(32,70,{s:.75,shirt:'#ef8a5b',hair:'bun',hairC:'#5b3a29',mood:'n',L:[-2,22],R:[8,6],headCls:'wa-tilt'})+waTxt(32,40,'如果',13,'#5a8fd6')
   +`<circle cx="52" cy="56" r="3" fill="#fff" stroke="${w3e_I}" stroke-width="1.2"/><circle cx="60" cy="46" r="4.5" fill="#fff" stroke="${w3e_I}" stroke-width="1.2"/>`
@@ -1162,13 +1162,13 @@ Object.assign(WART,{
   +`<rect x="146" y="80" width="22" height="30" rx="4" fill="#ff9ec7" stroke="${w3e_I}" stroke-width="1.6"/><path d="M152,80 L148,62 M157,80 L160,60" stroke="#f4b63f" stroke-width="3" stroke-linecap="round"/>`
   +`<g transform="rotate(-20 176 98)"><rect x="170" y="88" width="30" height="12" rx="4" fill="#fff" stroke="${w3e_I}" stroke-width="1.4"/><rect x="164" y="91" width="7" height="6" fill="#3fb37f" stroke="${w3e_I}" stroke-width="1"/><path d="M182,88 L182,100" stroke="#e5383b" stroke-width="2.5"/></g>`+waStar(130,30,5,'#fff','wa-tw',.3),
 '头发':()=>waBg('#fff1f6','#ffd6e4')+waShadow(84,22)
-  +waP(84,50,{s:1.15,hair:'long',hairC:'#5b3a29',shirt:'#9d6bd1',R:[26,-8]})
+  +waP(84,50,{s:1.15,hair:'long',hairC:'#5b3a29',shirt:'#6ba0d1',R:[26,-8]})
   +`<g>${w3e_move('0 -6;0 18;0 -6',1.8)}<rect x="112" y="40" width="10" height="26" rx="2" fill="#f4b63f" stroke="${w3e_I}" stroke-width="1.4"/><path d="M112,44 L106,44 M112,49 L106,49 M112,54 L106,54 M112,59 L106,59" stroke="${w3e_I}" stroke-width="1.6"/></g>`
   +`<g class="wa-poke"><path d="M172,46 L132,58 M140,50 L131,58 L142,63" fill="none" stroke="#e5383b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>`+waTxt(166,34,'头发',14,'#e5383b')
   +waStar(40,30,6,'#ffc93c')+waStar(150,88,5,'#ff9ec7','wa-tw',.5),
 '词语':()=>waBg('#f1f7ee','#d8ead0')+waShadow(46,30)
   +`<path d="M14,100 L46,92 L78,100 L78,108 L46,100 L14,108Z" fill="#2f8f45" stroke="${w3e_I}" stroke-width="1.6" stroke-linejoin="round"/><path d="M18,96 L46,88 L46,98 L18,104Z M46,88 L74,96 L74,104 L46,98Z" fill="#fff" stroke="${w3e_I}" stroke-width="1.4" stroke-linejoin="round"/>`
-  +`<g class="wa-bob">${w3e_card(26,22,46,34,'朋友','#5a8fd6',-8)}</g><g class="wa-bob" style="animation-delay:.3s">${w3e_card(82,36,46,34,'学习','#ef8a5b',4)}</g><g class="wa-bob" style="animation-delay:.6s">${w3e_card(138,24,46,34,'高兴','#9d6bd1',-4)}</g>`
+  +`<g class="wa-bob">${w3e_card(26,22,46,34,'朋友','#5a8fd6',-8)}</g><g class="wa-bob" style="animation-delay:.3s">${w3e_card(82,36,46,34,'学习','#ef8a5b',4)}</g><g class="wa-bob" style="animation-delay:.6s">${w3e_card(138,24,46,34,'高兴','#6ba0d1',-4)}</g>`
   +waShadow(152,12)+waP(152,82,{s:.55,shirt:'#3fb37f',mouth:'open',R:{a:-60,c:'wa-wave'}})+waStar(108,92,5),
 });
 
@@ -1209,7 +1209,7 @@ Object.assign(WART,{
 '爱好':()=>waBg('#fff4ec','#ffdcc6')+waShadow(52)+waP(52,57,{shirt:'#ef8a5b',hair:'spiky',mood:'happy',R:[10,-14]})
   +`<circle cx="88" cy="40" r="4" fill="#fff" stroke="${w3f_I}" stroke-width="1.5"/><circle cx="98" cy="30" r="6" fill="#fff" stroke="${w3f_I}" stroke-width="1.5"/>`+w3f_cloud(148,40,1.7)
   +w3f_g('wa-bob',122,40,`<circle cx="122" cy="40" r="11" fill="#fff" stroke="${w3f_I}" stroke-width="1.6"/><path d="M122,33 L128,38 L126,45 L118,45 L116,38Z" fill="${w3f_I}"/>`)
-  +w3f_g('wa-bob',148,36,`<path d="M144,48 L144,24 L156,20 L156,44" fill="none" stroke="#9d6bd1" stroke-width="3"/><ellipse cx="140" cy="48" rx="5" ry="4" fill="#9d6bd1"/><ellipse cx="152" cy="44" rx="5" ry="4" fill="#9d6bd1"/>`,.4)
+  +w3f_g('wa-bob',148,36,`<path d="M144,48 L144,24 L156,20 L156,44" fill="none" stroke="#6ba0d1" stroke-width="3"/><ellipse cx="140" cy="48" rx="5" ry="4" fill="#6ba0d1"/><ellipse cx="152" cy="44" rx="5" ry="4" fill="#6ba0d1"/>`,.4)
   +w3f_g('wa-bob',174,40,`<rect x="164" y="30" width="20" height="24" rx="2" fill="#3fb37f" stroke="${w3f_I}" stroke-width="1.5"/><path d="M174,30 L174,54" stroke="#fff" stroke-width="1.5"/>`,.8)
   +waHeart(104,86,1.1,'wa-pulse')+waHeart(150,92,.8,'wa-float',.5),
 '办法':()=>waBg('#fffbe6','#f4ecc0')+waShadow(80,20)+waP(80,57,{shirt:'#5a8fd6',mood:'happy',mouth:'open',R:{a:-70},L:[-8,-12]})
@@ -1236,10 +1236,10 @@ Object.assign(WART,{
   +w3f_g('wa-poke',96,70,w3f_arrow(70,70,118,'#3fb37f',5))+`<circle cx="94" cy="44" r="13" fill="#fff" stroke="${w3f_I}" stroke-width="1.8"/><path d="M94,44 L94,36 M94,44 L100,47" stroke="${w3f_I}" stroke-width="2" stroke-linecap="round"/>`
   +`<path d="M94,44 L94,34" stroke="#e5383b" stroke-width="1.5"><animateTransform attributeName="transform" type="rotate" from="0 94 44" to="360 94 44" dur="2s" repeatCount="indefinite"/></path>`
   +waShadow(156,20)+waP(156,55,{s:1.02,shirt:'#3d6fd1',hair:'spiky',glasses:1,cls:'wa-bob'})+w3f_tag(156,20,56,'后来',"#3fb37f",14),
-'决定':()=>waBg('#f6f2ff','#e2daf5')+`<path d="M86,112 L100,74 L60,30 M100,74 L144,30" stroke="#b8a07a" stroke-width="14" stroke-linecap="round" fill="none"/>`
+'决定':()=>waBg('#f6f2ff','#dae8f5')+`<path d="M86,112 L100,74 L60,30 M100,74 L144,30" stroke="#b8a07a" stroke-width="14" stroke-linecap="round" fill="none"/>`
   +`<path d="M56,22 L56,34 M148,22 L148,34" stroke="#7a5230" stroke-width="3"/><rect x="34" y="10" width="40" height="16" rx="3" fill="#fff" stroke="${w3f_I}" stroke-width="1.6"/>`+waTxt(54,23,'A',13,'#8a8f99')
   +`<rect x="128" y="10" width="40" height="16" rx="3" fill="#fff" stroke="${w3f_I}" stroke-width="1.6"/>`+waTxt(148,23,'B',13,'#3d6fd1')+w3f_ok(176,18,9)
-  +waShadow(80,16)+waP(80,70,{s:.78,shirt:'#9d6bd1',mood:'happy',mouth:'open',R:{a:-48,c:'wa-poke'}})+w3f_g('wa-pop',30,80,waTxt(30,88,'定!',18,'#e5383b')),
+  +waShadow(80,16)+waP(80,70,{s:.78,shirt:'#6ba0d1',mood:'happy',mouth:'open',R:{a:-48,c:'wa-poke'}})+w3f_g('wa-pop',30,80,waTxt(30,88,'定!',18,'#e5383b')),
 '渴':()=>waBg('#fff3d6','#f6d58f')+w3f_sun(170,26,14)+waShadow(72,20)
   +waP(72,57,{s:1.02,shirt:'#ef8a5b',mood:'sad',mouth:'open',R:[22,12],L:[-14,32],front:`<path d="M-2,9 Q0,17 3,9Z" fill="#ff7b8a"/>`,headCls:'wa-tilt'})
   +w3f_tear(56,40,0)+w3f_tear(92,34,.8)+`<path d="M30,30 Q24,22 30,14 M36,24 Q30,16 36,8" fill="none" stroke="#f5a623" stroke-width="2" opacity=".7"/>`
@@ -1256,7 +1256,7 @@ Object.assign(WART,{
     front:`<g><path d="M-30,-14 L30,-14" stroke="#555" stroke-width="3"/><rect x="-36" y="-22" width="8" height="16" rx="2" fill="#3d4a66"/><rect x="28" y="-22" width="8" height="16" rx="2" fill="#3d4a66"/></g>`})
   +w3f_g('wa-poke',112,62,w3f_arrow(92,62,128,'#3fb37f',4))+waTxt(110,52,'为了',12,'#3fb37f')
   +`<circle class="wa-pulse" style="transform-origin:160px 60px" cx="160" cy="60" r="28" fill="#ffe68a" opacity=".6"/><path d="M150,30 L170,30 L166,46 L154,46Z" fill="#e5383b"/><path d="M148,24 L158,48 M172,24 L162,48" stroke="#3d6fd1" stroke-width="4"/><circle cx="160" cy="66" r="18" fill="#ffc93c" stroke="${w3f_I}" stroke-width="2"/>`+waTxt(160,73,'1',18,'#b8860b')+waStar(188,40,5)+waStar(134,88,4,'#ffc93c','wa-tw',.5),
-'选择':()=>waBg('#fff6ee','#f7dfc8')+waShadow(100,18)+waP(100,57,{shirt:'#9d6bd1',mood:'n',mouth:'o',R:{a:-20,c:'wa-poke'},L:{a:-160},headCls:'wa-tilt'})
+'选择':()=>waBg('#fff6ee','#f7dfc8')+waShadow(100,18)+waP(100,57,{shirt:'#6ba0d1',mood:'n',mouth:'o',R:{a:-20,c:'wa-poke'},L:{a:-160},headCls:'wa-tilt'})
   +`<rect x="10" y="82" width="56" height="30" rx="4" fill="#c98b5a" stroke="${w3f_I}" stroke-width="1.6"/><rect x="134" y="82" width="56" height="30" rx="4" fill="#c98b5a" stroke="${w3f_I}" stroke-width="1.6"/>`
   +w3f_apple(28,72)+w3f_apple(46,72,'#e5383b')+`<circle cx="152" cy="72" r="9" fill="#f5a623" stroke="${w3f_I}" stroke-width="1.5"/><circle cx="172" cy="72" r="9" fill="#f5a623" stroke="${w3f_I}" stroke-width="1.5"/>`
   +waTxt(38,44,'?',26,'#5a8fd6','wa-q')+w3f_ok(162,42,11),
@@ -1270,8 +1270,8 @@ Object.assign(WART,{
 /* Bài 18 */
 '不但……而且……':()=>waBg('#fff1f8','#fbd6e8')+waShadow(70,20)+waP(70,55,{s:1.02,shirt:'#e06a87',hair:'long',hairC:'#3b2a22',mouth:'open',legs:'walk',R:[8,-6],L:{a:-140,c:'wa-wave'},cls:'wa-hop',
     front:`<path d="M8,-6 L12,-14" stroke="${w3f_I}" stroke-width="3"/><circle cx="13" cy="-16" r="4" fill="#555" stroke="${w3f_I}" stroke-width="1.3"/>`})
-  +`<path d="M98,44 L98,30 L106,27 L106,40" fill="none" stroke="#9d6bd1" stroke-width="2.4"/><ellipse cx="95" cy="44" rx="3.6" ry="2.8" fill="#9d6bd1"/><ellipse cx="103" cy="40" rx="3.6" ry="2.8" fill="#9d6bd1"/>`
-  +w3f_tag(152,34,70,'不但 唱',"#9d6bd1",13)+w3f_ok(190,30,7)+w3f_tag(152,76,70,'而且 跳',"#e5383b",13)+w3f_ok(190,72,7,.6)+waTxt(152,58,'+',18,'#888'),
+  +`<path d="M98,44 L98,30 L106,27 L106,40" fill="none" stroke="#6ba0d1" stroke-width="2.4"/><ellipse cx="95" cy="44" rx="3.6" ry="2.8" fill="#6ba0d1"/><ellipse cx="103" cy="40" rx="3.6" ry="2.8" fill="#6ba0d1"/>`
+  +w3f_tag(152,34,70,'不但 唱',"#6ba0d1",13)+w3f_ok(190,30,7)+w3f_tag(152,76,70,'而且 跳',"#e5383b",13)+w3f_ok(190,72,7,.6)+waTxt(152,58,'+',18,'#888'),
 '地':()=>waBg('#effaf4','#d2eedf')+waShadow(60,20)+waP(60,55,{shirt:'#f4b63f',hair:'spiky',mood:'happy',mouth:'open',legs:'walk',L:{a:160},R:{a:20},cls:'wa-hop'})
   +`<path d="M24,70 L10,70 M28,80 L12,80 M24,90 L8,90" stroke="#3fb37f" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>`
   +`<rect x="104" y="30" width="88" height="40" rx="10" fill="#fff" stroke="${w3f_I}" stroke-width="1.8"/>`+waTxt(126,57,'高兴',16)+waTxt(151,57,'地',18,'#e5383b','wa-pulse')+waTxt(174,57,'跑',16)
@@ -1289,9 +1289,9 @@ Object.assign(WART,{
   +`<rect x="112" y="10" width="78" height="30" rx="8" fill="#ef8a5b" stroke="${w3f_I}" stroke-width="1.8"/>`+waTxt(151,31,'关于猫',15,'#fff')
   +w3f_g('wa-bob',160,80,w3f_cat(164,86,'#f4a259',.8)),
 '国家':()=>waBg('#eaf4ff','#cfe3f5')+`<circle cx="100" cy="62" r="42" fill="#6cc4f0" stroke="${w3f_I}" stroke-width="2"/><path d="M70,40 Q82,30 94,36 Q100,48 88,56 Q78,60 72,52Z M106,30 Q124,28 132,40 Q124,50 114,46 Q104,42 106,30Z M98,70 Q112,64 120,74 Q118,92 104,96 Q96,86 98,70Z M66,70 Q74,68 78,78 Q72,84 66,78Z" fill="#7cc46a" stroke="${w3f_I}" stroke-width="1.4"/>`
-  +[[84,44,'#e5383b',0],[120,38,'#3d6fd1',.3],[108,80,'#ffc93c',.6],[72,74,'#9d6bd1',.9]].map(([x,y,c,d])=>`<g class="wa-flag" style="transform-origin:${x}px ${y}px;animation-delay:${d}s"><path d="M${x},${y} L${x},${y-20}" stroke="${w3f_I}" stroke-width="2"/><path d="M${x},${y-20} L${x+14},${y-16} L${x},${y-11}Z" fill="${c}" stroke="${w3f_I}" stroke-width="1.2"/></g>`).join('')
+  +[[84,44,'#e5383b',0],[120,38,'#3d6fd1',.3],[108,80,'#ffc93c',.6],[72,74,'#6ba0d1',.9]].map(([x,y,c,d])=>`<g class="wa-flag" style="transform-origin:${x}px ${y}px;animation-delay:${d}s"><path d="M${x},${y} L${x},${y-20}" stroke="${w3f_I}" stroke-width="2"/><path d="M${x},${y-20} L${x+14},${y-16} L${x},${y-11}Z" fill="${c}" stroke="${w3f_I}" stroke-width="1.2"/></g>`).join('')
   +waShadow(100,30)+waStar(28,30,6)+waStar(172,28,5,'#fff','wa-tw',.4)+waTxt(100,130,'国家',14,'#2b5d8a'),
-'机会':()=>waBg('#f4f0ff','#e0d8f7')+`<path d="M120,20 L180,20 L180,112 L120,112Z" fill="#fff4b0" stroke="${w3f_I}" stroke-width="2"/><path d="M120,20 L104,28 L104,118 L120,112Z" fill="#9d6bd1" stroke="${w3f_I}" stroke-width="2" stroke-linejoin="round"/><circle cx="109" cy="70" r="2.5" fill="#ffd166"/>`
+'机会':()=>waBg('#f4f0ff','#d8e8f7')+`<path d="M120,20 L180,20 L180,112 L120,112Z" fill="#fff4b0" stroke="${w3f_I}" stroke-width="2"/><path d="M120,20 L104,28 L104,118 L120,112Z" fill="#6ba0d1" stroke="${w3f_I}" stroke-width="2" stroke-linejoin="round"/><circle cx="109" cy="70" r="2.5" fill="#ffd166"/>`
   +`<g class="wa-pulse" style="transform-origin:150px 66px">${[0,1,2,3,4].map(k=>`<path d="M150,66 L${100-k*12},${36+k*20}" stroke="#ffe68a" stroke-width="5" opacity=".55"/>`).join('')}</g>`+waStar(150,52,12,'#ffc93c','wa-pop')
   +waShadow(56,18)+waP(56,57,{shirt:'#4f9d8a',mouth:'open',legs:'walk',R:{a:-30,c:'wa-poke'},cls:'wa-bob'})+waStar(166,92,5,'#fff','wa-tw',.5),
 '奇怪':()=>waBg('#f0f9ff','#d3eaf7')+waShadow(52)+waP(52,57,{shirt:'#ef8a5b',mood:'n',mouth:'o',headCls:'wa-tilt',R:[6,-14],L:[-14,32]})
@@ -1305,12 +1305,12 @@ Object.assign(WART,{
   +`<rect x="88" y="14" width="104" height="42" rx="10" fill="#fff" stroke="#e5383b" stroke-width="2.4"/>`+waTxt(140,33,'10 000',16,'#e5383b')+waTxt(140,51,'= 一万',12,'#3d6fd1')+waStar(80,30,5),
 '相信':()=>waBg('#fff1f3','#ffd9df')+waShadow(60,20)+waShadow(146,16)
   +waP(146,66,{s:.82,shirt:'#f4b63f',hair:'spiky',mood:'happy',mouth:'open',flip:1,L:{a:-70},R:{a:-110},cls:'wa-hop'})
-  +waP(60,57,{shirt:'#9d6bd1',hair:'long',hairC:'#4a2d22',R:{a:-20},L:[-14,30]})
+  +waP(60,57,{shirt:'#6ba0d1',hair:'long',hairC:'#4a2d22',R:{a:-20},L:[-14,30]})
   +waBubble(20,4,76,26,40)+waTxt(58,22,'我信你',13,'#e06a87')+waHeart(104,60,1.2,'wa-pulse')+w3f_ok(170,26,10,.4)+waTxt(146,40,'我能!',12,'#b8860b'),
 '向':()=>waBg('#fff6e6','#f6dfba')+w3f_sun(166,36,16)
   +waShadow(50,18)+waP(50,57,{shirt:'#3d6fd1',legs:'walk',R:{a:-25},cls:'wa-bob'})
   +w3f_g('wa-poke',112,76,w3f_arrow(80,76,150,'#e5383b',6))+waTxt(116,100,'向前走',14,'#e5383b'),
-'有名':()=>waBg('#2f2a4a','#4a3f6e')+`<path d="M60,0 L84,112 L116,112 L140,0Z" fill="#fff8c0" opacity=".25"/>`+waShadow(100,20)
+'有名':()=>waBg('#2f2a4a','#3f576e')+`<path d="M60,0 L84,112 L116,112 L140,0Z" fill="#fff8c0" opacity=".25"/>`+waShadow(100,20)
   +waP(100,55,{s:1.02,shirt:'#e5383b',mouth:'open',R:{a:-55,c:'wa-wave'},front:`<path d="M0,22 L2,26 L7,26 L3,29 L5,34 L0,31 L-5,34 L-3,29 L-7,26 L-2,26Z" fill="#ffd166"/>`})
   +w3f_camera(30,90,.5)+w3f_flash(30,64)+w3f_camera(170,90,.5)+`<g class="wa-pop" style="animation-delay:.8s"><path d="M170,48 L174,60 L186,64 L174,68 L170,80 L166,68 L154,64 L166,60Z" fill="#fff8c0" stroke="#f5a623" stroke-width="1.4"/></g>`
   +waStar(40,24,6)+waStar(164,20,5,'#fff','wa-tw',.4)+waStar(140,34,4,'#ffc93c','wa-tw',.8)+waTxt(100,134,'有名',13,'#ffd166'),
@@ -1319,9 +1319,9 @@ Object.assign(WART,{
   +`<rect x="64" y="10" width="72" height="28" rx="8" fill="#fff" stroke="#e5383b" stroke-width="2"/>`+waTxt(100,30,'三只',16,'#e5383b'),
 '种':()=>waBg('#fff4f8','#e9e1c8')+`<path d="M66,30 L66,112 M134,30 L134,112" stroke="#c9b48a" stroke-width="2" stroke-dasharray="5 4"/>`
   +w3f_g('wa-swing',33,112,w3f_flower(24,112,'#ef5b6b',0)+w3f_flower(44,112,'#ff9ec7',0))
-  +w3f_g('wa-swing',100,112,w3f_flower(90,112,'#9d6bd1',1)+w3f_flower(112,112,'#e5383b',1),.4)
+  +w3f_g('wa-swing',100,112,w3f_flower(90,112,'#6ba0d1',1)+w3f_flower(112,112,'#e5383b',1),.4)
   +w3f_g('wa-swing',166,112,w3f_flower(156,112,'#ffd166',2)+w3f_flower(178,112,'#ffd166',2),.8)
-  +waTxt(33,24,'1',16,'#e06a87')+waTxt(100,24,'2',16,'#9d6bd1')+waTxt(166,24,'3',16,'#e5a400')+waTxt(100,134,'三种花',13,'#3a2e2a'),
+  +waTxt(33,24,'1',16,'#e06a87')+waTxt(100,24,'2',16,'#6ba0d1')+waTxt(166,24,'3',16,'#e5a400')+waTxt(100,134,'三种花',13,'#3a2e2a'),
 '嘴':()=>waBg('#fff1ec','#f6d8cc')+`<circle cx="70" cy="64" r="44" fill="${WA_SKIN}" stroke="${w3f_I}" stroke-width="2"/><path d="M28,50 Q26,18 70,18 Q112,18 112,50 Q100,30 70,32 Q40,30 28,50Z" fill="#3b2a22" stroke="${w3f_I}" stroke-width="1.6"/><circle cx="54" cy="56" r="4" fill="${w3f_I}"/><circle cx="86" cy="56" r="4" fill="${w3f_I}"/><ellipse cx="44" cy="70" rx="6" ry="3.5" fill="#ff9e9e" opacity=".7"/><ellipse cx="96" cy="70" rx="6" ry="3.5" fill="#ff9e9e" opacity=".7"/>`
   +`<g class="wa-pulse" style="transform-origin:70px 84px"><path d="M56,80 Q70,98 84,80Z" fill="#b5463c" stroke="${w3f_I}" stroke-width="1.8" stroke-linejoin="round"/><ellipse cx="70" cy="90" rx="6" ry="3" fill="#ff7b8a"/></g><circle cx="70" cy="86" r="22" fill="none" stroke="#e5383b" stroke-width="2.5" stroke-dasharray="5 4"/>`
   +w3f_arrow(150,86,98,'#e5383b',3)+w3f_bird(160,52,'#5a8fd6',1.1)+`<circle cx="182" cy="50" r="10" fill="none" stroke="#e5383b" stroke-width="2" stroke-dasharray="4 3"/>`+waTxt(160,110,'嘴',18,'#e5383b'),
@@ -1341,7 +1341,7 @@ Object.assign(WART,{
 '耳朵':()=>waBg('#f0f7ff','#d6e6f5')+`<circle cx="76" cy="66" r="42" fill="${WA_SKIN}" stroke="${w3f_I}" stroke-width="2"/><path d="M36,56 Q34,22 76,22 Q118,22 116,56 Q106,36 76,38 Q46,36 36,56Z" fill="#3b2a22" stroke="${w3f_I}" stroke-width="1.6"/><circle cx="62" cy="64" r="3.5" fill="${w3f_I}"/><circle cx="90" cy="64" r="3.5" fill="${w3f_I}"/><path d="M68,84 Q76,90 84,84" fill="none" stroke="${w3f_I}" stroke-width="2" stroke-linecap="round"/>`
   +`<g class="wa-pulse" style="transform-origin:120px 68px"><path d="M114,56 Q132,50 132,66 Q132,80 118,84 Q114,76 116,68 Z" fill="${WA_SKIN}" stroke="${w3f_I}" stroke-width="2"/><path d="M120,62 Q126,60 126,68 Q124,74 120,74" fill="none" stroke="#e8a88a" stroke-width="2"/></g><path d="M30,64 Q20,56 30,50 Q38,56 34,66Z" fill="${WA_SKIN}" stroke="${w3f_I}" stroke-width="2"/>`
   +[0,1,2].map(k=>`<path class="wa-wavein" style="animation-delay:${k*.3}s;transform-origin:150px 68px" d="M${168-k*10},${50+k*2} Q${158-k*10},68 ${168-k*10},${86-k*2}" fill="none" stroke="#5a8fd6" stroke-width="3" stroke-linecap="round"/>`).join('')
-  +`<path d="M180,40 L180,26 L188,23 L188,36" fill="none" stroke="#9d6bd1" stroke-width="2.2"/><ellipse cx="177" cy="40" rx="3.4" ry="2.6" fill="#9d6bd1"/><ellipse cx="185" cy="36" rx="3.4" ry="2.6" fill="#9d6bd1"/>`,
+  +`<path d="M180,40 L180,26 L188,23 L188,36" fill="none" stroke="#6ba0d1" stroke-width="2.2"/><ellipse cx="177" cy="40" rx="3.4" ry="2.6" fill="#6ba0d1"/><ellipse cx="185" cy="36" rx="3.4" ry="2.6" fill="#6ba0d1"/>`,
 '经过':()=>waBg('#eef7ec','#d4ead0')+`<rect x="80" y="38" width="50" height="74" rx="3" fill="#ffd9a8" stroke="${w3f_I}" stroke-width="1.8"/><path d="M74,38 L136,38 L132,26 L78,26Z" fill="#e5383b" stroke="${w3f_I}" stroke-width="1.6"/><rect x="88" y="50" width="34" height="22" fill="#cfe6f5" stroke="${w3f_I}" stroke-width="1.4"/><rect x="98" y="82" width="14" height="30" fill="#c98b5a" stroke="${w3f_I}" stroke-width="1.4"/>`
   +`<path d="M14,124 L186,124" stroke="#3fb37f" stroke-width="2.5" stroke-dasharray="6 5"/><path d="M186,124 L176,119 L176,129Z" fill="#3fb37f"/>`
   +`<g><animateTransform attributeName="transform" type="translate" values="-70 0;70 0" dur="4s" repeatCount="indefinite"/>${waShadow(100,12)}${waP(100,72,{s:.72,shirt:'#3d6fd1',legs:'walk',R:{a:-60,c:'wa-wave'},cls:'wa-bob'})}</g>`+w3f_tree(30,112,'#5fa85a',14)+w3f_tree(172,112,'#5fa85a',14),
@@ -1367,7 +1367,7 @@ Object.assign(WART,{
   +[[46,40,'#e5583b'],[150,52,'#f29e1f'],[64,80,'#f4b63f'],[140,88,'#e5583b'],[170,30,'#f4b63f']].map(([x,y,c],k)=>`<g class="wa-drip" style="animation-delay:${k*.35}s;animation-duration:2.6s"><path d="M${x},${y} Q${x+6},${y-8} ${x+10},${y} Q${x+6},${y+6} ${x},${y}Z" fill="${c}" stroke="${w3f_I}" stroke-width="1"/></g>`).join('')
   +`<path d="M20,112 Q30,106 40,112 M150,112 Q160,106 172,112" stroke="#e5583b" stroke-width="5" stroke-linecap="round" fill="none"/>`,
 '位':()=>waBg('#f7f1e6','#e6d8bc')+waShadow(46)+waP(46,57,{shirt:'#fff',pants:'#2b3448',headCls:'wa-bow2',R:[24,24],L:[-14,30],front:`<path d="M-4,16 L0,22 L4,16Z" fill="#2b3448"/>`})
-  +waShadow(122,14)+waShadow(166,14)+waP(122,70,{s:.76,shirt:'#9d6bd1',hair:'long',hairC:'#3b2a22',flip:1})+waP(166,70,{s:.76,shirt:'#3fb37f',glasses:1,flip:1})
+  +waShadow(122,14)+waShadow(166,14)+waP(122,70,{s:.76,shirt:'#6ba0d1',hair:'long',hairC:'#3b2a22',flip:1})+waP(166,70,{s:.76,shirt:'#3fb37f',glasses:1,flip:1})
   +`<rect x="84" y="14" width="104" height="30" rx="8" fill="#fff" stroke="#c98b5a" stroke-width="2"/>`+waTxt(136,35,'两位, 请!',14,'#c98b5a')+waStar(80,58,5),
 '张':()=>waBg('#f0f7f4','#d6ebe2')+`<g transform="rotate(-14 60 70)">`+w3f_paper(30,36,56,72,w3f_lines(38,52,40,6,8))+`</g>`
   +w3f_g('wa-swing',100,40,`<g transform="rotate(4 100 70)"><rect x="76" y="40" width="54" height="62" rx="3" fill="#fff" stroke="${w3f_I}" stroke-width="1.8"/><rect x="82" y="46" width="42" height="40" fill="#9ad0ff"/><path d="M82,86 L96,66 L106,78 L114,70 L124,86Z" fill="#5fa85a"/><circle cx="114" cy="56" r="5" fill="#ffd166"/></g>`)
@@ -1398,7 +1398,7 @@ Object.assign(WART,{
   +waP(138,62,{s:.72,shirt:'#5a8fd6',mood:'sad',flip:1})+`<path d="M104,76 Q150,68 190,76 L190,92 L104,92Z" fill="#9ad0ff" stroke="${w3f_I}" stroke-width="1.8"/><rect x="128" y="42" width="20" height="8" rx="3" fill="#fff" stroke="${w3f_I}" stroke-width="1.2" transform="rotate(-10 138 46)"/>`
   +waShadow(56)+waP(56,57,{shirt:'#ef8a5b',hair:'long',hairC:'#4a2d22',R:[28,24],L:[18,30]})+w3f_bowl(84,76,.5,'#fff')
   +[0,1].map(k=>`<path class="wa-float" style="transform-origin:${80+k*8}px 70px;animation-delay:${k*.6}s" d="M${80+k*8},70 q-3,-6 0,-12" fill="none" stroke="#bbb" stroke-width="2"/>`).join('')+waHeart(100,28,1,'wa-pulse'),
-'解决':()=>waBg('#f4f0ff','#e0d8f7')+waShadow(46)+waP(46,57,{shirt:'#4f9d8a',mouth:'open',R:[44,4],cls:'wa-bob'})
+'解决':()=>waBg('#f4f0ff','#d8e8f7')+waShadow(46)+waP(46,57,{shirt:'#4f9d8a',mouth:'open',R:[44,4],cls:'wa-bob'})
   +`<g transform="translate(80 30)"><rect x="0" y="0" width="40" height="36" fill="#5a8fd6" stroke="${w3f_I}" stroke-width="1.8"/><rect x="40" y="0" width="40" height="36" fill="#ef8a5b" stroke="${w3f_I}" stroke-width="1.8"/><rect x="0" y="36" width="40" height="36" fill="#3fb37f" stroke="${w3f_I}" stroke-width="1.8"/></g>`
   +`<g><animateTransform attributeName="transform" type="translate" values="22 -16;0 0;0 0;22 -16" keyTimes="0;.4;.8;1" dur="3s" repeatCount="indefinite"/><rect x="120" y="66" width="40" height="36" fill="#ffd166" stroke="${w3f_I}" stroke-width="1.8"/><circle cx="120" cy="84" r="6" fill="#ffd166" stroke="${w3f_I}" stroke-width="1.8"/><path d="M120,78 L120,90" stroke="#ffd166" stroke-width="4"/></g>`
   +w3f_ok(180,24,12,.6)+waTxt(46,26,'?→✓',12,'#3fb37f'),
@@ -1417,8 +1417,8 @@ Object.assign(WART,{
   +`<rect x="120" y="44" width="54" height="68" rx="8" fill="#555c6b" stroke="${w3f_I}" stroke-width="2"/><rect x="128" y="52" width="38" height="18" rx="3" fill="#9ad0ff" stroke="${w3f_I}" stroke-width="1.4"/>`+waTxt(147,65,'¥',12,'#2b3448')
   +[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${130+c*12}" y="${76+r*10}" width="9" height="7" rx="1.5" fill="#cfd6e0"/>`).join('')).join('')
   +w3f_ok(178,40,10,.4)+waTxt(70,112,'刷卡',13,'#3d6fd1'),
-'照相机':()=>waBg('#f3f0ff','#ded6f2')+w3f_g('wa-bob',100,70,w3f_camera(100,70,1.4))+w3f_flash(38,30)+`<g class="wa-pop" style="animation-delay:.3s"><path d="M168,16 L171,26 L181,29 L171,32 L168,42 L165,32 L155,29 L165,26Z" fill="#fff8c0" stroke="#f5a623" stroke-width="1.4"/></g>`
-  +waTxt(100,130,'咔嚓!',13,'#9d6bd1'),
+'照相机':()=>waBg('#f3f0ff','#d6e5f2')+w3f_g('wa-bob',100,70,w3f_camera(100,70,1.4))+w3f_flash(38,30)+`<g class="wa-pop" style="animation-delay:.3s"><path d="M168,16 L171,26 L181,29 L171,32 L168,42 L165,32 L155,29 L165,26Z" fill="#fff8c0" stroke="#f5a623" stroke-width="1.4"/></g>`
+  +waTxt(100,130,'咔嚓!',13,'#6ba0d1'),
 '只有……才……':()=>waBg('#f3f6ea','#dbe4c4')+`<rect x="120" y="20" width="62" height="92" rx="4" fill="#c98b5a" stroke="${w3f_I}" stroke-width="2"/><rect x="128" y="28" width="46" height="34" rx="3" fill="#b0743f" stroke="${w3f_I}" stroke-width="1.4"/>`
   +`<rect x="132" y="70" width="18" height="16" rx="3" fill="#ffc93c" stroke="${w3f_I}" stroke-width="1.6"/><path d="M135,70 L135,63 Q141,56 147,63 L147,70" fill="none" stroke="${w3f_I}" stroke-width="2.4"/><circle cx="141" cy="77" r="2" fill="${w3f_I}"/>`
   +`<g><animateTransform attributeName="transform" type="translate" values="-18 0;0 0;0 0;-18 0" keyTimes="0;.4;.8;1" dur="3s" repeatCount="indefinite"/><circle cx="102" cy="80" r="8" fill="none" stroke="#f5a623" stroke-width="4"/><path d="M110,80 L130,80 M124,80 L124,86 M128,80 L128,85" stroke="#f5a623" stroke-width="4" stroke-linecap="round"/></g>`
