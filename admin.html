@@ -542,15 +542,15 @@ button.vobox{cursor:pointer}
 
   /* 5.155: Quản lý giọng — xem từng câu đang dùng giọng nào, nghe, chọn câu để thu lại */
   var VO_DONE=null,VO_SEL={},VO_F={g:'',vk:'',s:'',q:'',p:0};
-  var VO_GN={bai:'HSK1 3.0',bai2:'HSK2 3.0',bai3:'HSK3 3.0',pet:'Linh thú',chat:'Truyện chat'};
+  var VO_GN={bai:'HSK1 3.0',bai2:'HSK2 3.0',bai3:'HSK3 3.0',bai5:'HSK5',pet:'Linh thú',chat:'Truyện chat'};
   var VO_SN={az:'Azure',el:'ElevenLabs',old:'Giọng cũ',none:'Chưa có'};
-  function voSt(x){var d=VO_DONE[x.k];if(d)return d.eng==='el'?'el':'az';return /^bai[23]$/.test(x.g)?'none':'old';}
+  function voSt(x){var d=VO_DONE[x.k];if(d)return d.eng==='el'?'el':'az';return /^bai[235]$/.test(x.g)?'none':'old';}
   function voUrl(k){return (location.protocol==='file:'?'https://hsk.kassertam.com/':'')+'vo/'+k+'.mp3';}
   function voTab(){var P=$('#pane');
     var jp=AZ_JOBS?Promise.resolve(AZ_JOBS):fetch('azure_jobs.json?'+Date.now()).then(function(r){return r.json();}).then(function(j){AZ_JOBS=j;return j;});
     var dp=window.VO_DONE0?Promise.resolve(window.VO_DONE0):fetch('azure_done.json?'+Date.now()).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};});
     Promise.all([jp,dp]).then(function(a){var J=a[0];VO_DONE=a[1]||{};
-      var G=['bai','bai2','bai3','pet','chat'],S=['az','el','old','none'];
+      var G=['bai','bai2','bai3','bai5','pet','chat'],S=['az','el','old','none'];
       var cnt=function(g,s){return J.filter(function(x){return (x.g||'bai')===g&&voSt(x)===s;}).length;};
       P.innerHTML='<div class="card"><h3 style="margin-top:0">Quản lý giọng</h3><p class="small muted">Mỗi câu trong app đang dùng file giọng nào. Bấm ▶ để nghe bản đang dùng, đánh dấu câu đọc chưa tốt rồi bấm <b>Thu lại bằng Azure</b>. File thu xong tải về dạng zip, gửi cho Claude để đưa vào app.</p>'+
         '<div class="vogrid">'+G.map(function(g){var n=J.filter(function(x){return (x.g||'bai')===g;}).length,az=cnt(g,'az'),el=cnt(g,'el'),ok=az+el;
@@ -586,7 +586,7 @@ button.vobox{cursor:pointer}
       var J=JA.filter(function(x){return allG||!x.g||/^bai/.test(x.g);});
       var roles=Object.keys(AZ_ROLE).filter(function(vk){return J.some(function(x){return x.vk===vk;});});
       P.innerHTML='<div class="card"><h3 style="margin-top:0">Thu giọng Azure</h3><p class="muted">Thu lại các câu đang dùng giọng máy kokoro bằng giọng Azure, tải về một file zip để đưa vào app. Câu đã có bản thu Doubao giữ nguyên. Gói Azure miễn phí có 500.000 ký tự mỗi tháng; toàn bộ danh sách khoảng '+J.reduce(function(s,x){return s+x.t.length;},0).toLocaleString('vi-VN')+' ký tự.</p>'+
-        '<p class="small">Azure là giọng chính của app. Bài học chuẩn HSK 3.0: <b>'+JA.filter(function(x){return !x.g||/^bai/.test(x.g);}).length+' câu</b>. Linh thú và truyện chat: '+JA.filter(function(x){return x.g&&!/^bai/.test(x.g);}).length+' câu.</p><label class="small"><input type="checkbox" id="azallg"'+(allG?' checked':'')+'> Thu cả linh thú và truyện chat</label>'+
+        '<p class="small">Azure là giọng chính của app. Bài học (HSK 3.0 và HSK5): <b>'+JA.filter(function(x){return !x.g||/^bai/.test(x.g);}).length+' câu</b>. Linh thú và truyện chat: '+JA.filter(function(x){return x.g&&!/^bai/.test(x.g);}).length+' câu.</p><label class="small"><input type="checkbox" id="azallg"'+(allG?' checked':'')+'> Thu cả linh thú và truyện chat</label>'+
         '<p>'+(st.ok?'✅ Worker đã có khóa Azure (vùng <b>'+esc(st.region)+'</b>).':'<span class="err">Worker chưa có khóa Azure. Thêm 2 khóa bí mật AZURE_SPEECH_KEY và AZURE_SPEECH_REGION vào Worker rồi tải lại trang.</span>')+'</p></div>'+
         '<div class="card"><h3 style="margin-top:0">Giọng cho từng vai</h3><p class="small muted">Bấm Nghe thử để nghe câu mẫu. Đổi giọng hoặc tốc độ xong thì nghe lại rồi mới thu.</p><div style="display:grid;gap:8px">'+
         roles.map(function(vk){var d=AZ_ROLE[vk],v=azVoice(vk),n=J.filter(function(x){return x.vk===vk;}).length;
@@ -632,7 +632,7 @@ button.vobox{cursor:pointer}
     return fetch(API+'/v1/admin/eltts',{method:'POST',headers:hdr(),body:JSON.stringify({text:elSub(text),voice:v.voice,model:elGet('model','eleven_v3'),speed:v.speed,stability:v.stability,similarity:0.75})}).then(function(r){
     if(r.ok)return r.arrayBuffer();return r.json().catch(function(){return {};}).then(function(j){var e=new Error(emsg(j.error&&j.error.message||('HTTP '+r.status))+(j.error&&j.error.detail?' · '+j.error.detail:''));e.status=r.status;throw e;});});}
   var EL_V=null,EL_RUN=false;
-  var EL_GRPS=[['pet','Linh thú'],['chat','Truyện chat'],['bai','Bài học HSK1 chuẩn 3.0'],['bai2','Bài học HSK2 chuẩn 3.0'],['bai3','Bài học HSK3 chuẩn 3.0']],EL_GRP_DEF=['pet','chat'];
+  var EL_GRPS=[['pet','Linh thú'],['chat','Truyện chat'],['bai','Bài học HSK1 chuẩn 3.0'],['bai2','Bài học HSK2 chuẩn 3.0'],['bai3','Bài học HSK3 chuẩn 3.0'],['bai5','Bài học HSK5']],EL_GRP_DEF=['pet','chat'];
   var EL_DONE=null;function elDone(){if(EL_DONE===null){EL_DONE=new Set(elGet('done',[]).concat(window.EL_DONE0||[]));}return EL_DONE;}
   var EL_FAIL=[];function elRetryUI(){var b=$('#elretry'),c=$('#elretryaz');if(!b)return;b.hidden=c.hidden=!EL_FAIL.length;b.textContent='Thu lại '+EL_FAIL.length+' câu lỗi';c.textContent='Thu '+EL_FAIL.length+' câu lỗi bằng Azure';}
   function elTab(){var P=$('#pane');var jobsP=AZ_JOBS?Promise.resolve(AZ_JOBS):fetch('azure_jobs.json?'+Date.now()).then(function(r){return r.json();}).then(function(j){AZ_JOBS=j;return j;});
